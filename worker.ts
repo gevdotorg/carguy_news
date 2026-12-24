@@ -10,7 +10,7 @@ export default {
   fetch: handler.fetch,
 
   async scheduled(_event, env, ctx) {
-    // Every 5 minutes: one step of the digest or of the news job (a new job starts every 2 hours)
+    // Every 5 minutes: one step of the digest or of the news job (a new job starts every 3 hours)
     // At 09:00 and 19:00 Yerevan time the ticks send the digest first.
     ctx.waitUntil(clearStuckJob((env as Env).DB)
       .then(() => digestStep(env as Env))

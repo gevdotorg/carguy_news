@@ -55,14 +55,14 @@ flowchart LR
 ### When it runs
 
 - The worker's cron fires **every 5 minutes**. Most ticks only check whether a new news check is due, which costs almost nothing.
-- **A new check starts 2 hours after the previous one** (15 minutes of slack), counting manual checks from the admin page too.
+- **A new check starts 3 hours after the previous one** (15 minutes of slack), counting manual checks from the admin page too.
 - The free plan allows **50 outgoing requests per worker run** (feeds, database, Claude, Telegram…). So each check is split into **steps, one step per run**, and progress is saved in the `job` table between steps.
 
 ```mermaid
 stateDiagram-v2
   direction LR
   [*] --> Idle
-  Idle --> Collect1: 2 hours since the last check<br/>(or "Check now" in the admin)
+  Idle --> Collect1: 3 hours since the last check<br/>(or "Check now" in the admin)
   Collect1 --> Collect2: next tick
   Collect2 --> Collect3: next tick
   Collect3 --> Write: next tick

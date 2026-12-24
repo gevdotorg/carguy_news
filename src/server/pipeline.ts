@@ -1,5 +1,5 @@
 // The news job: read all active sources, find new items, let Claude write the stories,
-// publish them and notify subscribers. Runs every 2 hours (and from the admin page).
+// publish them and notify subscribers. Runs every 3 hours (and from the admin page).
 //
 // The free Cloudflare plan allows 50 requests (feeds, database, Claude, Telegram…) per worker run, so the
 // job is a list of steps, each done in its own run (a cron tick every 5 minutes, or a click in the admin):
@@ -22,7 +22,7 @@ const MAX_CANDIDATES = 60;  // items sent to Claude per run
 const SEEN_DAYS = 14;       // how long we remember items we already looked at
 
 const GROUP_REQUESTS = 24;  // feed requests per collect step (the rest of its 50 is for retries and the database)
-const EVERY_HOURS = 2;      // how often the cron starts a new job
+const EVERY_HOURS = 3;      // how often the cron starts a new job
 const SENDS_PER_STEP = 35;  // notifications per notify step
 
 export type RunResult = { fetched: number; candidates: number; published: number; costUsd: number; log: string[] };
@@ -278,7 +278,7 @@ export async function newsStep(env: Env, trigger: 'cron' | 'admin', start = fals
     if (trigger === 'cron') {
       if ((await getSetting(db, 'paused')) === '1') return { done: true, log: ['Paused in the admin page.'] };
       const last = await db.prepare("SELECT started_at FROM runs WHERE trigger != 'digest' ORDER BY id DESC LIMIT 1").first<{ started_at: string }>();
-      // Due every 2 hours, on the even hour (a few minutes of slack for the 5-minute ticks)
+      // Due every 3 hours (a few minutes of slack for the 5-minute ticks)
       const due = !last || Date.now() - Date.parse(last.started_at) > EVERY_HOURS * 3600e3 - 15 * 60e3;
       if (!due) return { done: true, log: [] };
     } else if (!start) return { done: true, log: [] };

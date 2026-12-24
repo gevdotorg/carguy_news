@@ -96,7 +96,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
             )}
           </div>
 
-          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 2 hours) and digests (09:00 · 19:00 Yerevan)</small></h2>
+          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 3 hours) and digests (09:00 · 19:00 Yerevan)</small></h2>
           <div className="admin-list runs">
             {info.job && (
               <p className="sample-note job-now">
