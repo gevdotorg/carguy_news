@@ -6,7 +6,7 @@ import { nowIso } from './env';
 type NewsRow = {
   id: string; category: string; insider: number; date: string;
   title_en: string; title_hy: string; summary_en: string; summary_hy: string;
-  source_name: string | null; source_url: string | null; media: string | null; status: string; review?: string | null;
+  source_name: string | null; source_url: string | null; media: string | null; status: string; review?: string | null; importance?: number;
 };
 
 const toItem = (r: NewsRow): NewsItem => ({
@@ -20,6 +20,7 @@ const toItem = (r: NewsRow): NewsItem => ({
   source: r.source_url ? { name: r.source_name || '', url: r.source_url } : null,
   media: r.media ? JSON.parse(r.media) : { type: 'artwork' },
   ...(r.review ? { review: JSON.parse(r.review) } : {}),
+  ...(r.importance ? { importance: r.importance } : {}),
 });
 
 export async function listNews(db: D1Database, opts: { limit?: number; withHidden?: boolean } = {}) {
@@ -46,11 +47,11 @@ export async function relatedNews(db: D1Database, item: NewsItem, limit = 3) {
 /** Adds a story from the news job: published, or held for review when it may repeat an earlier one. */
 export function insertStory(db: D1Database, s: NewsItem) {
   return db
-    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at, review)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at, review, importance)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy,
       s.source?.name ?? null, s.source?.url ?? null, s.media ? JSON.stringify(s.media) : null,
-      s.review ? 'review' : 'published', nowIso(), s.review ? JSON.stringify(s.review) : null);
+      s.review ? 'review' : 'published', nowIso(), s.review ? JSON.stringify(s.review) : null, s.importance ?? 3);
 }
 
 /** Possible duplicates waiting for a decision, and how many were decided each way (temporary). */

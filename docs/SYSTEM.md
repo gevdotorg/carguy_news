@@ -134,6 +134,17 @@ The full source list, with the reasons for each, is in [`news-sources.md`](news-
 
 ## 3. Notifications
 
+**What subscribers get** (the site itself still gets every good story):
+
+| | When | What |
+|---|---|---|
+| ⚡ **Breaking news** | Immediately, 08:00–23:00 Yerevan, at most 2 a day | Stories Claude rates importance **5**: official top-level signing or departure, championship decided, event cancelled, serious accident, major rule change. At night or over the limit they wait for the next digest. |
+| 🌅🌆 **Digest** | **09:00 and 19:00 Yerevan** | The **3 most important stories** in the reader's categories since the last digest: one Telegram message, plus "All drifting news →" links (`/hy/news?cat=drift`) for each category in it; one browser notification. Nothing new → nothing sent. |
+| ✍️ **Manual story** with "Notify subscribers" ticked | Immediately | As before. |
+
+Claude rates every story 1–5 (5 breaking, 4 important such as results, calendars and new cars, 3 normal, 2 minor or features, 1 niche); the digest sorts by it. Code: `src/server/digest.ts` (runs on the same 5-minute cron, before the news job), `sendDigest` in `telegram.ts`, `latestFor` in `push.ts`. Digests appear in Admin → Recent checks as "📬 digest".
+
+
 ```mermaid
 sequenceDiagram
   participant R as Reader

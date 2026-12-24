@@ -3,15 +3,18 @@
 // @ts-ignore `.open-next/worker.js` is generated at build time
 import { default as handler } from './.open-next/worker.js';
 import { clearStuckJob, newsStep } from './src/server/pipeline';
+import { digestStep } from './src/server/digest';
 import type { Env } from './src/server/env';
 
 export default {
   fetch: handler.fetch,
 
   async scheduled(_event, env, ctx) {
-    // Every 5 minutes: one step of the news job (a new job starts every 2 hours)
+    // Every 5 minutes: one step of the digest or of the news job (a new job starts every 2 hours)
+    // At 09:00 and 19:00 Yerevan time the ticks send the digest first.
     ctx.waitUntil(clearStuckJob((env as Env).DB)
-      .then(() => newsStep(env as Env, 'cron'))
+      .then(() => digestStep(env as Env))
+      .then(d => (d.active ? { done: false, step: 'digest', log: [] } : newsStep(env as Env, 'cron')))
       .then(r => r.step && console.log('news step', r.step, JSON.stringify(r.log))));
   },
 } satisfies ExportedHandler<CloudflareEnv>;

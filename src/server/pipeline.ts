@@ -15,6 +15,7 @@ import { MAX_STORIES_PER_RUN, writeStories, type Draft, type SkippedDuplicate } 
 import { sendStories } from './telegram';
 import { pushStories } from './push';
 import { nowIso, type Env } from './env';
+import { BREAKING_HOURS, BREAKING_PER_DAY, yerevanDayStart, yerevanHour } from './digest';
 
 const MAX_AGE_HOURS = 36;   // older feed items are ignored
 const MAX_CANDIDATES = 60;  // items sent to Claude per run
@@ -67,6 +68,7 @@ async function toStory(d: Draft, candidates: FeedItem[]): Promise<NewsItem> {
   return {
     id: `${slug(d.title_en) || 'story'}-${await hash(main.url)}`,
     category: d.category,
+    importance: Math.min(5, Math.max(1, Math.round(d.importance || 3))),
     date: dates[0] || nowIso(),
     title: { en: d.title_en.trim(), hy: d.title_hy.trim() },
     summary: { en: d.summary_en.trim(), hy: d.summary_hy.trim() },
@@ -189,10 +191,16 @@ async function write(env: Env, job: Job) {
   ]);
   const published = stories.filter(s => !s.review);
   job.published = published.length;
-  job.stories = published.map(s => s.id);
+  // Breaking news (importance 5) goes to subscribers right away, in the daytime and at most twice a day.
+  // Everything else waits for the digest at 09:00 / 19:00 (see digest.ts).
+  const hour = yerevanHour();
+  const daytime = hour >= BREAKING_HOURS[0] && hour < BREAKING_HOURS[1];
+  const sentToday = (await db.prepare('SELECT COUNT(*) AS n FROM news WHERE importance = 5 AND notified = 1 AND created_at >= ?').bind(yerevanDayStart()).first<{ n: number }>())?.n || 0;
+  const breaking = daytime ? published.filter(s => s.importance === 5).slice(0, Math.max(0, BREAKING_PER_DAY - sentToday)) : [];
+  job.stories = breaking.map(s => s.id);
   published.forEach(s => {
     const d = drafts[stories.indexOf(s)];
-    log(`+ [${s.category}] ${s.title.en}${d?.duplicate?.confidence === 'low' ? `  (related to: ${d.duplicate.of})` : ''}`);
+    log(`+ [${s.category} ★${s.importance}]${breaking.includes(s) ? ' ⚡ BREAKING, sent now:' : ''} ${s.title.en}${d?.duplicate?.confidence === 'low' ? `  (related to: ${d.duplicate.of})` : ''}`);
   });
   stories.filter(s => s.review).forEach(s => log(`? For review, may repeat "${s.review!.of}": ${s.title.en} — ${s.review!.reason}`));
   // Certain (high-confidence) duplicates: not written and not kept anywhere, only counted
@@ -204,7 +212,10 @@ async function write(env: Env, job: Job) {
     log(`Skipped ${skipped.length} (not news for us):`);
     skipped.slice(0, 40).forEach(c => log(`  · ${c.sourceName}: ${c.title.slice(0, 110)}`));
   }
-  job.notify = await planNotify(env, published.length);
+  const heldBreaking = published.filter(s => s.importance === 5 && !breaking.includes(s)).length;
+  if (heldBreaking) log(`${heldBreaking} breaking ${heldBreaking === 1 ? 'story waits' : 'stories wait'} for the next digest (${daytime ? 'daily limit reached' : 'night time in Armenia'}).`);
+  if (published.length > breaking.length) log(`The other stories go into the next digest (09:00 / 19:00 Yerevan).`);
+  job.notify = await planNotify(env, breaking.length);
 }
 
 /** Notification batches: Telegram sends one message per story per subscriber, push one signal per subscriber. */
@@ -222,7 +233,7 @@ async function planNotify(env: Env, storyCount: number): Promise<Notify[]> {
 }
 
 /** Sends stories to one slice of the subscribers. */
-export async function notifySlice(env: Env, storyIds: string[], n: Notify) {
+export async function notifySlice(env: Env, storyIds: string[], n: Notify, breaking = true) {
   if (!storyIds.length) return 0;
   const { results } = await env.DB.prepare(`SELECT * FROM news WHERE id IN (${storyIds.map(() => '?').join(',')})`).bind(...storyIds).all<Record<string, string>>();
   const stories: NewsItem[] = results.map(r => ({
@@ -230,14 +241,14 @@ export async function notifySlice(env: Env, storyIds: string[], n: Notify) {
     title: { en: r.title_en, hy: r.title_hy }, summary: { en: r.summary_en, hy: r.summary_hy },
   }));
   const slice = { offset: n.offset, limit: n.limit };
-  return n.kind === 'telegram' ? sendStories(env, stories, slice) : pushStories(env, stories, slice);
+  return n.kind === 'telegram' ? sendStories(env, stories, slice, breaking) : pushStories(env, stories, slice);
 }
 
 /** For a story added by hand: notify everyone now if few subscribers, else leave it to the next job steps. */
 export async function notifyStory(env: Env, storyId: string) {
   const plan = await planNotify(env, 1);
   let sent = 0;
-  for (const n of plan.slice(0, 2)) sent += await notifySlice(env, [storyId], n).catch(() => 0);
+  for (const n of plan.slice(0, 2)) sent += await notifySlice(env, [storyId], n, false).catch(() => 0);
   return sent;
 }
 
@@ -266,7 +277,7 @@ export async function newsStep(env: Env, trigger: 'cron' | 'admin', start = fals
   if (!row) {
     if (trigger === 'cron') {
       if ((await getSetting(db, 'paused')) === '1') return { done: true, log: ['Paused in the admin page.'] };
-      const last = await db.prepare('SELECT started_at FROM runs ORDER BY id DESC LIMIT 1').first<{ started_at: string }>();
+      const last = await db.prepare("SELECT started_at FROM runs WHERE trigger != 'digest' ORDER BY id DESC LIMIT 1").first<{ started_at: string }>();
       // Due every 2 hours, on the even hour (a few minutes of slack for the 5-minute ticks)
       const due = !last || Date.now() - Date.parse(last.started_at) > EVERY_HOURS * 3600e3 - 15 * 60e3;
       if (!due) return { done: true, log: [] };

@@ -7,10 +7,13 @@ import { useInstagram } from './InstagramEmbeds';
 
 type Filter = 'all' | 'drift' | 'rally' | 'f1' | 'wec';
 
-export default function NewsGrid({ items, lang, labels, sampleNote }: {
-  items: NewsItem[]; lang: Locale; labels: Record<Filter, string>; sampleNote: string;
+const FILTERS: Filter[] = ['all', 'drift', 'rally', 'f1', 'wec'];
+
+export default function NewsGrid({ items, lang, labels, sampleNote, initial }: {
+  items: NewsItem[]; lang: Locale; labels: Record<Filter, string>; sampleNote: string; initial?: string;
 }) {
-  const [filter, setFilter] = useState<Filter>('all');
+  // ?cat=drift (from the digest's "All drifting news" link) opens the page on that category
+  const [filter, setFilter] = useState<Filter>(FILTERS.includes(initial as Filter) ? (initial as Filter) : 'all');
   const list = items.filter(i => filter === 'all' || i.category === filter);
   useInstagram([filter]);
   return (

@@ -11,6 +11,8 @@ export type Draft = {
   title_hy: string;
   summary_en: string;
   summary_hy: string;
+  /** 1–5: how important it is for our readers; 5 = breaking news, sent to subscribers right away */
+  importance: number;
   /** How likely it repeats a recent story (temporary, for tuning the duplicate rule) */
   duplicate?: { confidence: 'none' | 'low' | 'medium'; of: string; reason: string };
 };
@@ -38,6 +40,13 @@ How sure you are about a duplicate decides what happens (we are tuning this rule
 
 When several candidates report the same news, write one story and list all their numbers in "sources", with the most authoritative first (official series or team sites, then the outlet with the most detail). Publish at most ${MAX_STORIES_PER_RUN} stories, keeping the most important ones. An empty list is fine when nothing is worth publishing.
 
+Importance (1–5) decides which stories go into the twice-daily digest (the top 3 per reader) and which are sent right away:
+- 5 = breaking, sent to subscribers immediately. Only for big moments: an official signing or departure of a top driver or team principal (F1, WRC, a top drift series), a championship decided, an event cancelled or moved, a serious accident, a major official rule change. Rare: most days have none.
+- 4 = important: results of a round or race, official calendars and entry lists, a manufacturer revealing a new competition car, a strong interview with real news.
+- 3 = normal news.
+- 2 = minor news, features and recaps of smaller events.
+- 1 = niche.
+
 Writing rules:
 - Write in your own words from the information given. Never add facts, numbers or quotes that are not in the candidates, and do not copy sentences from them.
 - Title: up to 90 characters, factual, no clickbait.
@@ -55,10 +64,11 @@ const SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['sources', 'category', 'title_en', 'title_hy', 'summary_en', 'summary_hy', 'duplicate'],
+        required: ['sources', 'category', 'importance', 'title_en', 'title_hy', 'summary_en', 'summary_hy', 'duplicate'],
         properties: {
           sources: { type: 'array', items: { type: 'integer' } },
           category: { type: 'string', enum: ['drift', 'rally', 'f1', 'wec'] },
+          importance: { type: 'integer', enum: [1, 2, 3, 4, 5] },
           title_en: { type: 'string' },
           title_hy: { type: 'string' },
           summary_en: { type: 'string' },

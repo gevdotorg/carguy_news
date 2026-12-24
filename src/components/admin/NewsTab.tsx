@@ -96,7 +96,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
             )}
           </div>
 
-          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 2 hours)</small></h2>
+          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 2 hours) and digests (09:00 · 19:00 Yerevan)</small></h2>
           <div className="admin-list runs">
             {info.job && (
               <p className="sample-note job-now">
@@ -108,9 +108,9 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
               <div key={r.id} className="run">
                 <button className="run-head" onClick={() => setOpenRun(shownRun === r.id ? null : r.id)} aria-expanded={shownRun === r.id}>
                   <span>{when(r.started_at)}</span>
-                  <span>{r.trigger === 'admin' ? 'by hand' : 'automatic'}</span>
-                  <span>{r.candidates} new items</span>
-                  <b>{r.published} published</b>
+                  <span>{r.trigger === 'digest' ? '📬 digest' : r.trigger === 'admin' ? 'by hand' : 'automatic'}</span>
+                  <span>{r.trigger === 'digest' ? `${r.candidates} stories` : `${r.candidates} new items`}</span>
+                  <b>{r.trigger === 'digest' ? `${r.published} sent` : `${r.published} published`}</b>
                   <span>${(r.cost_usd || 0).toFixed(3)}</span>
                 </button>
                 {shownRun === r.id && <pre className="run-log">{r.log}</pre>}

@@ -15,6 +15,9 @@ const T = {
     lang: '🇬🇧 English',
     stop: 'Դադարեցնել',
     more: 'Կարդալ ավելին',
+    breaking: '⚡ Շտապ լուր',
+    digest: { am: '🌅 Առավոտյան ամփոփում', pm: '🌆 Երեկոյան ամփոփում' },
+    all: { drift: 'Բոլոր դրիֆթի լուրերը', rally: 'Բոլոր ռալիի լուրերը', f1: 'Ֆորմուլա 1-ի բոլոր լուրերը', wec: 'WEC-ի բոլոր լուրերը' } as Record<NewsCategory, string>,
     help: 'Հրամաններ՝\n/start — թեմաների ընտրություն\n/stop — դադարեցնել',
   },
   en: {
@@ -26,6 +29,9 @@ const T = {
     lang: '🇦🇲 Հայերեն',
     stop: 'Stop',
     more: 'Read more',
+    breaking: '⚡ Breaking',
+    digest: { am: '🌅 Morning digest', pm: '🌆 Evening digest' },
+    all: { drift: 'All drifting news', rally: 'All rally news', f1: 'All Formula 1 news', wec: 'All WEC news' } as Record<NewsCategory, string>,
     help: 'Commands:\n/start — choose topics\n/stop — unsubscribe',
   },
 };
@@ -119,7 +125,7 @@ export async function handleUpdate(env: Env, u: Update) {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Sends new stories to everyone subscribed to their category. Returns how many messages went out. */
-export async function sendStories(env: Env, stories: NewsItem[], slice = { offset: 0, limit: 1e6 }) {
+export async function sendStories(env: Env, stories: NewsItem[], slice = { offset: 0, limit: 1e6 }, breaking = false) {
   if (!env.TELEGRAM_BOT_TOKEN || !stories.length) return 0;
   const { results } = await env.DB.prepare('SELECT * FROM tg_subs ORDER BY chat_id LIMIT ? OFFSET ?').bind(slice.limit, slice.offset).all<{ chat_id: number; lang: Lang; cats: string }>();
   let sent = 0;
@@ -128,7 +134,7 @@ export async function sendStories(env: Env, stories: NewsItem[], slice = { offse
     const lang = r.lang;
     for (const s of stories.filter(x => cats.includes(x.category))) {
       const url = `${siteUrl(env)}/${lang}/news/${s.id}`;
-      const text = `<b>${esc(s.title[lang])}</b>\n\n${esc(s.summary[lang])}\n\n<a href="${url}">${T[lang].more} →</a>`;
+      const text = `${breaking ? `${T[lang].breaking}\n\n` : ''}<b>${esc(s.title[lang])}</b>\n\n${esc(s.summary[lang])}\n\n<a href="${url}">${T[lang].more} →</a>`;
       const res = await tg(env, 'sendMessage', { chat_id: r.chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
       if (res.ok) sent++;
       else if (res.error_code === 403 || res.error_code === 400) {
@@ -138,6 +144,28 @@ export async function sendStories(env: Env, stories: NewsItem[], slice = { offse
       }
       await new Promise(ok => setTimeout(ok, 40)); // stay well under Telegram's limit
     }
+  }
+  return sent;
+}
+
+const firstSentence = (t: string) => { const m = t.match(/^.{20,170}?[.!?։](\s|$)/u); return m ? m[0].trim() : t.length > 170 ? `${t.slice(0, 167).trimEnd()}…` : t; };
+
+/** Sends the digest: each subscriber gets one message with the top stories in their categories. */
+export async function sendDigest(env: Env, stories: NewsItem[], key: 'am' | 'pm', slice: { offset: number; limit: number }) {
+  const { results } = await env.DB.prepare('SELECT * FROM tg_subs ORDER BY chat_id LIMIT ? OFFSET ?').bind(slice.limit, slice.offset).all<{ chat_id: number; lang: Lang; cats: string }>();
+  let sent = 0;
+  for (const r of results) {
+    const cats: string[] = JSON.parse(r.cats);
+    const top = stories.filter(s => cats.includes(s.category)).slice(0, 3);
+    if (!top.length) continue;
+    const lang = r.lang, t = T[lang], site = siteUrl(env);
+    const items = top.map((s, i) => `${i + 1}. <b><a href="${site}/${lang}/news/${s.id}">${esc(s.title[lang])}</a></b>\n${esc(firstSentence(s.summary[lang]))}`);
+    const links = [...new Set(top.map(s => s.category as NewsCategory))].map(c => `📰 <a href="${site}/${lang}/news?cat=${c}">${t.all[c]} →</a>`);
+    const text = `<b>${t.digest[key]}</b>\n\n${items.join('\n\n')}\n\n${links.join('\n')}`;
+    const res = await tg(env, 'sendMessage', { chat_id: r.chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+    if (res.ok) sent++;
+    else if (res.error_code === 403 || res.error_code === 400) await env.DB.prepare('DELETE FROM tg_subs WHERE chat_id = ?').bind(r.chat_id).run();
+    await new Promise(ok => setTimeout(ok, 40));
   }
   return sent;
 }

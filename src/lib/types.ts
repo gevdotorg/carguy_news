@@ -10,6 +10,8 @@ export type NewsItem = {
   insider?: boolean;
   sample?: boolean;
   hidden?: boolean;
+  /** 1–5 from the editor; 5 = breaking news */
+  importance?: number;
   /** Possible duplicate held for review (temporary) */
   review?: DuplicateReview;
   date: string;
