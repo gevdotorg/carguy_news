@@ -8,7 +8,7 @@ import type { NewsItem } from '@/lib/types';
 type Run = { id: number; started_at: string; trigger: string; fetched: number; candidates: number; published: number; cost_usd: number; log: string };
 type Overview = {
   setup: { claude: boolean; telegram: boolean; push: boolean; login: boolean };
-  model: string; budget: number; spentToday: number; paused: boolean;
+  model: string; budget: number; spentToday: number; monthlyBudget: number; spentMonth: number; paused: boolean;
   subscribers: { telegram: number; push: number };
   runs: Run[];
   job: { started: string; step: number; steps: number; trigger: string } | null;
@@ -79,7 +79,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
           </div>
           <p className="admin-facts">
             Subscribers: <b>{info.subscribers.telegram}</b> Telegram · <b>{info.subscribers.push}</b> browsers
-            {' · '}AI today: <b>${info.spentToday.toFixed(2)}</b> of ${info.budget} ({info.model})
+            {' · '}AI today: <b>${info.spentToday.toFixed(2)}</b> of ${info.budget}{' · '}this month: <b>${info.spentMonth.toFixed(2)}</b> of ${info.monthlyBudget} ({info.model})
             {info.paused && <> · <b className="err-text">paused</b></>}
           </p>
           <div className="admin-actions">

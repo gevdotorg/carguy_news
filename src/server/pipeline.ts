@@ -45,6 +45,12 @@ async function hash(s: string) {
   return [...new Uint8Array(d)].slice(0, 3).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** Claude spending since the 1st of this month (UTC). */
+export async function spentThisMonth(db: D1Database) {
+  const r = await db.prepare('SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs WHERE started_at >= ?').bind(nowIso().slice(0, 7)).first<{ c: number }>();
+  return r?.c || 0;
+}
+
 async function spentToday(db: D1Database) {
   const day = nowIso().slice(0, 10);
   const r = await db.prepare('SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs WHERE started_at >= ?').bind(day).first<{ c: number }>();
@@ -159,8 +165,13 @@ async function write(env: Env, job: Job) {
     log('ANTHROPIC_API_KEY is not set, so nothing was written. The items will be picked up once it is set.');
     return;
   }
-  const budget = Number(env.NEWS_DAILY_BUDGET_USD || '1.5');
-  const spent = await spentToday(db);
+  const budget = Number(env.NEWS_DAILY_BUDGET_USD || '1');
+  const monthly = Number(env.NEWS_MONTHLY_BUDGET_USD || '14');
+  const [spent, spentMonth] = await Promise.all([spentToday(db), spentThisMonth(db)]);
+  if (spentMonth >= monthly) {
+    log(`Monthly limit reached ($${spentMonth.toFixed(2)} of $${monthly}). Claude pauses until the 1st of next month (UTC); the site keeps its stories.`);
+    return;
+  }
   if (spent >= budget) {
     log(`Daily limit reached ($${spent.toFixed(2)} of $${budget}). Waiting until tomorrow (UTC).`);
     return;

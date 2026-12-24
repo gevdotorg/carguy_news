@@ -105,7 +105,7 @@ flowchart TD
 
 - The rules are in `src/server/summarize.ts`. Drift and rally get more room; announcements from official series sites always count as news.
 - We publish **only our own summaries plus a link** to the original, never copied text or photos. Videos only appear as official YouTube embeds.
-- The model is `claude-opus-5-5`, with low effort and structured JSON output. One check costs about $0.01–0.08, and there is a **daily limit of $1.50** (`NEWS_DAILY_BUDGET_USD`).
+- The model is `claude-opus-5-5`, with low effort and structured JSON output. One check costs about $0.01–0.08, and there are two spending limits: **$1 a day** (`NEWS_DAILY_BUDGET_USD`) and **$14 a month** (`NEWS_MONTHLY_BUDGET_USD`). When one is reached, Claude pauses (until the next UTC day or month); the site keeps working. Target: total project cost $10–15 a month (Cloudflare is free).
 
 ### Duplicate review (temporary, until about 24 February 2027)
 
@@ -233,7 +233,7 @@ Housekeeping: `seen` keeps 14 days and `runs` 30 days. The schema is in `migrati
 | Name | Where | What |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_TELEGRAM_BOT` | `.env.production` (in git) | Site address and bot name, used at build time |
-| `NEWS_MODEL`, `NEWS_DAILY_BUDGET_USD`, `VAPID_PUBLIC_KEY` | `wrangler.jsonc` vars | Claude model, daily limit, public push key |
+| `NEWS_MODEL`, `NEWS_DAILY_BUDGET_USD`, `NEWS_MONTHLY_BUDGET_USD`, `VAPID_PUBLIC_KEY` | `wrangler.jsonc` vars | Claude model, daily and monthly limits, public push key |
 | `ANTHROPIC_API_KEY` | secret | Claude |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | secret | Telegram bot, and the check that webhook calls really come from Telegram |
 | `VAPID_PRIVATE_KEY` | secret | Signs browser push messages |

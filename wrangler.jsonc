@@ -32,7 +32,8 @@
     "NEXT_PUBLIC_SITE_URL": "https://carguy.gevorggasparyan.dev",
     // Claude model that writes the summaries, and the most it may spend per day (USD)
     "NEWS_MODEL": "claude-opus-5-5",
-    "NEWS_DAILY_BUDGET_USD": "1.5",
+    "NEWS_DAILY_BUDGET_USD": "1",
+    "NEWS_MONTHLY_BUDGET_USD": "14",
     // Browser notifications: public half of the key pair (private half is a secret)
     "VAPID_PUBLIC_KEY": "BMcC7i0ucT-G8WNojIFwP6WliuYIsKMmT0eLyHOvULl4E47_BJAVY1v5YVdu7w_Id28amCu5TmPFkC3bGIBqsm8"
   },

@@ -1,6 +1,6 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { getSetting, setSetting } from '@/server/db';
-import { newsStep } from '@/server/pipeline';
+import { newsStep, spentThisMonth } from '@/server/pipeline';
 import { connectBot } from '@/server/telegram';
 import { pushReady } from '@/server/push';
 import { loginConfigured } from '@/server/access';
@@ -12,13 +12,14 @@ export async function GET(req: Request) {
   const env = await getEnv();
   const db = env.DB;
   const day = new Date().toISOString().slice(0, 10);
-  const [runs, tg, push, spent, paused, job] = await Promise.all([
+  const [runs, tg, push, spent, paused, job, month] = await Promise.all([
     db.prepare('SELECT * FROM runs ORDER BY id DESC LIMIT 12').all(),
     db.prepare('SELECT COUNT(*) AS n FROM tg_subs').first<{ n: number }>(),
     db.prepare('SELECT COUNT(*) AS n FROM push_subs').first<{ n: number }>(),
     db.prepare('SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs WHERE started_at >= ?').bind(day).first<{ c: number }>(),
     getSetting(db, 'paused'),
     db.prepare('SELECT data FROM job WHERE id = 1').first<{ data: string }>(),
+    spentThisMonth(db),
   ]);
   return Response.json({
     setup: {
@@ -28,8 +29,10 @@ export async function GET(req: Request) {
       login: loginConfigured(env),
     },
     model: env.NEWS_MODEL,
-    budget: Number(env.NEWS_DAILY_BUDGET_USD || '1.5'),
+    budget: Number(env.NEWS_DAILY_BUDGET_USD || '1'),
     spentToday: spent?.c || 0,
+    monthlyBudget: Number(env.NEWS_MONTHLY_BUDGET_USD || '14'),
+    spentMonth: month,
     paused: paused === '1',
     subscribers: { telegram: tg?.n || 0, push: push?.n || 0 },
     runs: runs.results,
