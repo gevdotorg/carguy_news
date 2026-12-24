@@ -12,6 +12,10 @@
     // Self-reference used by the adapter for caching; must match "name"
     { "binding": "WORKER_SELF_REFERENCE", "service": "carguy-news" }
   ],
+  "kv_namespaces": [
+    // Page cache (OpenNext incremental cache)
+    { "binding": "NEXT_INC_CACHE_KV", "id": "b148c2bc23af411bb9064798c7c530c1" }
+  ],
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://carguy.gevorggasparyan.dev"
   },

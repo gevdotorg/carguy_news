@@ -1,10 +1,9 @@
 // Cloudflare adapter settings (https://opennext.js.org/cloudflare)
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
-import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
+import kvIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/kv-incremental-cache';
 
 export default defineCloudflareConfig({
-  // Pages are prerendered at build time and served from Workers static assets.
-  // When news starts arriving automatically we switch this to the KV cache (free) for revalidation.
-  incrementalCache: staticAssetsIncrementalCache,
+  // Prerendered pages and pages rendered on demand (new stories) are stored in Workers KV.
+  incrementalCache: kvIncrementalCache,
   enableCacheInterception: true,
 });
