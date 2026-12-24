@@ -11,7 +11,7 @@ import type { NewsItem } from '../lib/types';
 import type { Source } from '../lib/admin-validate';
 import { getSetting, insertStory, listSources, recentTitles, sourceStatus } from './db';
 import { readSource, READABLE_TYPES, searchTerms, type FeedItem } from './feeds';
-import { MAX_STORIES_PER_RUN, writeStories, type Draft, type SkippedDuplicate } from './summarize';
+import { cancelBatch, collectBatch, MAX_STORIES_PER_RUN, submitBatch, writeStories, type Draft, type SkippedDuplicate, type WriteResult } from './summarize';
 import { sendStories } from './telegram';
 import { pushStories } from './push';
 import { nowIso, type Env } from './env';
@@ -23,6 +23,7 @@ const SEEN_DAYS = 14;       // how long we remember items we already looked at
 
 const GROUP_REQUESTS = 24;  // feed requests per collect step (the rest of its 50 is for retries and the database)
 const EVERY_HOURS = 3;      // how often the cron starts a new job
+const BATCH_WAIT_MS = 3 * 3600e3; // a Claude batch not answered within 3 hours is replaced by an instant request
 const SENDS_PER_STEP = 35;  // notifications per notify step
 
 export type RunResult = { fetched: number; candidates: number; published: number; costUsd: number; log: string[] };
@@ -34,8 +35,10 @@ type Job = RunResult & {
   stories: string[];         // published story ids
   notify: Notify[] | null;   // notify steps (planned after the write step)
   sent: { telegram: number; push: number };
+  /** The Claude batch we are waiting for (write step), with the items it was given */
+  batch?: { id: string; at: string; candidates: FeedItem[] };
 };
-export type StepResult = { done: boolean; busy?: boolean; step?: string; log: string[] };
+export type StepResult = { done: boolean; busy?: boolean; waiting?: boolean; step?: string; log: string[] };
 
 const slug = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 70).replace(/-$/, '');
@@ -140,56 +143,89 @@ async function collect(env: Env, job: Job, sources: Source[]) {
 }
 
 /** Write step: choose new items, let Claude write the stories, publish them, plan the notifications. */
-async function write(env: Env, job: Job) {
+async function write(env: Env, job: Job): Promise<'wait' | void> {
   const db = env.DB;
   const log = (s: string) => job.log.push(s);
-  const { results } = await db.prepare('SELECT data FROM pending_items').all<{ data: string }>();
-  const all = results.map(r => JSON.parse(r.data) as FeedItem);
+  const instant = async (candidates: FeedItem[]) => writeStories(env, candidates, await recentTitles(db));
+  let candidates: FeedItem[];
+  let r: WriteResult;
 
-  // One per link and per headline, newest first
-  const byUrl = new Map<string, FeedItem>();
-  const titles = new Set<string>();
-  for (const it of all.sort((a, b) => b.date.localeCompare(a.date))) {
-    const t = it.title.toLowerCase().replace(/\W+/g, ' ').trim();
-    if (byUrl.has(it.url) || titles.has(t)) continue;
-    byUrl.set(it.url, it);
-    titles.add(t);
-  }
-  const fresh = await unseen(db, [...byUrl.values()]);
-  const candidates = fresh.slice(0, MAX_CANDIDATES);
-  job.candidates = candidates.length;
-  log(`${job.groups.flat().length} sources (${job.groups.length} groups), ${job.fetched} items, ${fresh.length} new${fresh.length > candidates.length ? ` (taking the newest ${candidates.length})` : ''}.`);
-  if (!candidates.length) return;
+  if (job.batch) {
+    // Second part: Claude's batch answer
+    candidates = job.batch.candidates;
+    try {
+      const got = await collectBatch(env, job.batch.id, candidates);
+      if (got) r = got;
+      else if (Date.now() - Date.parse(job.batch.at) < BATCH_WAIT_MS) return 'wait';
+      else {
+        await cancelBatch(env, job.batch.id);
+        log('The batch took over 3 hours, so Claude was asked directly (full price).');
+        r = await instant(candidates);
+      }
+    } catch (err) {
+      job.costUsd += (err as { costUsd?: number }).costUsd || 0;
+      log(`Batch: ${(err as Error).message}. Asking Claude directly (full price).`);
+      try { r = await instant(candidates); } catch (err2) {
+        job.costUsd += (err2 as { costUsd?: number }).costUsd || 0;
+        log(`Claude: ${(err2 as Error).message}`);
+        job.batch = undefined;
+        return; // items stay unseen, so the next job tries again
+      }
+    }
+    job.batch = undefined;
+  } else {
+    // First part: choose the items and send them to Claude
+    const { results } = await db.prepare('SELECT data FROM pending_items').all<{ data: string }>();
+    const all = results.map(row => JSON.parse(row.data) as FeedItem);
 
-  if (!env.ANTHROPIC_API_KEY) {
-    log('ANTHROPIC_API_KEY is not set, so nothing was written. The items will be picked up once it is set.');
-    return;
-  }
-  const budget = Number(env.NEWS_DAILY_BUDGET_USD || '1');
-  const monthly = Number(env.NEWS_MONTHLY_BUDGET_USD || '14');
-  const [spent, spentMonth] = await Promise.all([spentToday(db), spentThisMonth(db)]);
-  if (spentMonth >= monthly) {
-    log(`Monthly limit reached ($${spentMonth.toFixed(2)} of $${monthly}). Claude pauses until the 1st of next month (UTC); the site keeps its stories.`);
-    return;
-  }
-  if (spent >= budget) {
-    log(`Daily limit reached ($${spent.toFixed(2)} of $${budget}). Waiting until tomorrow (UTC).`);
-    return;
+    // One per link and per headline, newest first
+    const byUrl = new Map<string, FeedItem>();
+    const titles = new Set<string>();
+    for (const it of all.sort((a, b) => b.date.localeCompare(a.date))) {
+      const t = it.title.toLowerCase().replace(/\W+/g, ' ').trim();
+      if (byUrl.has(it.url) || titles.has(t)) continue;
+      byUrl.set(it.url, it);
+      titles.add(t);
+    }
+    const fresh = await unseen(db, [...byUrl.values()]);
+    candidates = fresh.slice(0, MAX_CANDIDATES);
+    job.candidates = candidates.length;
+    log(`${job.groups.flat().length} sources (${job.groups.length} groups), ${job.fetched} items, ${fresh.length} new${fresh.length > candidates.length ? ` (taking the newest ${candidates.length})` : ''}.`);
+    if (!candidates.length) return;
+
+    if (!env.ANTHROPIC_API_KEY) {
+      log('ANTHROPIC_API_KEY is not set, so nothing was written. The items will be picked up once it is set.');
+      return;
+    }
+    const budget = Number(env.NEWS_DAILY_BUDGET_USD || '1');
+    const monthly = Number(env.NEWS_MONTHLY_BUDGET_USD || '14');
+    const [spent, spentMonth] = await Promise.all([spentToday(db), spentThisMonth(db)]);
+    if (spentMonth >= monthly) {
+      log(`Monthly limit reached ($${spentMonth.toFixed(2)} of $${monthly}). Claude pauses until the 1st of next month (UTC); the site keeps its stories.`);
+      return;
+    }
+    if (spent >= budget) {
+      log(`Daily limit reached ($${spent.toFixed(2)} of $${budget}). Waiting until tomorrow (UTC).`);
+      return;
+    }
+    try {
+      job.batch = { id: await submitBatch(env, candidates, await recentTitles(db)), at: nowIso(), candidates };
+      log(`Sent ${candidates.length} items to Claude in batch mode (half price); the answer usually comes within an hour.`);
+      return 'wait';
+    } catch (err) {
+      log(`Batch could not be sent (${(err as Error).message}). Asking Claude directly (full price).`);
+      try { r = await instant(candidates); } catch (err2) {
+        job.costUsd += (err2 as { costUsd?: number }).costUsd || 0;
+        log(`Claude: ${(err2 as Error).message}`);
+        return;
+      }
+    }
   }
 
-  let drafts: Draft[] = [];
-  let skippedDup: SkippedDuplicate[] = [];
-  try {
-    const r = await writeStories(env, candidates, await recentTitles(db));
-    drafts = r.drafts;
-    skippedDup = r.skipped;
-    job.costUsd += r.costUsd;
-    log(`${r.model}: ${drafts.length} stories from ${candidates.length} items ($${r.costUsd.toFixed(3)}).`);
-  } catch (err) {
-    job.costUsd += (err as { costUsd?: number }).costUsd || 0;
-    log(`Claude: ${(err as Error).message}`);
-    return; // items stay unseen, so the next job tries again
-  }
+  const drafts = r.drafts;
+  const skippedDup = r.skipped;
+  job.costUsd += r.costUsd;
+  log(`${r.model}: ${drafts.length} stories from ${candidates.length} items ($${r.costUsd.toFixed(3)}).`);
 
   const stories = await Promise.all(drafts.slice(0, MAX_STORIES_PER_RUN).map(d => toStory(d, candidates)));
   const storyOf = new Map<number, string>();
@@ -320,8 +356,11 @@ export async function newsStep(env: Env, trigger: 'cron' | 'admin', start = fals
       const ids = new Set(job.groups[job.step]);
       await collect(env, job, (await listSources(db)).filter(s => ids.has(s.id)));
     } else if (job.step === nGroups) {
-      step = 'Choosing and writing stories';
-      await write(env, job);
+      step = job.batch ? 'Waiting for Claude (batch mode)' : 'Choosing and writing stories';
+      if ((await write(env, job)) === 'wait') {
+        await db.prepare('UPDATE job SET data = ?, lock_until = NULL WHERE id = 1').bind(JSON.stringify(job)).run();
+        return { done: false, waiting: true, step: 'Claude is writing in batch mode (usually under an hour)', log: job.log.slice(before) };
+      }
       if (!job.notify) job.notify = [];
     } else {
       const n = job.notify?.[job.step - nGroups - 1];
@@ -346,8 +385,8 @@ export async function clearStuckJob(db: D1Database) {
   const row = await db.prepare('SELECT data, lock_until FROM job WHERE id = 1').first<{ data: string; lock_until: string | null }>();
   if (!row) return;
   const job = JSON.parse(row.data) as Job;
-  if (Date.now() - Date.parse(job.started) > 90 * 60e3) {
-    job.log.push('Stopped: the job did not finish within 90 minutes.');
+  if (Date.now() - Date.parse(job.started) > 5 * 3600e3) {
+    job.log.push('Stopped: the job did not finish within 5 hours.');
     job.notify = [];
     await finish(db, job);
   }

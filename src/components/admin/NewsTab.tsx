@@ -11,7 +11,7 @@ type Overview = {
   model: string; budget: number; spentToday: number; monthlyBudget: number; spentMonth: number; paused: boolean;
   subscribers: { telegram: number; push: number };
   runs: Run[];
-  job: { started: string; step: number; steps: number; trigger: string } | null;
+  job: { started: string; step: number; steps: number; trigger: string; waiting?: boolean } | null;
 };
 
 const when = (s: string) => new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -41,15 +41,15 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
   async function action(name: string, okMsg: string) {
     setBusy(name);
     try {
-      type Step = { log?: string[]; bot?: string; done?: boolean; busy?: boolean; step?: string };
+      type Step = { log?: string[]; bot?: string; done?: boolean; busy?: boolean; waiting?: boolean; step?: string };
       let r = await api<Step>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: name }) });
       // The news check runs in steps (one request each); keep going until it is done
-      for (let i = 0; name === 'run' && !r.done && i < 40; i++) {
+      for (let i = 0; name === 'run' && !r.done && !r.waiting && i < 40; i++) {
         setStatus({ msg: r.busy ? 'Another step is running… Սպասում…' : `${r.step || 'Working'}…`, kind: 'ok' });
         if (r.busy) await new Promise(res => setTimeout(res, 4000));
         r = await api<Step>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: 'step' }) });
       }
-      setStatus({ msg: name === 'telegram' && r.bot ? `${okMsg} @${r.bot}` : okMsg, kind: 'ok' });
+      setStatus({ msg: r.waiting ? 'Sent to Claude ✓ (batch mode, half price). New stories appear within about an hour; the cron finishes the check.' : name === 'telegram' && r.bot ? `${okMsg} @${r.bot}` : okMsg, kind: 'ok' });
       if (name === 'run') setOpenRun(-1);
       await load();
     } catch (err) { setStatus({ msg: (err as Error).message, kind: 'err' }); }
@@ -100,7 +100,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
           <div className="admin-list runs">
             {info.job && (
               <p className="sample-note job-now">
-                ⏳ Ստուգումն ընթացքում է · Check in progress — started {when(info.job.started)}, step {Math.min(info.job.step + 1, info.job.steps)} of {info.job.steps}{info.job.step >= info.job.steps ? ' (sending notifications)' : ''}. It appears below when finished (one step every 5 minutes).
+                ⏳ Ստուգումն ընթացքում է · Check in progress — started {when(info.job.started)}, step {Math.min(info.job.step + 1, info.job.steps)} of {info.job.steps}{info.job.waiting ? ' (Claude is writing in batch mode, usually under an hour)' : info.job.step >= info.job.steps ? ' (sending notifications)' : ''}. It appears below when finished (one step every 5 minutes).
               </p>
             )}
             {runs.length === 0 && <p className="sample-note">No checks yet.</p>}

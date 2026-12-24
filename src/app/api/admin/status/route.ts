@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     paused: paused === '1',
     subscribers: { telegram: tg?.n || 0, push: push?.n || 0 },
     runs: runs.results,
-    job: job ? (({ started, step, groups, trigger }) => ({ started, step, steps: groups.length + 1, trigger }))(JSON.parse(job.data)) : null,
+    job: job ? (({ started, step, groups, trigger, batch }) => ({ started, step, steps: groups.length + 1, trigger, waiting: !!batch }))(JSON.parse(job.data)) : null,
   }, { headers: noStore });
 }
 

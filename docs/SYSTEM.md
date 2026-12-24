@@ -105,7 +105,7 @@ flowchart TD
 
 - The rules are in `src/server/summarize.ts`. Drift and rally get more room; announcements from official series sites always count as news.
 - We publish **only our own summaries plus a link** to the original, never copied text or photos. Videos only appear as official YouTube embeds.
-- The model is `claude-opus-5-5`, with low effort and structured JSON output. One check costs about $0.01–0.08, and there are two spending limits: **$1 a day** (`NEWS_DAILY_BUDGET_USD`) and **$14 a month** (`NEWS_MONTHLY_BUDGET_USD`). When one is reached, Claude pauses (until the next UTC day or month); the site keeps working. Target: total project cost $10–15 a month (Cloudflare is free).
+- The model is `claude-opus-5-5`, with low effort and structured JSON output. It runs in **batch mode** (Message Batches API, half price): the write step sends one batch and the job waits across cron ticks until the answer arrives (usually minutes, at most 3 hours before it cancels and asks Claude directly at full price). If the batch can't be sent or fails, the instant request is used. Code: `submitBatch` / `collectBatch` in `summarize.ts`, `write` in `pipeline.ts`. One check costs about $0.01–0.08, and there are two spending limits: **$1 a day** (`NEWS_DAILY_BUDGET_USD`) and **$14 a month** (`NEWS_MONTHLY_BUDGET_USD`). When one is reached, Claude pauses (until the next UTC day or month); the site keeps working. Target: total project cost $10–15 a month (Cloudflare is free).
 
 ### Duplicate review (temporary, until about 24 February 2027)
 
@@ -264,3 +264,7 @@ flowchart LR
 | A source shows ✗ | Admin → Sources → Test; the site may block cloud servers (try a news search instead) |
 | Telegram silent | Admin → News → "Connect Telegram bot" re-registers the webhook |
 | Worker errors | Cloudflare dashboard → Workers → carguy-news → Logs |
+
+## Sources switched off (25 Dec 2026)
+
+To save Claude tokens, these were turned off (not deleted; turn them back on in Admin → Sources): Autosport F1 and Autosport WRC (same company and stories as Motorsport.com), Motorsport.com all rally (overlaps WRC and Dakar feeds), PlanetF1 (mostly gossip, about 10% used), News search RDS GP (the official RDS GP feed covers it), Formula 1 YouTube and DirtFish YouTube (rarely used). 23 sources stay on.
