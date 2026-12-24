@@ -41,6 +41,7 @@
   },
   // Secrets (set with: npx wrangler secret put NAME): ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN,
   // TELEGRAM_WEBHOOK_SECRET, VAPID_PRIVATE_KEY
-  "observability": { "enabled": true }
-  // The custom domain (carguy.gevorggasparyan.dev) is added here once the domain is active on Cloudflare.
+  "observability": { "enabled": true },
+  // Our subdomain. Cloudflare creates its DNS record and certificate; nothing else on the domain changes.
+  "routes": [{ "pattern": "carguy.gevorggasparyan.dev", "custom_domain": true }]
 }
