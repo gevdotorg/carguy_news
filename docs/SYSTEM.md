@@ -1,0 +1,243 @@
+# The Car Guy — how the system works
+
+A motorsport news site (drifting, rally, F1, WEC) in Armenian and English, run by **thecarguyarm** with **dappermettuner_team**. News is found, written and sent out automatically; the admin page lets us add, edit or hide stories by hand.
+
+- **Site:** https://carguy.gevorggasparyan.dev (`/hy` and `/en`)
+- **Code:** https://github.com/gevdotorg/carguy_news, branch `next_version`
+- **Hosting:** Cloudflare Workers, free plan, one worker called `carguy-news`
+
+---
+
+## 1. The big picture
+
+```mermaid
+flowchart LR
+  subgraph Sources["News sources (32 active)"]
+    RSS["Website feeds<br/>RDS GP, D1GP, Formula DRIFT,<br/>Autosport, Motorsport.com, M-Sport…"]
+    YT["YouTube channels<br/>WRC, Formula DRIFT, DirtFish…"]
+    NS["News searches<br/>Bing News (+ Google News)"]
+  end
+
+  subgraph CF["Cloudflare worker: carguy-news"]
+    CRON(["Cron every 5 minutes"])
+    JOB["News job<br/>src/server/pipeline.ts"]
+    SITE["Website (Next.js)<br/>home · news · calendar · privacy"]
+    ADMIN["Admin page /admin<br/>(username + password)"]
+    API["API<br/>/api/telegram · /api/push · /api/admin/*"]
+    DB[("D1 database<br/>carguy-news")]
+    KV[("KV page cache")]
+  end
+
+  CLAUDE["Claude API<br/>claude-opus-5-5"]
+  TG["Telegram bot<br/>@thecarguy_bot"]
+  PUSH["Browser push services<br/>(Chrome, Firefox, Safari)"]
+  READERS(("Readers"))
+
+  RSS & YT & NS --> JOB
+  CRON --> JOB
+  JOB <--> CLAUDE
+  JOB <--> DB
+  JOB --> TG & PUSH
+  SITE <--> DB
+  SITE --- KV
+  ADMIN <--> DB
+  API <--> DB
+  READERS --> SITE
+  TG --> READERS
+  PUSH --> READERS
+  READERS -- "/start, buttons" --> TG --> API
+```
+
+---
+
+## 2. The news job
+
+### When it runs
+
+- The worker's cron fires **every 5 minutes**. Most ticks only check whether a new news check is due, which costs almost nothing.
+- **A new check starts 2 hours after the previous one** (15 minutes of slack), counting manual checks from the admin page too.
+- The free plan allows **50 outgoing requests per worker run** (feeds, database, Claude, Telegram…). So each check is split into **steps, one step per run**, and progress is saved in the `job` table between steps.
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> Idle
+  Idle --> Collect1: 2 hours since the last check<br/>(or "Check now" in the admin)
+  Collect1 --> Collect2: next tick
+  Collect2 --> Collect3: next tick
+  Collect3 --> Write: next tick
+  Write --> Notify: stories published
+  Write --> Done: nothing new
+  Notify --> Notify: more subscribers
+  Notify --> Done
+  Done --> Idle: log saved in "runs"
+
+  Collect1: Read sources, group 1
+  Collect2: Read sources, group 2
+  Collect3: Read sources, group 3
+  Write: Claude chooses & writes
+  Notify: Send notifications (35 per step)
+```
+
+A check therefore takes about 20 minutes from start to published stories. "Check now" in the admin page runs the same steps right away, one request after another.
+
+### What each step does
+
+| Step | What happens | Code |
+|---|---|---|
+| **Collect** (one per group of about 24 requests) | Reads each source in the group, saves whether it worked (`source_status`), and keeps the items from the last 36 hours that we haven't seen yet (`pending_items`). | `collect()` |
+| **Write** | Removes duplicates by link and by headline, takes the 60 newest, and sends them to Claude with the titles we already published. Claude returns up to 10 stories in English and Armenian. They are published, and every item Claude looked at is remembered in `seen` so it is never paid for twice. | `write()`, `summarize.ts` |
+| **Notify** | Sends the new stories to Telegram and browser subscribers in batches. | `notifySlice()`, `telegram.ts`, `push.ts` |
+| **Finish** | Saves the log of the whole check in `runs` (shown in the admin under "Recent checks"), including the headlines Claude skipped. | `finish()` |
+
+If a step is cut off, the next tick continues the job. A job that hasn't finished after 90 minutes is closed with its log.
+
+### Claude, the editor
+
+```mermaid
+flowchart TD
+  C["Up to 60 new headlines<br/>+ short snippets"] --> E{"Claude, as editor"}
+  R["Stories we already published"] --> E
+  E -->|"real news, strong interviews,<br/>drift/rally recaps, features, new cars"| P["Story: title + 2–3 sentences<br/>in English and Armenian<br/>+ link to the original"]
+  E -->|"clickbait, gossip, opinion,<br/>betting, games, other series,<br/>already covered"| S["Skipped<br/>(listed in the check's log)"]
+  P --> DB[("news table")]
+```
+
+- The rules are in `src/server/summarize.ts`. Drift and rally get more room; announcements from official series sites always count as news.
+- We publish **only our own summaries plus a link** to the original, never copied text or photos. Videos only appear as official YouTube embeds.
+- The model is `claude-opus-5-5`, with low effort and structured JSON output. One check costs about $0.01–0.08, and there is a **daily limit of $1.50** (`NEWS_DAILY_BUDGET_USD`).
+
+### Source types
+
+| Type | How it's read | Notes |
+|---|---|---|
+| Website feed (RSS/Atom) | A fast text scanner (about 1 ms, to fit the free plan's CPU limit) | If you paste a normal page, the feed behind it is found automatically. |
+| YouTube channel | YouTube's channel feed | The video becomes the story's media. |
+| News search | **Bing News**, one request per `OR` term, plus one Google News try | Google News blocks cloud servers with its bot check, so it's only a bonus. Links point straight to the article. |
+| Instagram / Telegram / newsletter / website | Not read automatically | Kept in the list for manual stories. |
+
+The full source list, with the reasons for each, is in [`news-sources.md`](news-sources.md). Sources are managed in the admin **Sources** tab, where **Test** shows what the job would get.
+
+---
+
+## 3. Notifications
+
+```mermaid
+sequenceDiagram
+  participant R as Reader
+  participant S as Site
+  participant B as @thecarguy_bot
+  participant W as Worker
+  participant P as Push service
+
+  Note over R,W: Telegram
+  R->>S: Clicks "Telegram" (e.g. drift, Armenian)
+  S->>B: t.me/thecarguy_bot?start=drift-hy
+  B->>W: webhook /api/telegram (secret header)
+  W->>W: save chat in tg_subs (categories, language)
+  W-->>R: welcome + buttons to change categories/language
+
+  Note over R,P: Browser push
+  R->>S: Clicks "Notify me", allows notifications
+  S->>W: POST /api/push (subscription)
+  W->>W: save in push_subs
+
+  Note over W,R: When a story is published
+  W->>B: sendMessage (title, summary, link)
+  B-->>R: Telegram message
+  W->>P: empty push signed with our VAPID key
+  P-->>R: wakes the service worker (sw.js)
+  R->>W: sw.js asks /api/push for the latest story
+  R-->>R: shows the notification
+```
+
+- Readers choose categories (drift, rally, F1, WEC) and a language. `/stop` or the button unsubscribes.
+- Subscribers who blocked the bot, or whose browser subscription expired, are removed automatically.
+
+---
+
+## 4. Website
+
+| Page | What it shows |
+|---|---|
+| `/hy`, `/en` (home) | 3D Lancia Delta Integrale Evo (three.js); in dark mode the car's lights switch on. Latest stories and subscribe buttons. |
+| `/[lang]/news` | All stories, with a filter for drift, rally, F1 and WEC |
+| `/[lang]/news/[id]` | One story: summary, video or artwork, link to the source, related stories |
+| `/[lang]/calendar` | Race calendar (`src/data/calendar*.json`, built with `npm run calendar`) plus Armenian events from the admin |
+| `/[lang]/privacy` | What we store (subscriptions only) and how to unsubscribe |
+| `/admin` | News, Events and Sources tabs (see below) |
+
+Pages that show news are rendered on each request from the database; static parts are cached in KV.
+
+### Admin page
+
+- **Login:** the username and password from the secrets `ADMIN_USERNAME` / `ADMIN_PASSWORD`. The signed cookie lasts 7 days; 10 wrong tries lock that address for 15 minutes.
+- **News tab:** setup status, "Check now", pause/resume, connect the Telegram bot, the logs of recent checks, the form for **manual stories** (optionally notifying subscribers), and editing, hiding or deleting any story.
+- **Events tab:** Armenian events for the calendar.
+- **Sources tab:** add, test, switch off or remove sources.
+
+---
+
+## 5. Database (D1 `carguy-news`)
+
+```mermaid
+erDiagram
+  sources ||--o| source_status : "last check"
+  sources ||--o{ seen : "items looked at"
+  news ||--o{ seen : "written from"
+  job ||--o{ pending_items : "collected for"
+
+  news { text id PK  text category  text date  text title_en  text title_hy  text summary_en  text summary_hy  text source_name  text source_url  text media  text status  int notified }
+  seen { text url PK  text source_id  text title  text story_id  text seen_at }
+  sources { text id PK  int sort  text data }
+  source_status { text id PK  text checked_at  int ok  int items  text error }
+  job { int id PK  text data  text lock_until }
+  pending_items { text url PK  text data }
+  runs { int id PK  text started_at  text trigger  int fetched  int candidates  int published  real cost_usd  text log }
+  tg_subs { int chat_id PK  text lang  text cats }
+  push_subs { text endpoint PK  text lang  text cats }
+  events { text id PK  text start  text data }
+  settings { text key PK  text value }
+  login_attempts { text ip  text at }
+```
+
+Housekeeping: `seen` keeps 14 days and `runs` 30 days. The schema is in `migrations/`, applied with `npx wrangler d1 migrations apply carguy-news --remote` (or `--local`).
+
+---
+
+## 6. Settings and secrets
+
+| Name | Where | What |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_TELEGRAM_BOT` | `.env.production` (in git) | Site address and bot name, used at build time |
+| `NEWS_MODEL`, `NEWS_DAILY_BUDGET_USD`, `VAPID_PUBLIC_KEY` | `wrangler.jsonc` vars | Claude model, daily limit, public push key |
+| `ANTHROPIC_API_KEY` | secret | Claude |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | secret | Telegram bot, and the check that webhook calls really come from Telegram |
+| `VAPID_PRIVATE_KEY` | secret | Signs browser push messages |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | secret | Admin login |
+
+Secrets are never in git. Locally they live in `.dev.vars`; `node scripts/setup-production.mjs` uploads them (without printing them), applies database changes, deploys and connects the bot.
+
+---
+
+## 7. Running and deploying
+
+```mermaid
+flowchart LR
+  DEV["npm run dev<br/>localhost:3000"] --> PREVIEW["npm run preview<br/>(Cloudflare runtime locally)"]
+  PREVIEW --> DEPLOY["npm run deploy<br/>OpenNext build → Cloudflare"]
+  DEPLOY --> LIVE["carguy.gevorggasparyan.dev"]
+  GIT["git push → GitHub<br/>branch next_version"]
+```
+
+- `www.gevorggasparyan.dev` is a separate site on Vercel and is not touched. Only the `carguy.` subdomain points to this worker.
+- **Free plan limits to watch:** 50 requests per run (handled by the steps), 10 ms CPU per request (pages sometimes go over; Cloudflare allows short bursts, so watch for error 1102), 100,000 requests a day.
+
+### Where to look when something is wrong
+
+| Symptom | Look at |
+|---|---|
+| No new stories | Admin → News → Recent checks: open the last check's log (sources that failed, skipped headlines, Claude errors, daily limit) |
+| A source shows ✗ | Admin → Sources → Test; the site may block cloud servers (try a news search instead) |
+| Telegram silent | Admin → News → "Connect Telegram bot" re-registers the webhook |
+| Worker errors | Cloudflare dashboard → Workers → carguy-news → Logs |

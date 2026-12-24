@@ -1,5 +1,7 @@
 # The Car Guy — motorsport news site
 
+> How the whole system works, with diagrams: [docs/SYSTEM.md](docs/SYSTEM.md)
+
 Next.js 16 (App Router). Drifting, rally, F1 and WEC news and race calendar in Armenian and English, with the interactive 3D Lancia Delta on the home page.
 
 ## Run locally
@@ -27,7 +29,7 @@ npm run dev        # http://localhost:3000  (admin: http://localhost:3000/admin)
 ## Production (Cloudflare)
 
 - **Database (D1 `carguy-news`)**: schema in `migrations/`. Local: `npx wrangler d1 migrations apply carguy-news --local`; production: same with `--remote`.
-- **News job**: `worker.ts` runs `src/server/pipeline.ts` every 2 hours (`triggers.crons` in `wrangler.jsonc`). It reads active sources, sends new headlines to Claude (`src/server/summarize.ts`), publishes the stories and notifies Telegram and browser subscribers. Daily AI spending limit: `NEWS_DAILY_BUDGET_USD`.
+- **News job**: `worker.ts` ticks every 5 minutes (`triggers.crons` in `wrangler.jsonc`); every 2 hours `src/server/pipeline.ts` starts a check that runs in steps (read sources in groups → Claude writes the stories in `src/server/summarize.ts` → notify Telegram and browser subscribers), one step per tick, because the free plan allows 50 requests per run. Daily AI spending limit: `NEWS_DAILY_BUDGET_USD`.
 - **Secrets** (never in git): `npx wrangler secret put ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and `node scripts/vapid-keys.mjs --private | npx wrangler secret put VAPID_PRIVATE_KEY`. Locally they live in `.dev.vars`.
 - **Telegram**: after deploying, press "Connect Telegram bot" in the admin News tab.
 - **Admin login**: username and password from the secrets `ADMIN_USERNAME` / `ADMIN_PASSWORD` (put them in `.dev.vars`, then run the setup script). 10 wrong tries lock that address for 15 minutes.
