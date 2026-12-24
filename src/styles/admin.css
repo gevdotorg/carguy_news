@@ -81,3 +81,6 @@
 .admin-form label.check input { width: auto; }
 
 .job-now { border: 1px dashed var(--accent); border-radius: 10px; padding: 10px 14px; }
+.review-item { border-left: 3px solid #e0a100; }
+.review-why { color: #c98f00 !important; }
+.review-why q { font-style: italic; }

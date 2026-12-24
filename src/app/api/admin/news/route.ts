@@ -1,5 +1,5 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
-import { deleteStory, listNews, saveStory, setStoryStatus } from '@/server/db';
+import { decideReview, deleteStory, listNews, reviewQueue, saveStory, setStoryStatus } from '@/server/db';
 import { cleanStory } from '@/lib/admin-validate';
 import { notifyStory } from '@/server/pipeline';
 import { resolveShareLink } from '@/server/links';
@@ -7,7 +7,9 @@ import { resolveShareLink } from '@/server/links';
 export async function GET(req: Request) {
   const denied = await guardAdmin(req);
   if (denied) return denied;
-  return Response.json({ items: await listNews((await getEnv()).DB, { limit: 100, withHidden: true }) }, { headers: noStore });
+  const db = (await getEnv()).DB;
+  const [items, review] = await Promise.all([listNews(db, { limit: 100, withHidden: true }), reviewQueue(db)]);
+  return Response.json({ items, review }, { headers: noStore });
 }
 
 // { id, status: "published" | "hidden" }  or  { id, delete: true }
@@ -42,6 +44,19 @@ export async function POST(req: Request) {
   }
 
   if (typeof id !== 'string' || !id) return Response.json({ error: 'id is required' }, { status: 400 });
+
+  // { id, review: "publish" | "publish-notify" | "reject" }  — decision on a possible duplicate (temporary)
+  if (body.review) {
+    const env = await getEnv();
+    const decision = body.review === 'reject' ? 'rejected' : 'published';
+    if (!(await decideReview(env.DB, id, decision))) return Response.json({ error: 'This story is not waiting for review' }, { status: 404 });
+    let notified = 0;
+    if (body.review === 'publish-notify') {
+      notified = await notifyStory(env, id);
+      await env.DB.prepare('UPDATE news SET notified = 1 WHERE id = ?').bind(id).run();
+    }
+    return Response.json({ ok: true, notified });
+  }
   const db = (await getEnv()).DB;
   if (del === true) await deleteStory(db, id);
   else if (status === 'published' || status === 'hidden') await setStoryStatus(db, id, status);

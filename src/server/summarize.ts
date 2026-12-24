@@ -11,7 +11,10 @@ export type Draft = {
   title_hy: string;
   summary_en: string;
   summary_hy: string;
+  /** How likely it repeats a recent story (temporary, for tuning the duplicate rule) */
+  duplicate?: { confidence: 'none' | 'low' | 'medium'; of: string; reason: string };
 };
+export type SkippedDuplicate = { sources: number[] };
 
 export const MAX_STORIES_PER_RUN = 10;
 
@@ -28,6 +31,11 @@ Drifting and rally get more room, because our readers want more of them: also pu
 Leave out opinion columns, listicles, quizzes, betting, merchandise and gift guides, "how to watch" guides, video games, and other motorsport (MotoGP, NASCAR, IndyCar and so on) unless it clearly involves one of our four areas. Never publish the same news twice. A story's subject is the specific thing that happened or was announced, not the series, team or event it belongs to. Leave out a candidate when "recent" already has a story about that same thing, even if the wording, the detail or the outlet differs (two articles about D1GP's awards ceremony are one subject). Publish it again only when the story has moved forward: a new stage or outcome (rumour → talks → official announcement, announcement of an event → report of what happened there, entry → result, plan → date change or cancellation). Example: in the morning Ferrari is in talks with Hamilton, in the evening Ferrari officially announces Hamilton as its driver: same people, but two stories, because the second is a new development. Likewise "D1GP will appear at Tokyo Auto Salon" and, after the show, "D1GP drivers put on a drift show and revealed new cars" are two stories. The same stage reported again with more detail or by another outlet is not a new story.
 Different things are different stories, even for the same series or at the same event: D1GP's awards ceremony, D1GP's new car and D1GP's new track are three stories; at Tokyo Auto Salon, Nissan's new car and Toyota's show are separate stories too. When several candidates cover one subject, write a single story that combines them.
 
+How sure you are about a duplicate decides what happens (we are tuning this rule, so mark doubtful cases honestly):
+- high: certainly the same thing at the same stage as a "recent" story. Do not write it; just list its numbers in "skipped_duplicates".
+- medium: it may repeat a recent story, but it could be a new development or a different thing. Write the story as usual and set "duplicate" to medium, with the recent title and a short reason. An editor will decide.
+- low or none: publish as usual. Use low when it is related to a recent story but clearly different; give the related title and reason. Use none (empty "of" and "reason") when nothing recent is related.
+
 When several candidates report the same news, write one story and list all their numbers in "sources", with the most authoritative first (official series or team sites, then the outlet with the most detail). Publish at most ${MAX_STORIES_PER_RUN} stories, keeping the most important ones. An empty list is fine when nothing is worth publishing.
 
 Writing rules:
@@ -40,14 +48,14 @@ Writing rules:
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['stories'],
+  required: ['stories', 'skipped_duplicates'],
   properties: {
     stories: {
       type: 'array',
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['sources', 'category', 'title_en', 'title_hy', 'summary_en', 'summary_hy'],
+        required: ['sources', 'category', 'title_en', 'title_hy', 'summary_en', 'summary_hy', 'duplicate'],
         properties: {
           sources: { type: 'array', items: { type: 'integer' } },
           category: { type: 'string', enum: ['drift', 'rally', 'f1', 'wec'] },
@@ -55,6 +63,27 @@ const SCHEMA = {
           title_hy: { type: 'string' },
           summary_en: { type: 'string' },
           summary_hy: { type: 'string' },
+          duplicate: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['confidence', 'of', 'reason'],
+            properties: {
+              confidence: { type: 'string', enum: ['none', 'low', 'medium'] },
+              of: { type: 'string' },
+              reason: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+    skipped_duplicates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['sources'],
+        properties: {
+          sources: { type: 'array', items: { type: 'integer' } },
         },
       },
     },
@@ -72,7 +101,7 @@ export async function writeStories(
   env: Env,
   candidates: FeedItem[],
   recent: { id: string; category: string; title_en: string; summary_en?: string }[],
-): Promise<{ drafts: Draft[]; costUsd: number; model: string }> {
+): Promise<{ drafts: Draft[]; skipped: SkippedDuplicate[]; costUsd: number; model: string }> {
   const model = env.NEWS_MODEL || 'claude-opus-5-5';
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
@@ -108,11 +137,12 @@ export async function writeStories(
 
   const textBlock = res.content.find(b => b.type === 'text');
   if (!textBlock || textBlock.type !== 'text') throw Object.assign(new Error('No answer from the model'), { costUsd });
-  const parsed = JSON.parse(textBlock.text) as { stories: Draft[] };
+  const parsed = JSON.parse(textBlock.text) as { stories: Draft[]; skipped_duplicates?: SkippedDuplicate[] };
 
   const drafts = (parsed.stories || [])
     .map(d => ({ ...d, sources: [...new Set(d.sources)].filter(n => n >= 1 && n <= candidates.length) }))
     .filter(d => d.sources.length && d.title_en && d.title_hy && d.summary_en && d.summary_hy)
     .slice(0, MAX_STORIES_PER_RUN);
-  return { drafts, costUsd, model: res.model };
+  const skipped = (parsed.skipped_duplicates || []).map(d => ({ ...d, sources: d.sources.filter(n => n >= 1 && n <= candidates.length) }));
+  return { drafts, skipped, costUsd, model: res.model };
 }

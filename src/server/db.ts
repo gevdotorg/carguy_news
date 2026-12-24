@@ -6,7 +6,7 @@ import { nowIso } from './env';
 type NewsRow = {
   id: string; category: string; insider: number; date: string;
   title_en: string; title_hy: string; summary_en: string; summary_hy: string;
-  source_name: string | null; source_url: string | null; media: string | null; status: string;
+  source_name: string | null; source_url: string | null; media: string | null; status: string; review?: string | null;
 };
 
 const toItem = (r: NewsRow): NewsItem => ({
@@ -19,11 +19,12 @@ const toItem = (r: NewsRow): NewsItem => ({
   summary: { en: r.summary_en, hy: r.summary_hy },
   source: r.source_url ? { name: r.source_name || '', url: r.source_url } : null,
   media: r.media ? JSON.parse(r.media) : { type: 'artwork' },
+  ...(r.review ? { review: JSON.parse(r.review) } : {}),
 });
 
 export async function listNews(db: D1Database, opts: { limit?: number; withHidden?: boolean } = {}) {
   const { results } = await db
-    .prepare(`SELECT * FROM news ${opts.withHidden ? '' : "WHERE status = 'published'"} ORDER BY date DESC LIMIT ?`)
+    .prepare(`SELECT * FROM news WHERE ${opts.withHidden ? "status IN ('published', 'hidden')" : "status = 'published'"} ORDER BY date DESC LIMIT ?`)
     .bind(opts.limit ?? 60)
     .all<NewsRow>();
   return results.map(toItem);
@@ -42,12 +43,32 @@ export async function relatedNews(db: D1Database, item: NewsItem, limit = 3) {
   return results.map(toItem);
 }
 
+/** Adds a story from the news job: published, or held for review when it may repeat an earlier one. */
 export function insertStory(db: D1Database, s: NewsItem) {
   return db
-    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?)`)
+    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at, review)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy,
-      s.source?.name ?? null, s.source?.url ?? null, s.media ? JSON.stringify(s.media) : null, nowIso());
+      s.source?.name ?? null, s.source?.url ?? null, s.media ? JSON.stringify(s.media) : null,
+      s.review ? 'review' : 'published', nowIso(), s.review ? JSON.stringify(s.review) : null);
+}
+
+/** Possible duplicates waiting for a decision, and how many were decided each way (temporary). */
+export async function reviewQueue(db: D1Database) {
+  const [{ results }, stats] = await Promise.all([
+    db.prepare("SELECT * FROM news WHERE status = 'review' ORDER BY date DESC LIMIT 50").all<NewsRow>(),
+    db.prepare(`SELECT json_extract(review, '$.decision') AS decision, COUNT(*) AS n FROM news
+                WHERE review IS NOT NULL AND json_extract(review, '$.decision') IS NOT NULL GROUP BY decision`).all<{ decision: string; n: number }>(),
+  ]);
+  return { items: results.map(toItem), decided: Object.fromEntries(stats.results.map(r => [r.decision, r.n])) as Record<string, number> };
+}
+
+export async function decideReview(db: D1Database, id: string, decision: 'published' | 'rejected') {
+  const r = await db.prepare("SELECT review FROM news WHERE id = ? AND status = 'review'").bind(id).first<{ review: string }>();
+  if (!r) return false;
+  const review = { ...JSON.parse(r.review || '{}'), decision, decided_at: nowIso() };
+  await db.prepare('UPDATE news SET status = ?, review = ? WHERE id = ?').bind(decision, JSON.stringify(review), id).run();
+  return true;
 }
 
 /** Creates or updates a story (admin page). */

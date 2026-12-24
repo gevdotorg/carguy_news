@@ -25,6 +25,7 @@ const SETUP: [keyof Overview['setup'], string, string][] = [
 export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [info, setInfo] = useState<Overview | null>(null);
   const [items, setItems] = useState<NewsItem[]>([]);
+  const [review, setReview] = useState<{ items: NewsItem[]; decided: Record<string, number> }>({ items: [], decided: {} });
   const [busy, setBusy] = useState('');
   const [openRun, setOpenRun] = useState<number | null>(null);
   const [draft, setDraft] = useState(EMPTY_STORY);
@@ -33,7 +34,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
 
   const load = () => Promise.all([
     api<Overview>('/api/admin/status').then(setInfo),
-    api<{ items: NewsItem[] }>('/api/admin/news').then(d => setItems(d.items || [])),
+    api<{ items: NewsItem[]; review: typeof review }>('/api/admin/news').then(d => { setItems(d.items || []); setReview(d.review || { items: [], decided: {} }); }),
   ]).catch(err => setStatus({ msg: (err as Error).message, kind: 'err' }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -120,6 +121,31 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
       )}
 
       <StoryForm ref={formRef} form={draft} setForm={setDraft} setStatus={setStatus} onSaved={load} />
+
+      {/* Possible duplicates held for review (temporary, until we have tuned the duplicate rule) */}
+      <h2 className="admin-h2">Ստուգման համար <small>Review: possible duplicates ({review.items.length})</small></h2>
+      <p className="sample-note">
+        Claude was not sure these are new, so they are not published yet. Your decisions help us tune the rule
+        {(review.decided.published || review.decided.rejected) ? <> · so far <b>{review.decided.published || 0}</b> published, <b>{review.decided.rejected || 0}</b> duplicates</> : null}.
+      </p>
+      <div className="admin-list">
+        {review.items.length === 0 && <p className="sample-note">Nothing to review ✓</p>}
+        {review.items.map(n => (
+          <div key={n.id} className="admin-item review-item">
+            <div className="admin-date">{when(n.date)}<br /><span className={`chip-sm cat-${n.category}`}>{n.category}</span></div>
+            <div className="admin-main">
+              <b>{n.title.hy}</b><span>{n.title.en}</span>
+              <small className="review-why">May repeat: <q>{n.review?.of}</q> — {n.review?.reason}</small>
+            </div>
+            <div className="admin-btns">
+              <button className="btn ghost" onClick={() => edit(n)}>Խմբագրել</button>
+              <button className="btn ghost" onClick={() => story(n.id, { review: 'publish' }, 'Published ✓')}>Հրապարակել <span>Publish</span></button>
+              <button className="btn primary" onClick={() => story(n.id, { review: 'publish-notify' }, 'Published and sent ✓')}>+ ծանուցել <span>& notify</span></button>
+              <button className="btn ghost" onClick={() => story(n.id, { review: 'reject' }, 'Marked as duplicate ✓')}>Կրկնություն <span>Duplicate</span></button>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <h2 className="admin-h2">Նյութեր <small>Stories ({items.length})</small></h2>
       <div className="admin-list">

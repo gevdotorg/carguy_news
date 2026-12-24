@@ -107,6 +107,18 @@ flowchart TD
 - We publish **only our own summaries plus a link** to the original, never copied text or photos. Videos only appear as official YouTube embeds.
 - The model is `claude-opus-5-5`, with low effort and structured JSON output. One check costs about $0.01–0.08, and there is a **daily limit of $1.50** (`NEWS_DAILY_BUDGET_USD`).
 
+### Duplicate review (temporary, until about 24 February 2027)
+
+Claude rates how sure it is that a new item repeats a story we already have. A story's subject is the specific thing that happened, so a new stage (talks → official, announcement → report, entry → result) is a new story.
+
+| Claude's confidence | What happens |
+|---|---|
+| **High**, certainly the same thing at the same stage | Not written and not stored; the check's log only counts them |
+| **Medium**, may be a repeat | Written but **not published or sent**; waits in Admin → News → **Review** with the story it may repeat and why. You choose Publish, Publish + notify, or Duplicate. Decisions are kept (`news.review`) to tune the rule. |
+| **Low / none** | Published as usual (the log notes any related story) |
+
+**To remove after the trial:** the `duplicate` / `skipped_duplicates` parts of the schema and rules in `summarize.ts`, the review branch in `pipeline.ts` (`toStory`, `write`), `reviewQueue` / `decideReview` in `db.ts`, the review action in `api/admin/news`, and the Review section in `NewsTab.tsx`. Keep the "one story per subject" rule. Before removing, look at the decisions: `SELECT title_en, review FROM news WHERE review IS NOT NULL`.
+
 ### Source types
 
 | Type | How it's read | Notes |

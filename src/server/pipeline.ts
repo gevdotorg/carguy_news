@@ -11,7 +11,7 @@ import type { NewsItem } from '../lib/types';
 import type { Source } from '../lib/admin-validate';
 import { getSetting, insertStory, listSources, recentTitles, sourceStatus } from './db';
 import { readSource, READABLE_TYPES, searchTerms, type FeedItem } from './feeds';
-import { MAX_STORIES_PER_RUN, writeStories, type Draft } from './summarize';
+import { MAX_STORIES_PER_RUN, writeStories, type Draft, type SkippedDuplicate } from './summarize';
 import { sendStories } from './telegram';
 import { pushStories } from './push';
 import { nowIso, type Env } from './env';
@@ -72,6 +72,8 @@ async function toStory(d: Draft, candidates: FeedItem[]): Promise<NewsItem> {
     summary: { en: d.summary_en.trim(), hy: d.summary_hy.trim() },
     source: { name: main.sourceName, url: main.url },
     media: video?.youtubeId ? { type: 'youtube', id: video.youtubeId } : { type: 'artwork' },
+    // Medium-confidence duplicates wait in the admin's review list instead of being published
+    ...(d.duplicate?.confidence === 'medium' ? { review: { confidence: 'medium' as const, of: d.duplicate.of, reason: d.duplicate.reason } } : {}),
   };
 }
 
@@ -163,9 +165,11 @@ async function write(env: Env, job: Job) {
   }
 
   let drafts: Draft[] = [];
+  let skippedDup: SkippedDuplicate[] = [];
   try {
     const r = await writeStories(env, candidates, await recentTitles(db));
     drafts = r.drafts;
+    skippedDup = r.skipped;
     job.costUsd += r.costUsd;
     log(`${r.model}: ${drafts.length} stories from ${candidates.length} items ($${r.costUsd.toFixed(3)}).`);
   } catch (err) {
@@ -183,15 +187,24 @@ async function write(env: Env, job: Job) {
       .bind(c.url, c.sourceId, c.title.slice(0, 300), storyOf.get(i + 1) ?? null, job.started)),
     db.prepare('DELETE FROM seen WHERE seen_at < ?').bind(new Date(Date.now() - SEEN_DAYS * 86400e3).toISOString()),
   ]);
-  job.published = stories.length;
-  job.stories = stories.map(s => s.id);
-  stories.forEach(s => log(`+ [${s.category}] ${s.title.en}`));
-  const skipped = candidates.filter((_, i) => !storyOf.has(i + 1));
+  const published = stories.filter(s => !s.review);
+  job.published = published.length;
+  job.stories = published.map(s => s.id);
+  published.forEach(s => {
+    const d = drafts[stories.indexOf(s)];
+    log(`+ [${s.category}] ${s.title.en}${d?.duplicate?.confidence === 'low' ? `  (related to: ${d.duplicate.of})` : ''}`);
+  });
+  stories.filter(s => s.review).forEach(s => log(`? For review, may repeat "${s.review!.of}": ${s.title.en} — ${s.review!.reason}`));
+  // Certain (high-confidence) duplicates: not written and not kept anywhere, only counted
+  const dupOf = new Map<number, SkippedDuplicate>();
+  skippedDup.forEach(d => d.sources.forEach(n => dupOf.set(n, d)));
+  if (dupOf.size) log(`${dupOf.size} items skipped as certain duplicates of stories we already have.`);
+  const skipped = candidates.filter((_, i) => !storyOf.has(i + 1) && !dupOf.has(i + 1));
   if (skipped.length) {
-    log(`Skipped ${skipped.length} (not news, or already covered):`);
+    log(`Skipped ${skipped.length} (not news for us):`);
     skipped.slice(0, 40).forEach(c => log(`  · ${c.sourceName}: ${c.title.slice(0, 110)}`));
   }
-  job.notify = await planNotify(env, stories.length);
+  job.notify = await planNotify(env, published.length);
 }
 
 /** Notification batches: Telegram sends one message per story per subscriber, push one signal per subscriber. */

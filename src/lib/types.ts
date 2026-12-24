@@ -10,6 +10,8 @@ export type NewsItem = {
   insider?: boolean;
   sample?: boolean;
   hidden?: boolean;
+  /** Possible duplicate held for review (temporary) */
+  review?: DuplicateReview;
   date: string;
   title: Localized;
   summary: Localized;
@@ -35,3 +37,5 @@ export type CalendarEvent = {
   link?: string;
   source?: string;
 };
+
+export type DuplicateReview = { confidence: 'low' | 'medium' | 'high'; of: string; reason: string; decision?: 'published' | 'rejected'; decided_at?: string };
