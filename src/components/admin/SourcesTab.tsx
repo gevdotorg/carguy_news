@@ -4,8 +4,9 @@ import { api, type Status } from './shared';
 import DeleteButton from './DeleteButton';
 import { feedUrl, type Source, type SourceType } from '@/lib/admin-validate';
 
+type AutoCheck = { ok: number; items: number; error: string | null; checked_at: string };
 type Check = { ok: boolean; items?: number; latest?: string | null; status?: number; error?: string; title?: string };
-const API = '/api/news-sources';
+const API = '/api/admin/sources';
 const TYPE_LABEL: Record<SourceType, string> = { rss: 'RSS', youtube: 'YouTube', 'google-news': 'Google News', instagram: 'Instagram', telegram: 'Telegram', newsletter: 'Newsletter', website: 'Website' };
 const TYPE_OPTION: Record<SourceType, string> = { rss: 'Website feed (RSS)', youtube: 'YouTube channel', 'google-news': 'Google News search', instagram: 'Instagram account', telegram: 'Telegram channel', newsletter: 'Email newsletter', website: 'Website (no feed)' };
 const HINTS: Record<SourceType, [string, string]> = {
@@ -25,17 +26,18 @@ const checkText = (r: Check) => r.ok
   ? `✓ ${r.items} ${r.items === 1 ? 'item' : 'items'}${r.latest ? ` · latest ${new Date(r.latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}`
   : `✗ ${r.error || (r.status && r.status !== 200 ? `HTTP ${r.status}` : 'no feed items found')}`;
 const test = (type: string, address: string) =>
-  api<Check>(`/api/test-source?url=${encodeURIComponent(feedUrl(type, address))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
+  api<Check>(`/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
 
 export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
+  const [auto, setAuto] = useState<Record<string, AutoCheck>>({});
   const [form, setForm] = useState(EMPTY);
   const [filter, setFilter] = useState('all');
   const [formCheck, setFormCheck] = useState<{ text: string; kind: string } | null>(null);
   const [checks, setChecks] = useState<Record<string, Check | 'busy'>>({});
   const formRef = useRef<HTMLFormElement>(null);
 
-  const load = () => api<{ sources: Source[] }>(API).then(d => setSources(d.sources || []));
+  const load = () => api<{ sources: Source[]; status?: Record<string, AutoCheck> }>(API).then(d => { setSources(d.sources || []); setAuto(d.status || {}); });
   useEffect(() => { load().catch(err => setStatus({ msg: (err as Error).message, kind: 'err' })); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function save(next: Source[], okMsg: string) {
@@ -135,6 +137,11 @@ export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => vo
                 <code>{s.address}</code>
                 <small>{[s.category, s.lang, s.note].filter(Boolean).join(' · ')}</small>
                 {c && c !== 'busy' && <div className={`src-check ${c.ok ? 'ok' : 'err'}`}>{checkText(c)}</div>}
+                {!c && auto[s.id] && (
+                  <div className={`src-check ${auto[s.id].ok ? 'ok' : 'err'}`}>
+                    {auto[s.id].ok ? `✓ ${auto[s.id].items} items` : `✗ ${auto[s.id].error || 'failed'}`} · last news check {new Date(auto[s.id].checked_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                  </div>
+                )}
               </div>
               <div className="admin-btns">
                 {TESTABLE.includes(s.type) && <button className="btn ghost" onClick={() => testRow(s)} disabled={c === 'busy'}>{c === 'busy' ? '…' : 'Ստուգել'}</button>}

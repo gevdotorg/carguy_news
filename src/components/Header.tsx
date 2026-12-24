@@ -3,7 +3,7 @@ import { getT, type Locale } from '@/lib/i18n';
 import ThemeButton from './ThemeButton';
 import LangSwitch from './LangSwitch';
 
-type Active = 'home' | 'news' | 'calendar';
+type Active = 'home' | 'news' | 'calendar' | 'other';
 
 export default function Header({ lang, active, overHero = false }: { lang: Locale; active: Active; overHero?: boolean }) {
   const t = getT(lang);

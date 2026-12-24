@@ -16,6 +16,9 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
   return { alternates: { canonical: `/${lang}`, languages: { hy: '/hy', en: '/en' } } };
 }
 
+// News comes from the database, so this page is built on each visit.
+export const dynamic = 'force-dynamic';
+
 const POSTS = [
   { handle: 'thecarguyarm', url: 'https://www.instagram.com/p/DejqUs1IxXH/' },
   { handle: 'dappermettuner_team', url: 'https://www.instagram.com/p/DXeJIcajCsD/' },
@@ -25,7 +28,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getT(lang);
-  const news = getNews();
+  const news = await getNews(3);
   const latest = news.slice(0, 3);
 
   return (
@@ -53,7 +56,12 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <p className="lead">{t('sub.text')}</p>
           <Subscribe
             cats={(['drift', 'rally', 'f1'] as const).map(key => ({ key, name: t('cat.' + key), desc: t(`cat.${key}.desc`) }))}
-            labels={{ telegram: t('btn.telegram'), push: t('btn.push'), tgSoon: t('tg.soon'), pushSoon: t('push.soon') }}
+            lang={lang}
+            labels={{
+              telegram: t('btn.telegram'), push: t('btn.push'), tgSoon: t('tg.soon'), pushSoon: t('push.soon'),
+              pushOn: t('push.on'), pushOff: t('push.off'), pushOffDone: t('push.offDone'), pushDenied: t('push.denied'),
+              pushUnsupported: t('push.unsupported'), pushIos: t('push.ios'), pushError: t('push.error'),
+            }}
           />
         </div>
       </section>

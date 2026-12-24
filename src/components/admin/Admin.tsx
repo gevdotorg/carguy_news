@@ -4,6 +4,7 @@ import Link from 'next/link';
 import ThemeButton from '@/components/ThemeButton';
 import EventsTab from './EventsTab';
 import SourcesTab from './SourcesTab';
+import NewsTab from './NewsTab';
 import type { Status } from './shared';
 
 export default function Admin() {
@@ -13,7 +14,8 @@ export default function Admin() {
     () => location.hash,
     () => '',
   );
-  const tab = hash === '#sources' ? 'sources' : 'events';
+  type Tab = 'news' | 'events' | 'sources';
+  const tab: Tab = hash === '#sources' ? 'sources' : hash === '#events' ? 'events' : 'news';
   const [status, setStatus] = useState<Status>(null);
   useEffect(() => {
     if (status?.kind !== 'ok') return;
@@ -21,7 +23,7 @@ export default function Admin() {
     return () => clearTimeout(id);
   }, [status]);
 
-  const show = (t: 'events' | 'sources') => { setStatus(null); location.replace(t === 'sources' ? '#sources' : '#events'); };
+  const show = (t: Tab) => { setStatus(null); location.replace('#' + t); };
 
   return (
     <>
@@ -39,11 +41,12 @@ export default function Admin() {
       <main className="section">
         <div className="wrap admin-wrap">
           <div className="admin-tabs" role="tablist">
+            <button role="tab" aria-selected={tab === 'news'} className={tab === 'news' ? 'on' : ''} onClick={() => show('news')}>Լուրեր <span>News</span></button>
             <button role="tab" aria-selected={tab === 'events'} className={tab === 'events' ? 'on' : ''} onClick={() => show('events')}>Մրցումներ <span>Armenian events</span></button>
             <button role="tab" aria-selected={tab === 'sources'} className={tab === 'sources' ? 'on' : ''} onClick={() => show('sources')}>Աղբյուրներ <span>News sources</span></button>
           </div>
           <div className={`admin-status ${status?.kind || ''}`} role="status">{status?.msg}</div>
-          {tab === 'events' ? <EventsTab setStatus={setStatus} /> : <SourcesTab setStatus={setStatus} />}
+          {tab === 'news' ? <NewsTab setStatus={setStatus} /> : tab === 'events' ? <EventsTab setStatus={setStatus} /> : <SourcesTab setStatus={setStatus} />}
         </div>
       </main>
     </>

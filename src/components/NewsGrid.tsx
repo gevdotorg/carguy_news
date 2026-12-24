@@ -1,11 +1,11 @@
 'use client';
 import { useState } from 'react';
-import type { NewsItem } from '@/lib/data';
+import type { NewsItem } from '@/lib/types';
 import type { Locale } from '@/lib/i18n';
 import NewsCard from './NewsCard';
 import { useInstagram } from './InstagramEmbeds';
 
-type Filter = 'all' | 'drift' | 'rally' | 'f1';
+type Filter = 'all' | 'drift' | 'rally' | 'f1' | 'wec';
 
 export default function NewsGrid({ items, lang, labels, sampleNote }: {
   items: NewsItem[]; lang: Locale; labels: Record<Filter, string>; sampleNote: string;

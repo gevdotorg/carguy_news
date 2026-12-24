@@ -8,6 +8,7 @@ export default function Footer({ lang, modelCredit = false }: { lang: Locale; mo
         <div className="footer-brand">
           <a href="https://www.instagram.com/thecarguyarm/" target="_blank" rel="noopener">@thecarguyarm</a>
           <a href="https://www.instagram.com/dappermettuner_team/" target="_blank" rel="noopener">@dappermettuner_team</a>
+          <a href={`/${lang}/privacy`}>{t('footer.privacy')}</a>
         </div>
         {modelCredit && (
           <div className="credit">

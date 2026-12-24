@@ -231,3 +231,7 @@ html { scroll-behavior: smooth; }
 .related-title { margin: 64px 0 18px; }
 .article-skeleton { height: 420px; border-radius: 14px; background: linear-gradient(90deg, var(--btn) 25%, var(--btn-hover) 50%, var(--btn) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Privacy page */
+.privacy h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.privacy p { line-height: 1.65; margin: 0 0 10px; }

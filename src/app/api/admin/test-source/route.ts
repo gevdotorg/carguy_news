@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { canWrite } from '@/lib/admin-store';
+import { guardAdmin } from '@/server/next';
 
 // Checks whether a feed works (admin "Test" button). Public https addresses only.
 async function testFeed(target: string) {
@@ -19,7 +19,8 @@ async function testFeed(target: string) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!canWrite()) return Response.json({ ok: false, error: 'Not available here yet' }, { status: 403 });
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
   const url = req.nextUrl.searchParams.get('url') || '';
   return Response.json(await testFeed(url).catch(err => ({ ok: false, error: (err as Error).message })));
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { NewsItem } from '@/lib/data';
+import type { NewsItem } from '@/lib/types';
 import { formatNewsDate, getT, type Locale } from '@/lib/i18n';
 import { InstagramPost } from './InstagramEmbeds';
 

@@ -6,6 +6,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import NewsGrid from '@/components/NewsGrid';
 
+// News comes from the database, so this page is built on each visit.
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params }: PageProps<'/[lang]/news'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
@@ -16,6 +19,7 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/news'>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getT(lang);
+  const items = await getNews();
   return (
     <div className="page">
       <Header lang={lang} active="news" />
@@ -23,10 +27,10 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/news'>) {
         <div className="wrap">
           <h1 className="page-title">{t('news.title')}</h1>
           <NewsGrid
-            items={getNews()}
+            items={items}
             lang={lang}
             sampleNote={t('news.sample')}
-            labels={{ all: t('filter.all'), drift: t('cat.drift'), rally: t('cat.rally'), f1: t('cat.f1') }}
+            labels={{ all: t('filter.all'), drift: t('cat.drift'), rally: t('cat.rally'), f1: t('cat.f1'), wec: t('cat.wec') }}
           />
         </div>
       </main>

@@ -1,0 +1,23 @@
+-- Starting list of news sources (from src/data/news-sources.json)
+INSERT INTO sources (id, sort, data) VALUES
+('src-01', 0, '{"name":"Formula1.com (official)","type":"rss","address":"https://www.formula1.com/en/latest/all.xml","category":"f1","lang":"en","active":true}'),
+('src-02', 1, '{"name":"Autosport — F1","type":"rss","address":"https://www.autosport.com/rss/f1/news/","category":"f1","lang":"en","active":true}'),
+('src-03', 2, '{"name":"Motorsport.com — F1","type":"rss","address":"https://www.motorsport.com/rss/f1/news/","category":"f1","lang":"en","active":true}'),
+('src-04', 3, '{"name":"The Race","type":"rss","address":"https://www.the-race.com/feed/","category":"mixed","lang":"en","active":true}'),
+('src-05', 4, '{"name":"RaceFans","type":"rss","address":"https://www.racefans.net/feed/","category":"f1","lang":"en","active":true}'),
+('src-06', 5, '{"name":"PlanetF1","type":"rss","address":"https://www.planetf1.com/feed","category":"f1","lang":"en","active":true}'),
+('src-07', 6, '{"name":"Formula 1 YouTube","type":"youtube","address":"https://www.youtube.com/feeds/videos.xml?channel_id=UCB_qr75-ydFVKSF9Dmo6izg","category":"f1","lang":"en","active":true}'),
+('src-08', 7, '{"name":"Autosport — WRC","type":"rss","address":"https://www.autosport.com/rss/wrc/news/","category":"rally","lang":"en","active":true}'),
+('src-09', 8, '{"name":"Motorsport.com — WRC","type":"rss","address":"https://www.motorsport.com/rss/wrc/news/","category":"rally","lang":"en","active":true}'),
+('src-10', 9, '{"name":"Motorsport.com — all rally","type":"rss","address":"https://www.motorsport.com/rss/category/rally/news/","category":"rally","lang":"en","active":true}'),
+('src-11', 10, '{"name":"DirtFish","type":"rss","address":"https://dirtfish.com/feed/","category":"rally","lang":"en","active":true}'),
+('src-12', 11, '{"name":"WRC YouTube (official)","type":"youtube","address":"https://www.youtube.com/feeds/videos.xml?channel_id=UC5G6kTnHXDz0WIBC2VGBOqg","category":"rally","lang":"en","active":true}'),
+('src-13', 12, '{"name":"DirtFish YouTube","type":"youtube","address":"https://www.youtube.com/feeds/videos.xml?channel_id=UCKwIWByGLhE8tuUIjddZt5Q","category":"rally","lang":"en","active":true}'),
+('src-14', 13, '{"name":"Formula DRIFT news (official)","type":"rss","address":"https://news.formulad.com/feed/","category":"drift","lang":"en","active":true}'),
+('src-15', 14, '{"name":"Formula DRIFT YouTube","type":"youtube","address":"https://www.youtube.com/feeds/videos.xml?channel_id=UCLqU1MEK55LYkV3M8W8DbhQ","category":"drift","lang":"en","active":true}'),
+('src-16', 15, '{"name":"Google News — drift series","type":"google-news","address":"\"Formula Drift\" OR \"Drift Masters\" OR \"RDS GP\"","category":"drift","lang":"en","active":true}'),
+('src-17', 16, '{"name":"Google News — James Deane","type":"google-news","address":"\"James Deane\" drift","category":"drift","lang":"en","active":true}'),
+('src-18', 17, '{"name":"Speedhunters","type":"rss","address":"https://www.speedhunters.com/feed/","category":"drift","lang":"en","active":true,"note":"Did not respond on 24 Dec 2026 — retry"}'),
+('src-19', 18, '{"name":"Formula DRIFT Instagram","type":"instagram","address":"formuladrift","category":"drift","lang":"en","active":true,"note":"Needs Instagram API connection (Cloudflare step)"}'),
+('src-20', 19, '{"name":"Motorsport.com — WEC","type":"rss","address":"https://www.motorsport.com/rss/wec/news/","category":"wec","lang":"en","active":true}'),
+('src-21', 20, '{"name":"Autosport — WEC","type":"rss","address":"https://www.autosport.com/rss/wec/news/","category":"wec","lang":"en","active":true}');

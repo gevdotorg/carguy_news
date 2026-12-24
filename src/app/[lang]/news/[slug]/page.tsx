@@ -3,21 +3,20 @@ import { notFound } from 'next/navigation';
 import { lang as rootLang } from 'next/root-params';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { formatNewsDate, getT, isLocale, LOCALES, type Locale } from '@/lib/i18n';
-import { getNews, getNewsItem } from '@/lib/data';
+import { formatNewsDate, getT, isLocale, type Locale } from '@/lib/i18n';
+import { getNewsItem, getRelated } from '@/lib/data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import NewsCard, { Badges, NewsMedia } from '@/components/NewsCard';
 import InstagramLoader from '@/components/InstagramEmbeds';
 
-export function generateStaticParams() {
-  return LOCALES.flatMap(lang => getNews().map(n => ({ lang, slug: n.id })));
-}
+// Stories come from the database, so this page is built on each visit.
+export const dynamic = 'force-dynamic';
 
 // Title, summary and link preview for Google, Telegram, Instagram and other apps
 export async function generateMetadata({ params }: PageProps<'/[lang]/news/[slug]'>): Promise<Metadata> {
   const { lang, slug } = await params;
-  const item = getNewsItem(slug);
+  const item = await getNewsItem(slug);
   if (!item || !isLocale(lang)) return {};
   const title = item.title[lang] || item.title.en;
   const description = item.summary[lang] || item.summary.en;
@@ -52,11 +51,11 @@ export default async function Article({ params }: PageProps<'/[lang]/news/[slug]
 
 async function Story({ params, lang }: { params: PageProps<'/[lang]/news/[slug]'>['params']; lang: Locale }) {
   const { slug } = await params;
-  const item = getNewsItem(slug);
+  const item = await getNewsItem(slug);
   if (!item) notFound();
   const t = getT(lang);
   const title = item.title[lang] || item.title.en;
-  const related = getNews().filter(n => n.id !== item.id && n.category === item.category).slice(0, 3);
+  const related = await getRelated(item);
 
   return (
     <>

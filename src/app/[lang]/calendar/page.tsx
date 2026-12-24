@@ -6,6 +6,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Calendar from '@/components/Calendar';
 
+// Armenian events come from the database, so this page is built on each visit.
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params }: PageProps<'/[lang]/calendar'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
@@ -17,7 +20,7 @@ export default async function CalendarPage({ params }: PageProps<'/[lang]/calend
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getT(lang);
-  const { events, updated } = getCalendar();
+  const { events, updated } = await getCalendar();
   return (
     <div className="page">
       <Header lang={lang} active="calendar" />

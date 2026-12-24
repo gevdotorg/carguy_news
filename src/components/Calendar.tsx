@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useNow } from '@/lib/use-now';
-import type { CalendarEvent, Category, Localized } from '@/lib/data';
+import type { CalendarEvent, Category, Localized } from '@/lib/types';
 import { getT, HY_MONTHS, HY_MONTHS_GEN, type Locale } from '@/lib/i18n';
 
 type Filter = 'all' | Category;

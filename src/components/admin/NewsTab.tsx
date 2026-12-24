@@ -1,0 +1,127 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { api, type Status } from './shared';
+import DeleteButton from './DeleteButton';
+import type { NewsItem } from '@/lib/types';
+
+type Run = { id: number; started_at: string; trigger: string; fetched: number; candidates: number; published: number; cost_usd: number; log: string };
+type Overview = {
+  setup: { claude: boolean; telegram: boolean; push: boolean; login: boolean };
+  model: string; budget: number; spentToday: number; paused: boolean;
+  subscribers: { telegram: number; push: number };
+  runs: Run[];
+};
+
+const when = (s: string) => new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const SETUP: [keyof Overview['setup'], string, string][] = [
+  ['claude', 'Claude', 'writes the stories'],
+  ['telegram', 'Telegram bot', 'sends news to subscribers'],
+  ['push', 'Browser notifications', 'keys for Web Push'],
+  ['login', 'Admin login', 'Cloudflare Access'],
+];
+
+export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void }) {
+  const [info, setInfo] = useState<Overview | null>(null);
+  const [items, setItems] = useState<NewsItem[]>([]);
+  const [busy, setBusy] = useState('');
+  const [openRun, setOpenRun] = useState<number | null>(null);
+
+  const load = () => Promise.all([
+    api<Overview>('/api/admin/status').then(setInfo),
+    api<{ items: NewsItem[] }>('/api/admin/news').then(d => setItems(d.items || [])),
+  ]).catch(err => setStatus({ msg: (err as Error).message, kind: 'err' }));
+  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function action(name: string, okMsg: string) {
+    setBusy(name);
+    try {
+      const r = await api<{ log?: string[]; bot?: string }>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: name }) });
+      setStatus({ msg: name === 'telegram' && r.bot ? `${okMsg} @${r.bot}` : okMsg, kind: 'ok' });
+      if (name === 'run') setOpenRun(-1);
+      await load();
+    } catch (err) { setStatus({ msg: (err as Error).message, kind: 'err' }); }
+    setBusy('');
+  }
+
+  async function story(id: string, body: object, okMsg: string) {
+    try { await api('/api/admin/news', { method: 'POST', body: JSON.stringify({ id, ...body }) }); await load(); setStatus({ msg: okMsg, kind: 'ok' }); }
+    catch (err) { setStatus({ msg: (err as Error).message, kind: 'err' }); }
+  }
+
+  const runs = info?.runs || [];
+  const shownRun = openRun === -1 ? runs[0]?.id : openRun;
+
+  return (
+    <section>
+      <h1 className="page-title">Լուրեր <small>News</small></h1>
+
+      {info && (
+        <div className="admin-panel">
+          <div className="setup-grid">
+            {SETUP.map(([k, name, desc]) => (
+              <div key={k} className={`setup-item ${info.setup[k] ? 'ok' : 'off'}`}>
+                <b>{info.setup[k] ? '✓' : '○'} {name}</b><small>{info.setup[k] ? desc : 'not set up yet'}</small>
+              </div>
+            ))}
+          </div>
+          <p className="admin-facts">
+            Subscribers: <b>{info.subscribers.telegram}</b> Telegram · <b>{info.subscribers.push}</b> browsers
+            {' · '}AI today: <b>${info.spentToday.toFixed(2)}</b> of ${info.budget} ({info.model})
+            {info.paused && <> · <b className="err-text">paused</b></>}
+          </p>
+          <div className="admin-actions">
+            <button className="btn primary" disabled={!!busy} onClick={() => action('run', 'Ստուգված է ✓ News checked')}>
+              {busy === 'run' ? 'Ստուգվում է… Checking…' : <>Ստուգել հիմա <span>Check news now</span></>}
+            </button>
+            <button className="btn ghost" disabled={!!busy} onClick={() => action(info.paused ? 'resume' : 'pause', info.paused ? 'Resumed ✓' : 'Paused ✓')}>
+              {info.paused ? <>Վերսկսել <span>Resume automatic checks</span></> : <>Դադար <span>Pause automatic checks</span></>}
+            </button>
+            {info.setup.telegram && (
+              <button className="btn ghost" disabled={!!busy} onClick={() => action('telegram', 'Bot connected ✓')}>
+                Միացնել բոտը <span>Connect Telegram bot</span>
+              </button>
+            )}
+          </div>
+
+          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 30 min)</small></h2>
+          <div className="admin-list runs">
+            {runs.length === 0 && <p className="sample-note">No checks yet.</p>}
+            {runs.map(r => (
+              <div key={r.id} className="run">
+                <button className="run-head" onClick={() => setOpenRun(shownRun === r.id ? null : r.id)} aria-expanded={shownRun === r.id}>
+                  <span>{when(r.started_at)}</span>
+                  <span>{r.trigger === 'admin' ? 'by hand' : 'automatic'}</span>
+                  <span>{r.candidates} new items</span>
+                  <b>{r.published} published</b>
+                  <span>${(r.cost_usd || 0).toFixed(3)}</span>
+                </button>
+                {shownRun === r.id && <pre className="run-log">{r.log}</pre>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <h2 className="admin-h2">Նյութեր <small>Stories ({items.length})</small></h2>
+      <div className="admin-list">
+        {items.length === 0 && <p className="sample-note">Դեռ նյութեր չկան։ The site shows sample stories until the first real one is published.</p>}
+        {items.map(n => (
+          <div key={n.id} className={`admin-item${n.hidden ? ' past' : ''}`}>
+            <div className="admin-date">{when(n.date)}<br /><span className={`chip-sm cat-${n.category}`}>{n.category}</span></div>
+            <div className="admin-main">
+              <b>{n.title.hy}</b><span>{n.title.en}</span>
+              <small>{n.source?.name}{n.hidden ? ' · hidden' : ''}</small>
+            </div>
+            <div className="admin-btns">
+              <a className="btn ghost" href={`/hy/news/${n.id}`} target="_blank" rel="noopener">Դիտել</a>
+              {n.hidden
+                ? <button className="btn ghost" onClick={() => story(n.id, { status: 'published' }, 'Shown ✓')}>Ցույց տալ</button>
+                : <button className="btn ghost" onClick={() => story(n.id, { status: 'hidden' }, 'Hidden ✓')}>Թաքցնել</button>}
+              <DeleteButton onConfirm={() => story(n.id, { delete: true }, 'Ջնջված է ✓ Deleted')} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

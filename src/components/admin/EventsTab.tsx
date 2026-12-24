@@ -7,7 +7,7 @@ import DeleteButton from './DeleteButton';
 type Ev = { id: string; series: string; name: { hy: string; en: string }; venue: string; location: string; start: string; end: string; link?: string; note?: string };
 const EMPTY = { id: '', series: 'Drift', name_hy: '', name_en: '', venue: '', location: '', start: '', end: '', link: '', note: '' };
 const TYPES = ['Drift', 'Rally', 'Circuit racing', 'Hill climb', 'Drag racing', 'Karting', 'Car meet / show', 'Other'];
-const API = '/api/armenia-events';
+const API = '/api/admin/events';
 
 export default function EventsTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [events, setEvents] = useState<Ev[]>([]);
