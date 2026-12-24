@@ -1,7 +1,7 @@
 // The news job: read all active sources, find new items, let Claude write the stories,
-// publish them and notify subscribers. Runs every 30 minutes (and from the admin page).
+// publish them and notify subscribers. Runs every 2 hours (and from the admin page).
 import type { NewsItem } from '../lib/types';
-import { getSetting, insertStory, listSources, recentTitles } from './db';
+import { getSetting, insertStory, listSources, recentTitles, sourceStatus } from './db';
 import { readSource, READABLE_TYPES, type FeedItem } from './feeds';
 import { MAX_STORIES_PER_RUN, writeStories, type Draft } from './summarize';
 import { sendStories } from './telegram';
@@ -67,6 +67,7 @@ export async function runNews(env: Env, trigger: 'cron' | 'admin'): Promise<RunR
 
     // 1. Read every active source that has a feed
     const sources = (await listSources(db)).filter(s => s.active && READABLE_TYPES.includes(s.type));
+    const checkedBefore = await sourceStatus(db);
     const results = await Promise.allSettled(sources.map(readSource));
     const all: FeedItem[] = [];
     const status = results.map((r, i) => {
@@ -80,6 +81,19 @@ export async function runNews(env: Env, trigger: 'cron' | 'admin'): Promise<RunR
     });
     if (status.length) await db.batch(status);
     out.fetched = all.length;
+
+    // Some feeds (e.g. Formula1.com) have no dates. The first time we read such a feed we only
+    // remember its current items; after that, a new undated item counts as published now.
+    const baseline = all.filter(x => !x.date && !checkedBefore[x.sourceId]?.ok);
+    for (const x of all) if (!x.date && checkedBefore[x.sourceId]?.ok) x.date = started;
+    if (baseline.length) {
+      const known = await unseen(db, baseline);
+      for (let i = 0; i < known.length; i += 50) {
+        await db.batch(known.slice(i, i + 50).map(c => db.prepare('INSERT OR IGNORE INTO seen (url, source_id, title, story_id, seen_at) VALUES (?, ?, ?, NULL, ?)')
+          .bind(c.url, c.sourceId, c.title.slice(0, 300), started)));
+      }
+      log(`${known.length} undated items remembered as already seen (first check of their feed).`);
+    }
 
     // 2. Keep only recent items we have not seen yet (one per link and per headline)
     const cutoff = new Date(Date.now() - MAX_AGE_HOURS * 3600e3).toISOString();

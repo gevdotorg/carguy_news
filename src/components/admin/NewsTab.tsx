@@ -83,7 +83,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
             )}
           </div>
 
-          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 30 min)</small></h2>
+          <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 2 hours)</small></h2>
           <div className="admin-list runs">
             {runs.length === 0 && <p className="sample-note">No checks yet.</p>}
             {runs.map(r => (
