@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const SITE = 'https://carguy.gevorggasparyan.dev';
-const SECRETS = ['ANTHROPIC_API_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_WEBHOOK_SECRET', 'VAPID_PRIVATE_KEY', 'ADMIN_USERNAME', 'ADMIN_PASSWORD'];
+const SECRETS = ['ANTHROPIC_API_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_WEBHOOK_SECRET', 'VAPID_PRIVATE_KEY', 'ADMIN_USERNAME', 'ADMIN_PASSWORD', 'INTERNAL_SECRET'];
 
 const vars = Object.fromEntries(
   readFileSync('.dev.vars', 'utf8').split('\n')

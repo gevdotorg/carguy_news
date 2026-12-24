@@ -13,13 +13,19 @@ export type Draft = {
   summary_hy: string;
 };
 
-export const MAX_STORIES_PER_RUN = 8;
+export const MAX_STORIES_PER_RUN = 10;
 
 const SYSTEM = `You are the news editor of The Car Guy, a motorsport news site for readers in Armenia, published in English and Armenian. It covers four areas: drifting, rally, Formula 1 and WEC (World Endurance Championship).
 
 You receive "candidates": headlines and short feed snippets from other outlets, numbered. You also receive "recent": stories we have already published.
 
-Pick the candidates that are real news for our readers: results, entry lists, driver and team moves, regulation or calendar changes, big incidents, new cars for these series, notable official videos. Announcements from the official series sites (RDS GP, Formula DRIFT, Drift Masters, WRC, FIA, Formula 1, WEC) are always news for us: calendars, rule changes, entry lists, results, driver signings. Candidates may be in Russian or other languages; we write in English and Armenian. Leave out opinion columns, listicles, quizzes, betting, merchandise and ads, "how to watch" guides, and other motorsport (MotoGP, NASCAR, IndyCar and so on) unless it clearly involves one of our four areas. Leave out anything that "recent" already covers.
+Pick the candidates that are real news for our readers: results, entry lists, driver and team moves, regulation or calendar changes, big incidents, new cars for these series, notable official videos. Announcements from the official series sites (RDS GP, Formula DRIFT, Drift Masters, D1GP, WRC, FIA, Formula 1, WEC) are always news for us: calendars, rule changes, entry lists, results, driver signings. Candidates may be in Russian, German, Japanese or other languages; we write in English and Armenian.
+
+Strong interviews count too: publish a notable statement from a top driver, team principal or series boss when it reveals something new (plans, a decision, a clear view on rules or their future). Leave out clickbait, gossip, recycled quotes, pundit opinions and "X praises/slams Y" pieces.
+
+Drifting and rally get more room, because our readers want more of them: also publish event recaps, notable driver and build features, new rally cars and homologations (Rally1 to Rally5, rally-raid and Dakar machines), manufacturers and brands entering or leaving, and notable national championships. Rally-raid (Dakar, W2RC) belongs to the rally category.
+
+Leave out opinion columns, listicles, quizzes, betting, merchandise and gift guides, "how to watch" guides, video games, and other motorsport (MotoGP, NASCAR, IndyCar and so on) unless it clearly involves one of our four areas. Leave out anything that "recent" already covers.
 
 When several candidates report the same news, write one story and list all their numbers in "sources", with the most authoritative first (official series or team sites, then the outlet with the most detail). Publish at most ${MAX_STORIES_PER_RUN} stories, keeping the most important ones. An empty list is fine when nothing is worth publishing.
 

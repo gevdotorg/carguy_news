@@ -1,8 +1,7 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { deleteStory, listNews, saveStory, setStoryStatus } from '@/server/db';
 import { cleanStory } from '@/lib/admin-validate';
-import { sendStories } from '@/server/telegram';
-import { pushStories } from '@/server/push';
+import { notifyAll, selfHop } from '@/server/pipeline';
 
 export async function GET(req: Request) {
   const denied = await guardAdmin(req);
@@ -30,8 +29,8 @@ export async function POST(req: Request) {
       await saveStory(env.DB, story);
       let notified = 0;
       if (isNew && body.notify === true) {
-        const [a, b] = await Promise.all([sendStories(env, [story]).catch(() => 0), pushStories(env, [story]).catch(() => 0)]);
-        notified = a + b;
+        const sent = await notifyAll(env, [story], process.env.NODE_ENV === 'development' ? undefined : selfHop(env));
+        notified = sent.telegram + sent.push;
         await env.DB.prepare('UPDATE news SET notified = 1 WHERE id = ?').bind(story.id).run();
       }
       return Response.json({ ok: true, id: story.id, notified });

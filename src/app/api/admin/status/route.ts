@@ -1,6 +1,6 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { getSetting, setSetting } from '@/server/db';
-import { runNews } from '@/server/pipeline';
+import { runNews, selfHop } from '@/server/pipeline';
 import { connectBot } from '@/server/telegram';
 import { pushReady } from '@/server/push';
 import { loginConfigured } from '@/server/access';
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const env = await getEnv();
   const { action } = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   try {
-    if (action === 'run') return Response.json(await runNews(env, 'admin'));
+    if (action === 'run') return Response.json(await runNews(env, 'admin', process.env.NODE_ENV === 'development' ? undefined : selfHop(env)));
     if (action === 'pause' || action === 'resume') {
       await setSetting(env.DB, 'paused', action === 'pause' ? '1' : '0');
       return Response.json({ ok: true });

@@ -38,10 +38,10 @@ async function vapidAuth(env: Env, endpoint: string) {
 export const pushReady = (env: Env) => !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
 
 /** Sends a "new story" signal to every browser subscribed to the stories' categories. */
-export async function pushStories(env: Env, stories: NewsItem[]) {
+export async function pushStories(env: Env, stories: NewsItem[], slice = { offset: 0, limit: 1e6 }) {
   if (!pushReady(env) || !stories.length) return 0;
   const cats = new Set(stories.map(s => s.category));
-  const { results } = await env.DB.prepare('SELECT endpoint, cats FROM push_subs').all<{ endpoint: string; cats: string }>();
+  const { results } = await env.DB.prepare('SELECT endpoint, cats FROM push_subs ORDER BY endpoint LIMIT ? OFFSET ?').bind(slice.limit, slice.offset).all<{ endpoint: string; cats: string }>();
   let sent = 0;
   await Promise.all(results
     .filter(r => (JSON.parse(r.cats) as string[]).some(c => cats.has(c as NewsCategory)))

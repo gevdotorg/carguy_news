@@ -2,13 +2,13 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- the file only exists after a build
 // @ts-ignore `.open-next/worker.js` is generated at build time
 import { default as handler } from './.open-next/worker.js';
-import { runNews } from './src/server/pipeline';
+import { runNews, selfHop } from './src/server/pipeline';
 import type { Env } from './src/server/env';
 
 export default {
   fetch: handler.fetch,
 
   async scheduled(_event, env, ctx) {
-    ctx.waitUntil(runNews(env as Env, 'cron').then(r => console.log('news run', JSON.stringify(r))));
+    ctx.waitUntil(runNews(env as Env, 'cron', selfHop(env as Env)).then(r => console.log('news run', JSON.stringify(r))));
   },
 } satisfies ExportedHandler<CloudflareEnv>;

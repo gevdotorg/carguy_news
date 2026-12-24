@@ -119,9 +119,9 @@ export async function handleUpdate(env: Env, u: Update) {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Sends new stories to everyone subscribed to their category. Returns how many messages went out. */
-export async function sendStories(env: Env, stories: NewsItem[]) {
+export async function sendStories(env: Env, stories: NewsItem[], slice = { offset: 0, limit: 1e6 }) {
   if (!env.TELEGRAM_BOT_TOKEN || !stories.length) return 0;
-  const { results } = await env.DB.prepare('SELECT * FROM tg_subs').all<{ chat_id: number; lang: Lang; cats: string }>();
+  const { results } = await env.DB.prepare('SELECT * FROM tg_subs ORDER BY chat_id LIMIT ? OFFSET ?').bind(slice.limit, slice.offset).all<{ chat_id: number; lang: Lang; cats: string }>();
   let sent = 0;
   for (const r of results) {
     const cats: string[] = JSON.parse(r.cats);
