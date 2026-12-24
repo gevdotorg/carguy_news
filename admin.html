@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin — The Car Guy</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="page admin">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img class="logo-light" src="logos/carguy-black.png" alt="The Car Guy" height="40">
+    <img class="logo-dark" src="logos/carguy-white.png" alt="The Car Guy" height="40">
+  </a>
+  <nav class="site-nav">
+    <span class="admin-tag">Admin</span>
+    <a href="calendar.html" target="_blank">Calendar ↗</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Dark / light mode"><span></span></button>
+  </nav>
+</header>
+
+<main class="section">
+  <div class="wrap admin-wrap">
+    <div class="admin-tabs" role="tablist">
+      <button class="on" data-tab="events" role="tab">Մրցումներ <span>Armenian events</span></button>
+      <button data-tab="sources" role="tab">Աղբյուրներ <span>News sources</span></button>
+    </div>
+    <div id="status" class="admin-status" role="status"></div>
+
+    <section id="tab-events">
+    <h1 class="page-title">Հայաստանի մրցումներ <small>Armenian events</small></h1>
+
+    <form id="form" class="admin-form" autocomplete="off">
+      <input type="hidden" name="eid">
+      <div class="row2">
+        <label>Անվանում (հայերեն) <i>Name, Armenian</i><input name="name_hy" maxlength="160" placeholder="Դրիֆթի առաջնություն, 2-րդ փուլ"></label>
+        <label>Name (English)<input name="name_en" maxlength="160" placeholder="Armenian Drift Championship, Round 2"></label>
+      </div>
+      <div class="row3">
+        <label>Տեսակ <i>Type</i>
+          <select name="series">
+            <option>Drift</option><option>Rally</option><option>Circuit racing</option><option>Hill climb</option>
+            <option>Drag racing</option><option>Karting</option><option>Car meet / show</option><option>Other</option>
+          </select>
+        </label>
+        <label>Սկիզբ <i>Start</i><input type="date" name="start" required></label>
+        <label>Ավարտ <i>End (optional)</i><input type="date" name="end"></label>
+      </div>
+      <div class="row2">
+        <label>Վայր <i>Venue / track</i><input name="venue" maxlength="120" placeholder="Yerevan Ring"></label>
+        <label>Քաղաք <i>City</i><input name="location" maxlength="120" placeholder="Yerevan, Armenia"></label>
+      </div>
+      <div class="row2">
+        <label>Հղում <i>Link, e.g. Instagram post (optional)</i><input type="url" name="link" maxlength="500" placeholder="https://www.instagram.com/p/…"></label>
+        <label>Նշում <i>Short note (optional)</i><input name="note" maxlength="300" placeholder="Free entry for spectators"></label>
+      </div>
+      <div class="admin-actions">
+        <button class="btn primary" type="submit" id="submitBtn">Ավելացնել <span>Add event</span></button>
+        <button class="btn ghost" type="button" id="cancelBtn" hidden>Չեղարկել <span>Cancel</span></button>
+      </div>
+    </form>
+
+    <h2 class="admin-h2">Ցանկ <small>Events (<span id="count">0</span>)</small></h2>
+    <div id="list" class="admin-list"></div>
+    </section>
+
+    <section id="tab-sources" hidden>
+    <h1 class="page-title">Նորությունների աղբյուրներ <small>News sources</small></h1>
+    <p class="lead">Ավտոմատ համակարգը նորությունները կվերցնի միայն միացված աղբյուրներից։ <br><span class="muted-en">The automatic news system reads only the sources switched on here.</span></p>
+
+    <form id="srcForm" class="admin-form" autocomplete="off">
+      <input type="hidden" name="sid">
+      <div class="row3">
+        <label>Անվանում <i>Name</i><input name="name" maxlength="100" required placeholder="DriftClub News"></label>
+        <label>Տեսակ <i>Type</i>
+          <select name="type">
+            <option value="rss">Website feed (RSS)</option>
+            <option value="youtube">YouTube channel</option>
+            <option value="google-news">Google News search</option>
+            <option value="instagram">Instagram account</option>
+            <option value="telegram">Telegram channel</option>
+            <option value="newsletter">Email newsletter</option>
+            <option value="website">Website (no feed)</option>
+          </select>
+        </label>
+        <label>Կատեգորիա <i>Category</i>
+          <select name="category">
+            <option value="drift">Drifting</option><option value="rally">Rally</option><option value="f1">Formula 1</option>
+            <option value="wec">WEC</option><option value="mixed">Mixed</option>
+          </select>
+        </label>
+      </div>
+      <label>Հասցե <i id="addrHint">Feed link, e.g. https://site.com/feed/</i>
+        <div class="addr-row"><input name="address" maxlength="500" required><button class="btn ghost" type="button" id="testBtn">Ստուգել <span>Test</span></button></div>
+      </label>
+      <div id="testResult" class="test-result"></div>
+      <div class="row3">
+        <label>Լեզու <i>Language</i>
+          <select name="lang"><option value="en">English</option><option value="ru">Russian</option><option value="hy">Armenian</option><option value="other">Other</option></select>
+        </label>
+        <label class="span2">Նշում <i>Note (optional)</i><input name="note" maxlength="300"></label>
+      </div>
+      <div class="admin-actions">
+        <button class="btn primary" type="submit" id="srcSubmit">Ավելացնել <span>Add source</span></button>
+        <button class="btn ghost" type="button" id="srcCancel" hidden>Չեղարկել <span>Cancel</span></button>
+      </div>
+    </form>
+
+    <h2 class="admin-h2">Ցանկ <small>Sources (<span id="srcCount">0</span>, <span id="srcActive">0</span> on)</small></h2>
+    <div class="filters" id="srcFilters">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="drift">Drifting</button><button class="chip" data-f="rally">Rally</button>
+      <button class="chip" data-f="f1">Formula 1</button><button class="chip" data-f="wec">WEC</button><button class="chip" data-f="mixed">Mixed</button>
+    </div>
+    <div id="srcList" class="admin-list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/admin.js"></script>
+<script src="js/admin-sources.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Race Calendar — The Car Guy</title>
+<meta name="description" content="International racing calendar: drifting, rally, Formula 1 and WEC." />
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="page">
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="The Car Guy × Dapper Met Tuner — home">
+    <img class="logo-light" src="logos/carguy-black.png" alt="The Car Guy" height="48">
+    <img class="logo-dark" src="logos/carguy-white.png" alt="The Car Guy" height="48">
+    <span class="brand-x">×</span>
+    <img class="logo-light dmt" src="logos/dappermettuner-black.png" alt="Dapper Met Tuner" height="40">
+    <img class="logo-dark dmt" src="logos/dappermettuner-white.png" alt="Dapper Met Tuner" height="40">
+  </a>
+  <nav class="site-nav">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="news.html" data-i18n="nav.news">News</a>
+    <a href="calendar.html" class="active" data-i18n="nav.calendar">Calendar</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Dark / light mode" title="Dark / light mode"><span></span></button>
+    <button class="lang-btn" id="langBtn" aria-label="Switch language">ՀԱՅ</button>
+  </nav>
+</header>
+
+<main class="section cal-page">
+  <div class="wrap">
+    <h1 class="page-title" data-i18n="cal.title">Race calendar</h1>
+    <p class="lead" data-i18n="cal.lead">Every round of the season in one place. Times are shown in your local time zone.</p>
+
+    <div id="nextUp"></div>
+
+    <div class="cal-controls">
+      <div class="filters" id="calFilters">
+        <button class="chip on" data-filter="all" data-i18n="filter.all">All</button>
+        <button class="chip" data-filter="drift" data-i18n="cat.drift">Drifting</button>
+        <button class="chip" data-filter="rally" data-i18n="cat.rally">Rally</button>
+        <button class="chip" data-filter="f1" data-i18n="cat.f1">Formula 1</button>
+        <button class="chip" data-filter="wec" data-i18n="cat.wec">WEC</button>
+        <button class="chip" data-filter="armenia" data-i18n="cat.armenia">Armenia</button>
+      </div>
+      <div class="seg" id="calWhen">
+        <button class="on" data-when="upcoming" data-i18n="cal.upcoming">Upcoming</button>
+        <button data-when="past" data-i18n="cal.past">Past</button>
+      </div>
+    </div>
+
+    <div id="calList" class="cal-list"></div>
+    <p class="cal-foot"><span data-i18n="cal.sources">Dates from official series schedules and OpenF1.</span> <span id="calUpdated"></span></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a href="https://www.instagram.com/thecarguyarm/" target="_blank" rel="noopener">@thecarguyarm</a>
+      <a href="https://www.instagram.com/dappermettuner_team/" target="_blank" rel="noopener">@dappermettuner_team</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+<script src="js/calendar.js"></script>
+</body>
+</html>

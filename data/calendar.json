@@ -1,0 +1,2813 @@
+{
+ "updated": "2026-12-24T10:57:58.770Z",
+ "events": [
+  {
+   "id": "f1-2026-1304",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Pre-Season Testing",
+   "venue": "Sakhir",
+   "location": "Bahrain, Bahrain",
+   "start": "2026-02-11T07:00:00+00:00",
+   "end": "2026-02-13T16:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Day 1",
+     "start": "2026-02-11T07:00:00+00:00",
+     "end": "2026-02-11T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 2",
+     "start": "2026-02-12T07:00:00+00:00",
+     "end": "2026-02-12T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 3",
+     "start": "2026-02-13T07:00:00+00:00",
+     "end": "2026-02-13T16:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1305",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Pre-Season Testing",
+   "venue": "Sakhir",
+   "location": "Bahrain, Bahrain",
+   "start": "2026-02-18T07:00:00+00:00",
+   "end": "2026-02-20T16:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Day 1",
+     "start": "2026-02-18T07:00:00+00:00",
+     "end": "2026-02-18T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 2",
+     "start": "2026-02-19T07:00:00+00:00",
+     "end": "2026-02-19T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 3",
+     "start": "2026-02-20T07:00:00+00:00",
+     "end": "2026-02-20T16:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1279",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Australian Grand Prix",
+   "venue": "Melbourne",
+   "location": "Melbourne, Australia",
+   "start": "2026-03-06T01:30:00+00:00",
+   "end": "2026-03-08T06:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-03-06T01:30:00+00:00",
+     "end": "2026-03-06T02:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-03-06T05:00:00+00:00",
+     "end": "2026-03-06T06:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-03-07T01:30:00+00:00",
+     "end": "2026-03-07T02:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-03-07T05:00:00+00:00",
+     "end": "2026-03-07T06:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-03-08T04:00:00+00:00",
+     "end": "2026-03-08T06:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1280",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Chinese Grand Prix",
+   "venue": "Shanghai",
+   "location": "Shanghai, China",
+   "start": "2026-03-13T03:30:00+00:00",
+   "end": "2026-03-15T09:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-03-13T03:30:00+00:00",
+     "end": "2026-03-13T04:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-03-13T07:30:00+00:00",
+     "end": "2026-03-13T08:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-03-14T03:00:00+00:00",
+     "end": "2026-03-14T04:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-03-14T07:00:00+00:00",
+     "end": "2026-03-14T08:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-03-15T07:00:00+00:00",
+     "end": "2026-03-15T09:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1281",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Japanese Grand Prix",
+   "venue": "Suzuka",
+   "location": "Suzuka, Japan",
+   "start": "2026-03-27T02:30:00+00:00",
+   "end": "2026-03-29T07:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-03-27T02:30:00+00:00",
+     "end": "2026-03-27T03:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-03-27T06:00:00+00:00",
+     "end": "2026-03-27T07:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-03-28T02:30:00+00:00",
+     "end": "2026-03-28T03:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-03-28T06:00:00+00:00",
+     "end": "2026-03-28T07:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-03-29T05:00:00+00:00",
+     "end": "2026-03-29T07:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1282",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Bahrain Grand Prix",
+   "venue": "Sakhir",
+   "location": "Sakhir, Bahrain",
+   "start": "2026-04-10T11:30:00+00:00",
+   "end": "2026-04-12T17:00:00+00:00",
+   "cancelled": true,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-04-10T11:30:00+00:00",
+     "end": "2026-04-10T12:30:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-04-10T15:00:00+00:00",
+     "end": "2026-04-10T16:00:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-04-11T12:30:00+00:00",
+     "end": "2026-04-11T13:30:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-04-11T16:00:00+00:00",
+     "end": "2026-04-11T17:00:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Race",
+     "start": "2026-04-12T15:00:00+00:00",
+     "end": "2026-04-12T17:00:00+00:00",
+     "cancelled": true
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1283",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Saudi Arabian Grand Prix",
+   "venue": "Jeddah",
+   "location": "Jeddah, Saudi Arabia",
+   "start": "2026-04-17T13:30:00+00:00",
+   "end": "2026-04-19T19:00:00+00:00",
+   "cancelled": true,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-04-17T13:30:00+00:00",
+     "end": "2026-04-17T14:30:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-04-17T17:00:00+00:00",
+     "end": "2026-04-17T18:00:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-04-18T13:30:00+00:00",
+     "end": "2026-04-18T14:30:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-04-18T17:00:00+00:00",
+     "end": "2026-04-18T18:00:00+00:00",
+     "cancelled": true
+    },
+    {
+     "name": "Race",
+     "start": "2026-04-19T17:00:00+00:00",
+     "end": "2026-04-19T19:00:00+00:00",
+     "cancelled": true
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1284",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Miami Grand Prix",
+   "venue": "Miami",
+   "location": "Miami Gardens, United States",
+   "start": "2026-05-01T16:00:00+00:00",
+   "end": "2026-05-03T19:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-05-01T16:00:00+00:00",
+     "end": "2026-05-01T17:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-05-01T20:30:00+00:00",
+     "end": "2026-05-01T21:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-05-02T16:00:00+00:00",
+     "end": "2026-05-02T17:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-05-02T20:00:00+00:00",
+     "end": "2026-05-02T21:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-05-03T17:00:00+00:00",
+     "end": "2026-05-03T19:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1285",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Canadian Grand Prix",
+   "venue": "Montreal",
+   "location": "Montréal, Canada",
+   "start": "2026-05-22T16:30:00+00:00",
+   "end": "2026-05-24T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-05-22T16:30:00+00:00",
+     "end": "2026-05-22T17:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-05-22T20:30:00+00:00",
+     "end": "2026-05-22T21:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-05-23T16:00:00+00:00",
+     "end": "2026-05-23T17:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-05-23T20:00:00+00:00",
+     "end": "2026-05-23T21:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-05-24T20:00:00+00:00",
+     "end": "2026-05-24T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1286",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Monaco Grand Prix",
+   "venue": "Monte Carlo",
+   "location": "Monte Carlo, Monaco",
+   "start": "2026-06-05T11:30:00+00:00",
+   "end": "2026-06-07T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-06-05T11:30:00+00:00",
+     "end": "2026-06-05T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-06-05T15:00:00+00:00",
+     "end": "2026-06-05T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-06-06T10:30:00+00:00",
+     "end": "2026-06-06T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-06-06T14:00:00+00:00",
+     "end": "2026-06-06T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-06-07T13:00:00+00:00",
+     "end": "2026-06-07T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1287",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Barcelona Grand Prix",
+   "venue": "Catalunya",
+   "location": "Barcelona, Spain",
+   "start": "2026-06-12T11:30:00+00:00",
+   "end": "2026-06-14T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-06-12T11:30:00+00:00",
+     "end": "2026-06-12T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-06-12T15:00:00+00:00",
+     "end": "2026-06-12T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-06-13T10:30:00+00:00",
+     "end": "2026-06-13T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-06-13T14:00:00+00:00",
+     "end": "2026-06-13T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-06-14T13:00:00+00:00",
+     "end": "2026-06-14T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1288",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Austrian Grand Prix",
+   "venue": "Spielberg",
+   "location": "Spielberg, Austria",
+   "start": "2026-06-26T11:30:00+00:00",
+   "end": "2026-06-28T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-06-26T11:30:00+00:00",
+     "end": "2026-06-26T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-06-26T15:00:00+00:00",
+     "end": "2026-06-26T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-06-27T10:30:00+00:00",
+     "end": "2026-06-27T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-06-27T14:00:00+00:00",
+     "end": "2026-06-27T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-06-28T13:00:00+00:00",
+     "end": "2026-06-28T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1289",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "British Grand Prix",
+   "venue": "Silverstone",
+   "location": "Silverstone, United Kingdom",
+   "start": "2026-07-03T11:30:00+00:00",
+   "end": "2026-07-05T16:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-07-03T11:30:00+00:00",
+     "end": "2026-07-03T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-07-03T15:30:00+00:00",
+     "end": "2026-07-03T16:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-07-04T11:00:00+00:00",
+     "end": "2026-07-04T12:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-07-04T15:00:00+00:00",
+     "end": "2026-07-04T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-07-05T14:00:00+00:00",
+     "end": "2026-07-05T16:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1290",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Belgian Grand Prix",
+   "venue": "Spa-Francorchamps",
+   "location": "Spa-Francorchamps, Belgium",
+   "start": "2026-07-17T11:30:00+00:00",
+   "end": "2026-07-19T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-07-17T11:30:00+00:00",
+     "end": "2026-07-17T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-07-17T15:00:00+00:00",
+     "end": "2026-07-17T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-07-18T10:30:00+00:00",
+     "end": "2026-07-18T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-07-18T14:00:00+00:00",
+     "end": "2026-07-18T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-07-19T13:00:00+00:00",
+     "end": "2026-07-19T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1291",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Hungarian Grand Prix",
+   "venue": "Hungaroring",
+   "location": "Budapest, Hungary",
+   "start": "2026-07-24T11:30:00+00:00",
+   "end": "2026-07-26T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-07-24T11:30:00+00:00",
+     "end": "2026-07-24T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-07-24T15:00:00+00:00",
+     "end": "2026-07-24T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-07-25T10:30:00+00:00",
+     "end": "2026-07-25T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-07-25T14:00:00+00:00",
+     "end": "2026-07-25T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-07-26T13:00:00+00:00",
+     "end": "2026-07-26T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1292",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Dutch Grand Prix",
+   "venue": "Zandvoort",
+   "location": "Zandvoort, Netherlands",
+   "start": "2026-08-21T10:30:00+00:00",
+   "end": "2026-08-23T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-08-21T10:30:00+00:00",
+     "end": "2026-08-21T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-08-21T14:30:00+00:00",
+     "end": "2026-08-21T15:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-08-22T10:00:00+00:00",
+     "end": "2026-08-22T11:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-08-22T14:00:00+00:00",
+     "end": "2026-08-22T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-08-23T13:00:00+00:00",
+     "end": "2026-08-23T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1293",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Italian Grand Prix",
+   "venue": "Monza",
+   "location": "Monza, Italy",
+   "start": "2026-09-04T10:30:00+00:00",
+   "end": "2026-09-06T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-09-04T10:30:00+00:00",
+     "end": "2026-09-04T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-09-04T14:00:00+00:00",
+     "end": "2026-09-04T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-09-05T10:30:00+00:00",
+     "end": "2026-09-05T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-09-05T14:00:00+00:00",
+     "end": "2026-09-05T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-09-06T13:00:00+00:00",
+     "end": "2026-09-06T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1294",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Spanish Grand Prix",
+   "venue": "Madring",
+   "location": "Madrid, Spain",
+   "start": "2026-09-11T11:30:00+00:00",
+   "end": "2026-09-13T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-09-11T11:30:00+00:00",
+     "end": "2026-09-11T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-09-11T15:00:00+00:00",
+     "end": "2026-09-11T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-09-12T10:30:00+00:00",
+     "end": "2026-09-12T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-09-12T14:00:00+00:00",
+     "end": "2026-09-12T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-09-13T13:00:00+00:00",
+     "end": "2026-09-13T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1295",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Azerbaijan Grand Prix",
+   "venue": "Baku",
+   "location": "Baku, Azerbaijan",
+   "start": "2026-09-24T08:30:00+00:00",
+   "end": "2026-09-26T13:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-09-24T08:30:00+00:00",
+     "end": "2026-09-24T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-09-24T12:00:00+00:00",
+     "end": "2026-09-24T13:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-09-25T08:30:00+00:00",
+     "end": "2026-09-25T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-09-25T12:00:00+00:00",
+     "end": "2026-09-25T13:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-09-26T11:00:00+00:00",
+     "end": "2026-09-26T13:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1308",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Bahrain Grand Prix",
+   "venue": "Kuala Lumpur",
+   "location": "Kuala Lumpur, Bahrain",
+   "start": "2026-10-02T04:30:00+00:00",
+   "end": "2026-10-04T09:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-10-02T04:30:00+00:00",
+     "end": "2026-10-02T05:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-10-02T08:00:00+00:00",
+     "end": "2026-10-02T09:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-10-03T04:30:00+00:00",
+     "end": "2026-10-03T05:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-10-03T08:00:00+00:00",
+     "end": "2026-10-03T09:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-10-04T07:00:00+00:00",
+     "end": "2026-10-04T09:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1296",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Singapore Grand Prix",
+   "venue": "Singapore",
+   "location": "Marina Bay, Singapore",
+   "start": "2026-10-09T08:30:00+00:00",
+   "end": "2026-10-11T14:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-10-09T08:30:00+00:00",
+     "end": "2026-10-09T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2026-10-09T12:30:00+00:00",
+     "end": "2026-10-09T13:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2026-10-10T09:00:00+00:00",
+     "end": "2026-10-10T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-10-10T13:00:00+00:00",
+     "end": "2026-10-10T14:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-10-11T12:00:00+00:00",
+     "end": "2026-10-11T14:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1297",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "United States Grand Prix",
+   "venue": "Austin",
+   "location": "Austin, United States",
+   "start": "2026-10-23T17:30:00+00:00",
+   "end": "2026-10-25T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-10-23T17:30:00+00:00",
+     "end": "2026-10-23T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-10-23T21:00:00+00:00",
+     "end": "2026-10-23T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-10-24T17:30:00+00:00",
+     "end": "2026-10-24T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-10-24T21:00:00+00:00",
+     "end": "2026-10-24T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-10-25T20:00:00+00:00",
+     "end": "2026-10-25T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1298",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Mexico City Grand Prix",
+   "venue": "Mexico City",
+   "location": "Mexico City, Mexico",
+   "start": "2026-10-30T18:30:00+00:00",
+   "end": "2026-11-01T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-10-30T18:30:00+00:00",
+     "end": "2026-10-30T19:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-10-30T22:00:00+00:00",
+     "end": "2026-10-30T23:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-10-31T17:30:00+00:00",
+     "end": "2026-10-31T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-10-31T21:00:00+00:00",
+     "end": "2026-10-31T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-11-01T20:00:00+00:00",
+     "end": "2026-11-01T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1299",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "São Paulo Grand Prix",
+   "venue": "Interlagos",
+   "location": "São Paulo, Brazil",
+   "start": "2026-11-06T15:30:00+00:00",
+   "end": "2026-11-08T19:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-11-06T15:30:00+00:00",
+     "end": "2026-11-06T16:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-11-06T19:00:00+00:00",
+     "end": "2026-11-06T20:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-11-07T14:30:00+00:00",
+     "end": "2026-11-07T15:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-11-07T18:00:00+00:00",
+     "end": "2026-11-07T19:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-11-08T17:00:00+00:00",
+     "end": "2026-11-08T19:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1300",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Las Vegas Grand Prix",
+   "venue": "Las Vegas",
+   "location": "Las Vegas, United States",
+   "start": "2026-11-20T00:30:00+00:00",
+   "end": "2026-11-22T06:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-11-20T00:30:00+00:00",
+     "end": "2026-11-20T01:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-11-20T04:00:00+00:00",
+     "end": "2026-11-20T05:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-11-21T00:30:00+00:00",
+     "end": "2026-11-21T01:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-11-21T04:00:00+00:00",
+     "end": "2026-11-21T05:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-11-22T04:00:00+00:00",
+     "end": "2026-11-22T06:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1301",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Qatar Grand Prix",
+   "venue": "Lusail",
+   "location": "Lusail, Qatar",
+   "start": "2026-11-27T13:30:00+00:00",
+   "end": "2026-11-29T18:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-11-27T13:30:00+00:00",
+     "end": "2026-11-27T14:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-11-27T17:00:00+00:00",
+     "end": "2026-11-27T18:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-11-28T14:30:00+00:00",
+     "end": "2026-11-28T15:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-11-28T18:00:00+00:00",
+     "end": "2026-11-28T19:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-11-29T16:00:00+00:00",
+     "end": "2026-11-29T18:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2026-1302",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Abu Dhabi Grand Prix",
+   "venue": "Yas Marina Circuit",
+   "location": "Yas Marina, United Arab Emirates",
+   "start": "2026-12-04T09:30:00+00:00",
+   "end": "2026-12-06T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2026-12-04T09:30:00+00:00",
+     "end": "2026-12-04T10:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2026-12-04T13:00:00+00:00",
+     "end": "2026-12-04T14:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2026-12-05T10:30:00+00:00",
+     "end": "2026-12-05T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2026-12-05T14:00:00+00:00",
+     "end": "2026-12-05T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2026-12-06T13:00:00+00:00",
+     "end": "2026-12-06T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-1",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rallye Monte-Carlo",
+   "venue": "Monte Carlo",
+   "location": "Monaco",
+   "start": "2027-01-21",
+   "end": "2027-01-24",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "rds-winter-2027",
+   "category": "drift",
+   "series": "RDS",
+   "region": "Russia",
+   "name": "RDS Winter Cup — Ryazan",
+   "venue": "ATRON motorsport complex",
+   "location": "Ryazan, Russia",
+   "start": "2027-01-29",
+   "end": "2027-01-30",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "leagues": [
+    "Non-championship"
+   ]
+  },
+  {
+   "id": "wrc-2027-2",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Sweden",
+   "venue": "Umeå",
+   "location": "Sweden",
+   "start": "2027-02-18",
+   "end": "2027-02-21",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1309",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Pre-Season Testing",
+   "venue": "Sakhir",
+   "location": "Sakhir, Bahrain",
+   "start": "2027-02-24T04:00:00+00:00",
+   "end": "2027-02-27T12:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Day 1",
+     "start": "2027-02-24T04:00:00+00:00",
+     "end": "2027-02-24T12:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 2",
+     "start": "2027-02-25T04:00:00+00:00",
+     "end": "2027-02-25T12:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 3",
+     "start": "2027-02-26T04:00:00+00:00",
+     "end": "2027-02-26T12:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Day 4",
+     "start": "2027-02-27T04:00:00+00:00",
+     "end": "2027-02-27T12:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2027-1310",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Bahrain Grand Prix",
+   "venue": "Sakhir",
+   "location": "Bahrain, Bahrain",
+   "start": "2027-03-12T11:30:00+00:00",
+   "end": "2027-03-14T17:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-03-12T11:30:00+00:00",
+     "end": "2027-03-12T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-03-12T15:30:00+00:00",
+     "end": "2027-03-12T16:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-03-13T12:00:00+00:00",
+     "end": "2027-03-13T13:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-03-13T16:00:00+00:00",
+     "end": "2027-03-13T17:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-03-14T15:00:00+00:00",
+     "end": "2027-03-14T17:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-3",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Safari Rally Kenya",
+   "venue": "Naivasha",
+   "location": "Kenya",
+   "start": "2027-03-18",
+   "end": "2027-03-21",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1311",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Saudi Arabian Grand Prix",
+   "venue": "Jeddah",
+   "location": "Jeddah, Saudi Arabia",
+   "start": "2027-03-19T13:30:00+00:00",
+   "end": "2027-03-21T20:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-03-19T13:30:00+00:00",
+     "end": "2027-03-19T14:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-03-19T17:00:00+00:00",
+     "end": "2027-03-19T18:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-03-20T13:30:00+00:00",
+     "end": "2027-03-20T14:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-03-20T17:00:00+00:00",
+     "end": "2027-03-20T18:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-03-21T18:00:00+00:00",
+     "end": "2027-03-21T20:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fia-wec-2027-1",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "Qatar 1812km",
+   "venue": "Lusail International Circuit",
+   "location": "Lusail, Qatar",
+   "start": "2027-03-27",
+   "end": "2027-03-27",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "f1-2027-1312",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Australian Grand Prix",
+   "venue": "Melbourne",
+   "location": "Melbourne, Australia",
+   "start": "2027-04-02T02:30:00+00:00",
+   "end": "2027-04-04T07:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-04-02T02:30:00+00:00",
+     "end": "2027-04-02T03:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-04-02T06:30:00+00:00",
+     "end": "2027-04-02T07:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-04-03T02:00:00+00:00",
+     "end": "2027-04-03T03:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-04-03T06:00:00+00:00",
+     "end": "2027-04-03T07:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-04-04T05:00:00+00:00",
+     "end": "2027-04-04T07:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-4",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Croatia Rally",
+   "venue": "Rijeka",
+   "location": "Croatia",
+   "start": "2027-04-08",
+   "end": "2027-04-11",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "fd-2027-1",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 1 — Streets of Long Beach",
+   "venue": "Streets of Long Beach",
+   "location": "Long Beach, CA, USA",
+   "start": "2027-04-09",
+   "end": "2027-04-10",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "f1-2027-1313",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Japanese Grand Prix",
+   "venue": "Suzuka",
+   "location": "Suzuka, Japan",
+   "start": "2027-04-09T02:30:00+00:00",
+   "end": "2027-04-11T08:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-04-09T02:30:00+00:00",
+     "end": "2027-04-09T03:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-04-09T06:30:00+00:00",
+     "end": "2027-04-09T07:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-04-10T02:00:00+00:00",
+     "end": "2027-04-10T03:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-04-10T06:00:00+00:00",
+     "end": "2027-04-10T07:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-04-11T06:00:00+00:00",
+     "end": "2027-04-11T08:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fia-wec-2027-2",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Imola",
+   "venue": "Imola",
+   "location": "Italy",
+   "start": "2027-04-11",
+   "end": "2027-04-11",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "drift-masters-2027-1",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 1 — Croatia",
+   "venue": "Bugatti/Rimac Test Track",
+   "location": "Croatia",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "f1-2027-1314",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Chinese Grand Prix",
+   "venue": "Shanghai",
+   "location": "Shanghai, China",
+   "start": "2027-04-16T05:30:00+00:00",
+   "end": "2027-04-18T09:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-04-16T05:30:00+00:00",
+     "end": "2027-04-16T06:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-04-16T09:00:00+00:00",
+     "end": "2027-04-16T10:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-04-17T04:30:00+00:00",
+     "end": "2027-04-17T05:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-04-17T08:00:00+00:00",
+     "end": "2027-04-17T09:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-04-18T07:00:00+00:00",
+     "end": "2027-04-18T09:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fia-wec-2027-3",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Silverstone",
+   "venue": "Silverstone",
+   "location": "United Kingdom",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "drift-masters-2027-2",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 2 — Italy",
+   "venue": "Vallelunga Circuit",
+   "location": "Campagnano di Roma, Italy",
+   "start": "2027-04-30",
+   "end": "2027-05-01",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "f1-2027-1315",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Miami Grand Prix",
+   "venue": "Miami",
+   "location": "Miami Gardens, United States",
+   "start": "2027-04-30T17:30:00+00:00",
+   "end": "2027-05-02T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-04-30T17:30:00+00:00",
+     "end": "2027-04-30T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-04-30T21:00:00+00:00",
+     "end": "2027-04-30T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-05-01T16:30:00+00:00",
+     "end": "2027-05-01T17:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-05-01T20:00:00+00:00",
+     "end": "2027-05-01T21:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-05-02T20:00:00+00:00",
+     "end": "2027-05-02T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "rds-gp-2027-1",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 1 — Moscow Raceway",
+   "venue": "Moscow Raceway",
+   "location": "Moscow region, Russia",
+   "start": "2027-05-01",
+   "end": "2027-05-02",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "wrc-2027-5",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Islas Canarias",
+   "venue": "Gran Canaria",
+   "location": "Spain",
+   "start": "2027-05-06",
+   "end": "2027-05-09",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "fd-2027-2",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 2 — Orlando",
+   "venue": "Orlando Speed World",
+   "location": "Orlando, FL, USA",
+   "start": "2027-05-07",
+   "end": "2027-05-08",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fia-wec-2027-4",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Spa-Francorchamps",
+   "venue": "Spa-Francorchamps",
+   "location": "Belgium",
+   "start": "2027-05-13",
+   "end": "2027-05-15",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fd-2027-3",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 3 — Road Atlanta",
+   "venue": "Road Atlanta",
+   "location": "Braselton, GA, USA",
+   "start": "2027-05-21",
+   "end": "2027-05-22",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "f1-2027-1316",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Canadian Grand Prix",
+   "venue": "Montreal",
+   "location": "Montréal, Canada",
+   "start": "2027-05-21T16:30:00+00:00",
+   "end": "2027-05-23T21:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-05-21T16:30:00+00:00",
+     "end": "2027-05-21T17:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-05-21T20:30:00+00:00",
+     "end": "2027-05-21T21:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-05-22T16:00:00+00:00",
+     "end": "2027-05-22T17:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-05-22T20:00:00+00:00",
+     "end": "2027-05-22T21:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-05-23T19:00:00+00:00",
+     "end": "2027-05-23T21:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "rds-gp-2027-2",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 2 — Nizhny Novgorod",
+   "venue": "Nizhny Novgorod Ring",
+   "location": "Nizhny Novgorod, Russia",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "drift-masters-2027-3",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 3 — Spain",
+   "venue": "Circuito del Jarama",
+   "location": "Madrid, Spain",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "wrc-2027-6",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Japan",
+   "venue": "Aichi & Gifu",
+   "location": "Japan",
+   "start": "2027-06-03",
+   "end": "2027-06-06",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1317",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Monaco Grand Prix",
+   "venue": "Monte Carlo",
+   "location": "Monte Carlo, Monaco",
+   "start": "2027-06-04T10:30:00+00:00",
+   "end": "2027-06-06T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-06-04T10:30:00+00:00",
+     "end": "2027-06-04T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-06-04T14:30:00+00:00",
+     "end": "2027-06-04T15:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-06-05T10:00:00+00:00",
+     "end": "2027-06-05T11:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-06-05T14:00:00+00:00",
+     "end": "2027-06-05T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-06-06T13:00:00+00:00",
+     "end": "2027-06-06T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fia-wec-2027-5",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "24 Hours of Le Mans",
+   "venue": "Circuit de la Sarthe",
+   "location": "Le Mans, France",
+   "start": "2027-06-09",
+   "end": "2027-06-13",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "drift-masters-2027-4",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 4 — Ireland",
+   "venue": "Mondello Park",
+   "location": "Kildare, Ireland",
+   "start": "2027-06-12",
+   "end": "2027-06-13",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "fd-2027-4",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 4 — Stafford",
+   "venue": "Stafford Motor Speedway",
+   "location": "Stafford Springs, CT, USA",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "f1-2027-1318",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Portuguese Grand Prix",
+   "venue": "Algarve International Circuit",
+   "location": "Portimão, Portugal",
+   "start": "2027-06-18T12:30:00+00:00",
+   "end": "2027-06-20T16:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-06-18T12:30:00+00:00",
+     "end": "2027-06-18T13:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-06-18T16:00:00+00:00",
+     "end": "2027-06-18T17:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-06-19T11:30:00+00:00",
+     "end": "2027-06-19T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-06-19T15:00:00+00:00",
+     "end": "2027-06-19T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-06-20T14:00:00+00:00",
+     "end": "2027-06-20T16:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "rds-gp-2027-3",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 3 — Igora Drive",
+   "venue": "Igora Drive",
+   "location": "Leningrad region, Russia",
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "wrc-2027-7",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Acropolis Rally Greece",
+   "venue": "Loutraki",
+   "location": "Greece",
+   "start": "2027-06-24",
+   "end": "2027-06-27",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1319",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "British Grand Prix",
+   "venue": "Silverstone",
+   "location": "Silverstone, United Kingdom",
+   "start": "2027-07-02T11:30:00+00:00",
+   "end": "2027-07-04T16:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-07-02T11:30:00+00:00",
+     "end": "2027-07-02T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-07-02T15:30:00+00:00",
+     "end": "2027-07-02T16:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-07-03T11:00:00+00:00",
+     "end": "2027-07-03T12:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-07-03T15:00:00+00:00",
+     "end": "2027-07-03T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-07-04T14:00:00+00:00",
+     "end": "2027-07-04T16:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-8",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally di Roma Capitale",
+   "venue": "Rome",
+   "location": "Italy",
+   "start": "2027-07-08",
+   "end": "2027-07-11",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "fia-wec-2027-6",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of São Paulo",
+   "venue": "Interlagos",
+   "location": "São Paulo, Brazil",
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "f1-2027-1320",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Austrian Grand Prix",
+   "venue": "Spielberg",
+   "location": "Spielberg, Austria",
+   "start": "2027-07-09T11:30:00+00:00",
+   "end": "2027-07-11T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-07-09T11:30:00+00:00",
+     "end": "2027-07-09T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-07-09T15:00:00+00:00",
+     "end": "2027-07-09T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-07-10T10:30:00+00:00",
+     "end": "2027-07-10T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-07-10T14:00:00+00:00",
+     "end": "2027-07-10T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-07-11T13:00:00+00:00",
+     "end": "2027-07-11T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "rds-gp-2027-4",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 4 — Krasnoyarsk",
+   "venue": "Krasnoye Koltso",
+   "location": "Krasnoyarsk, Russia",
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "drift-masters-2027-5",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 5 — Finland",
+   "venue": "Ahvenisto Race Circuit",
+   "location": "Hämeenlinna, Finland",
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "wrc-2027-9",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Estonia",
+   "venue": "Tartu",
+   "location": "Estonia",
+   "start": "2027-07-22",
+   "end": "2027-07-25",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1321",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Belgian Grand Prix",
+   "venue": "Spa-Francorchamps",
+   "location": "Spa-Francorchamps, Belgium",
+   "start": "2027-07-23T11:30:00+00:00",
+   "end": "2027-07-25T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-07-23T11:30:00+00:00",
+     "end": "2027-07-23T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-07-23T15:00:00+00:00",
+     "end": "2027-07-23T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-07-24T10:30:00+00:00",
+     "end": "2027-07-24T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-07-24T14:00:00+00:00",
+     "end": "2027-07-24T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-07-25T13:00:00+00:00",
+     "end": "2027-07-25T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fd-2027-5",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 5 — Indianapolis",
+   "venue": "Indianapolis Raceway Park",
+   "location": "Indianapolis, IN, USA",
+   "start": "2027-07-29",
+   "end": "2027-07-31",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "wrc-2027-10",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Finland",
+   "venue": "Jyväskylä",
+   "location": "Finland",
+   "start": "2027-07-29",
+   "end": "2027-08-01",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1322",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Hungarian Grand Prix",
+   "venue": "Hungaroring",
+   "location": "Budapest, Hungary",
+   "start": "2027-07-30T11:30:00+00:00",
+   "end": "2027-08-01T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-07-30T11:30:00+00:00",
+     "end": "2027-07-30T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-07-30T15:00:00+00:00",
+     "end": "2027-07-30T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-07-31T10:30:00+00:00",
+     "end": "2027-07-31T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-07-31T14:00:00+00:00",
+     "end": "2027-07-31T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-08-01T13:00:00+00:00",
+     "end": "2027-08-01T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "drift-masters-2027-6",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 6 — Latvia",
+   "venue": "Bikernieku Trase",
+   "location": "Riga, Latvia",
+   "start": "2027-08-06",
+   "end": "2027-08-07",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "fd-2027-6",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 6 — Englishtown",
+   "venue": "Englishtown Raceway",
+   "location": "Englishtown, NJ, USA",
+   "start": "2027-08-12",
+   "end": "2027-08-14",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "drift-masters-2027-7",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 7 — Germany",
+   "venue": "Ferropolis",
+   "location": "Gräfenhainichen, Germany",
+   "start": "2027-08-19",
+   "end": "2027-08-21",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "wrc-2027-11",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally USA",
+   "location": "USA",
+   "start": "2027-08-26",
+   "end": "2027-08-29",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1323",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Italian Grand Prix",
+   "venue": "Monza",
+   "location": "Monza, Italy",
+   "start": "2027-09-03T10:30:00+00:00",
+   "end": "2027-09-05T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-09-03T10:30:00+00:00",
+     "end": "2027-09-03T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-09-03T14:30:00+00:00",
+     "end": "2027-09-03T15:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-09-04T10:00:00+00:00",
+     "end": "2027-09-04T11:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-09-04T14:00:00+00:00",
+     "end": "2027-09-04T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-09-05T13:00:00+00:00",
+     "end": "2027-09-05T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "drift-masters-2027-8",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Final — Poland",
+   "venue": "ORLEN Narodowy",
+   "location": "Warsaw, Poland",
+   "start": "2027-09-10",
+   "end": "2027-09-11",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "fia-wec-2027-7",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "Lone Star Le Mans",
+   "venue": "Circuit of the Americas",
+   "location": "Austin, USA",
+   "start": "2027-09-10",
+   "end": "2027-09-12",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "f1-2027-1324",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Spanish Grand Prix",
+   "venue": "Madring",
+   "location": "Madrid, Spain",
+   "start": "2027-09-10T11:30:00+00:00",
+   "end": "2027-09-12T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-09-10T11:30:00+00:00",
+     "end": "2027-09-10T12:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-09-10T15:00:00+00:00",
+     "end": "2027-09-10T16:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-09-11T10:30:00+00:00",
+     "end": "2027-09-11T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-09-11T14:00:00+00:00",
+     "end": "2027-09-11T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-09-12T13:00:00+00:00",
+     "end": "2027-09-12T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fd-2027-7",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 7 — Evergreen",
+   "venue": "Evergreen Speedway",
+   "location": "Monroe, WA, USA",
+   "start": "2027-09-17",
+   "end": "2027-09-18",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fia-wec-2027-8",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Fuji",
+   "venue": "Fuji Speedway",
+   "location": "Japan",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "f1-2027-1325",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Azerbaijan Grand Prix",
+   "venue": "Baku",
+   "location": "Baku, Azerbaijan",
+   "start": "2027-09-24T08:30:00+00:00",
+   "end": "2027-09-26T13:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-09-24T08:30:00+00:00",
+     "end": "2027-09-24T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-09-24T12:00:00+00:00",
+     "end": "2027-09-24T13:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-09-25T08:30:00+00:00",
+     "end": "2027-09-25T09:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-09-25T12:00:00+00:00",
+     "end": "2027-09-25T13:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-09-26T11:00:00+00:00",
+     "end": "2027-09-26T13:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "fd-2027-8",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Final — Las Vegas",
+   "venue": "The Bullring, Las Vegas Motor Speedway",
+   "location": "Las Vegas, NV, USA",
+   "start": "2027-09-30",
+   "end": "2027-10-02",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "wrc-2027-12",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Scotland",
+   "venue": "Aberdeen",
+   "location": "United Kingdom",
+   "start": "2027-09-30",
+   "end": "2027-10-03",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1326",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Turkish Grand Prix",
+   "venue": "Istanbul",
+   "location": "Istanbul, Turkey",
+   "start": "2027-10-01T10:30:00+00:00",
+   "end": "2027-10-03T14:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-10-01T10:30:00+00:00",
+     "end": "2027-10-01T11:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-10-01T14:00:00+00:00",
+     "end": "2027-10-01T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-10-02T09:30:00+00:00",
+     "end": "2027-10-02T10:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-10-02T13:00:00+00:00",
+     "end": "2027-10-02T14:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-10-03T12:00:00+00:00",
+     "end": "2027-10-03T14:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2027-1327",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Singapore Grand Prix",
+   "venue": "Singapore",
+   "location": "Marina Bay, Singapore",
+   "start": "2027-10-08T09:30:00+00:00",
+   "end": "2027-10-10T14:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-10-08T09:30:00+00:00",
+     "end": "2027-10-08T10:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-10-08T13:00:00+00:00",
+     "end": "2027-10-08T14:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-10-09T09:30:00+00:00",
+     "end": "2027-10-09T10:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-10-09T13:00:00+00:00",
+     "end": "2027-10-09T14:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-10-10T12:00:00+00:00",
+     "end": "2027-10-10T14:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-13",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally del Paraguay",
+   "venue": "Encarnación",
+   "location": "Paraguay",
+   "start": "2027-10-21",
+   "end": "2027-10-24",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1328",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "United States Grand Prix",
+   "venue": "Austin",
+   "location": "Austin, United States",
+   "start": "2027-10-22T17:30:00+00:00",
+   "end": "2027-10-24T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-10-22T17:30:00+00:00",
+     "end": "2027-10-22T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-10-22T21:00:00+00:00",
+     "end": "2027-10-22T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-10-23T17:30:00+00:00",
+     "end": "2027-10-23T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-10-23T21:00:00+00:00",
+     "end": "2027-10-23T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-10-24T20:00:00+00:00",
+     "end": "2027-10-24T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2027-1329",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Mexican Grand Prix",
+   "venue": "Mexico City",
+   "location": "Mexico City, Mexico",
+   "start": "2027-10-29T17:30:00+00:00",
+   "end": "2027-10-31T22:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-10-29T17:30:00+00:00",
+     "end": "2027-10-29T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-10-29T21:00:00+00:00",
+     "end": "2027-10-29T21:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-10-30T17:30:00+00:00",
+     "end": "2027-10-30T18:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-10-30T21:00:00+00:00",
+     "end": "2027-10-30T22:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-10-31T20:00:00+00:00",
+     "end": "2027-10-31T22:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-14",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Chile Biobío",
+   "venue": "Concepción",
+   "location": "Chile",
+   "start": "2027-11-04",
+   "end": "2027-11-07",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "fia-wec-2027-9",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "8 Hours of Bahrain",
+   "venue": "Bahrain International Circuit",
+   "location": "Sakhir, Bahrain",
+   "start": "2027-11-04",
+   "end": "2027-11-06",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "f1-2027-1330",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "São Paulo Grand Prix",
+   "venue": "Interlagos",
+   "location": "São Paulo, Brazil",
+   "start": "2027-11-05T14:30:00+00:00",
+   "end": "2027-11-07T19:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-11-05T14:30:00+00:00",
+     "end": "2027-11-05T15:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-11-05T18:30:00+00:00",
+     "end": "2027-11-05T19:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-11-06T14:00:00+00:00",
+     "end": "2027-11-06T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-11-06T18:00:00+00:00",
+     "end": "2027-11-06T19:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-11-07T17:00:00+00:00",
+     "end": "2027-11-07T19:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2027-1331",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Las Vegas Grand Prix",
+   "venue": "Las Vegas",
+   "location": "Las Vegas, United States",
+   "start": "2027-11-19T00:30:00+00:00",
+   "end": "2027-11-21T06:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-11-19T00:30:00+00:00",
+     "end": "2027-11-19T01:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 2",
+     "start": "2027-11-19T04:00:00+00:00",
+     "end": "2027-11-19T05:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Practice 3",
+     "start": "2027-11-20T00:30:00+00:00",
+     "end": "2027-11-20T01:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-11-20T04:00:00+00:00",
+     "end": "2027-11-20T05:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-11-21T04:00:00+00:00",
+     "end": "2027-11-21T06:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "wrc-2027-15",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Saudi Arabia",
+   "venue": "Jeddah",
+   "location": "Saudi Arabia",
+   "start": "2027-11-25",
+   "end": "2027-11-28",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "f1-2027-1332",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Qatar Grand Prix",
+   "venue": "Lusail",
+   "location": "Lusail, Qatar",
+   "start": "2027-12-03T13:30:00+00:00",
+   "end": "2027-12-05T18:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-12-03T13:30:00+00:00",
+     "end": "2027-12-03T14:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-12-03T17:30:00+00:00",
+     "end": "2027-12-03T18:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-12-04T14:00:00+00:00",
+     "end": "2027-12-04T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-12-04T18:00:00+00:00",
+     "end": "2027-12-04T19:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-12-05T16:00:00+00:00",
+     "end": "2027-12-05T18:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  },
+  {
+   "id": "f1-2027-1333",
+   "category": "f1",
+   "series": "Formula 1",
+   "name": "Abu Dhabi Grand Prix",
+   "venue": "Yas Marina Circuit",
+   "location": "Yas Marina, United Arab Emirates",
+   "start": "2027-12-10T09:30:00+00:00",
+   "end": "2027-12-12T15:00:00+00:00",
+   "cancelled": false,
+   "sessions": [
+    {
+     "name": "Practice 1",
+     "start": "2027-12-10T09:30:00+00:00",
+     "end": "2027-12-10T10:30:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint Qualifying",
+     "start": "2027-12-10T13:30:00+00:00",
+     "end": "2027-12-10T14:14:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Sprint",
+     "start": "2027-12-11T10:00:00+00:00",
+     "end": "2027-12-11T11:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Qualifying",
+     "start": "2027-12-11T14:00:00+00:00",
+     "end": "2027-12-11T15:00:00+00:00",
+     "cancelled": false
+    },
+    {
+     "name": "Race",
+     "start": "2027-12-12T13:00:00+00:00",
+     "end": "2027-12-12T15:00:00+00:00",
+     "cancelled": false
+    }
+   ],
+   "source": "https://openf1.org"
+  }
+ ]
+}

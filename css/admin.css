@@ -1,0 +1,55 @@
+/* Admin page */
+.admin-wrap { max-width: 900px; }
+.page-title small, .admin-h2 small { font-size: .45em; font-weight: 600; color: var(--muted); margin-left: 8px; }
+.admin-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 6px; background: var(--accent); color: #fff; }
+.admin-form { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--btn); }
+.admin-form .row2, .admin-form .row3 { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.admin-form .row3 { grid-template-columns: 1.2fr 1fr 1fr; }
+.admin-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.admin-form label i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.admin-form input, .admin-form select { font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); }
+.admin-form input:focus, .admin-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.admin-actions { display: flex; gap: 10px; }
+.admin-actions .btn span, .admin-actions .btn span { opacity: .7; font-weight: 500; margin-left: 4px; }
+.admin-status { min-height: 22px; margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+.admin-status.ok { color: #19a64a; }
+.admin-status.err { color: var(--accent); }
+.admin-h2 { margin: 36px 0 12px; font-size: 22px; }
+.admin-list { display: grid; gap: 8px; }
+.admin-item { display: grid; grid-template-columns: 170px 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--btn); }
+.admin-item.past { opacity: .55; }
+.admin-date { font-size: 13px; font-weight: 800; }
+.admin-main { display: grid; gap: 2px; }
+.admin-main span, .admin-main small { font-size: 13px; color: var(--muted); }
+.admin-btns { display: flex; gap: 6px; }
+.admin-btns .btn { font-size: 12px; padding: 7px 11px; }
+.admin-btns .danger { color: var(--accent); }
+@media (max-width: 700px) {
+  .admin-form .row2, .admin-form .row3 { grid-template-columns: 1fr; }
+  .admin-item { grid-template-columns: 1fr; }
+}
+.admin [hidden] { display: none !important; }
+.admin-tabs { display: flex; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.admin-tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 800; font-size: 15px; padding: 10px 14px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.admin-tabs button span { font-weight: 500; font-size: 13px; margin-left: 4px; }
+.admin-tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+.muted-en { font-size: 14px; }
+.admin-form .span2 { grid-column: span 2; }
+.addr-row { display: flex; gap: 8px; }
+.addr-row input { flex: 1; min-width: 0; }
+.addr-row .btn { font-size: 13px; padding: 8px 14px; white-space: nowrap; }
+.test-result { font-size: 13px; font-weight: 700; min-height: 0; }
+.test-result.ok { color: #19a64a; }
+.test-result.err { color: var(--accent); }
+.src-item { grid-template-columns: auto 1fr auto; }
+.src-item.off { opacity: .5; }
+.src-main code { font-size: 12px; color: var(--muted); word-break: break-all; }
+.src-type { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); margin-right: 6px; }
+.switch { position: relative; width: 40px; height: 22px; border-radius: 999px; border: 0; background: var(--line); cursor: pointer; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch.on { background: #19a64a; }
+.switch.on::after { transform: translateX(18px); }
+.src-check { font-size: 12px; margin-top: 2px; }
+.src-check.ok { color: #19a64a; } .src-check.err { color: var(--accent); }
+@media (max-width: 700px) { .admin-form .span2 { grid-column: auto; } .src-item { grid-template-columns: auto 1fr; } .src-item .admin-btns { grid-column: 1 / -1; } }
+.admin .page-title { font-size: clamp(26px, 3.2vw, 38px); }

@@ -1,0 +1,178 @@
+{
+ "updated": "2026-12-24T11:08:45.925Z",
+ "sources": [
+  {
+   "id": "src-01",
+   "name": "Formula1.com (official)",
+   "type": "rss",
+   "address": "https://www.formula1.com/en/latest/all.xml",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-02",
+   "name": "Autosport — F1",
+   "type": "rss",
+   "address": "https://www.autosport.com/rss/f1/news/",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-03",
+   "name": "Motorsport.com — F1",
+   "type": "rss",
+   "address": "https://www.motorsport.com/rss/f1/news/",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-04",
+   "name": "The Race",
+   "type": "rss",
+   "address": "https://www.the-race.com/feed/",
+   "category": "mixed",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-05",
+   "name": "RaceFans",
+   "type": "rss",
+   "address": "https://www.racefans.net/feed/",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-06",
+   "name": "PlanetF1",
+   "type": "rss",
+   "address": "https://www.planetf1.com/feed",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-07",
+   "name": "Formula 1 YouTube",
+   "type": "youtube",
+   "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCB_qr75-ydFVKSF9Dmo6izg",
+   "category": "f1",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-08",
+   "name": "Autosport — WRC",
+   "type": "rss",
+   "address": "https://www.autosport.com/rss/wrc/news/",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-09",
+   "name": "Motorsport.com — WRC",
+   "type": "rss",
+   "address": "https://www.motorsport.com/rss/wrc/news/",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-10",
+   "name": "Motorsport.com — all rally",
+   "type": "rss",
+   "address": "https://www.motorsport.com/rss/category/rally/news/",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-11",
+   "name": "DirtFish",
+   "type": "rss",
+   "address": "https://dirtfish.com/feed/",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-12",
+   "name": "WRC YouTube (official)",
+   "type": "youtube",
+   "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5G6kTnHXDz0WIBC2VGBOqg",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-13",
+   "name": "DirtFish YouTube",
+   "type": "youtube",
+   "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKwIWByGLhE8tuUIjddZt5Q",
+   "category": "rally",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-14",
+   "name": "Formula DRIFT news (official)",
+   "type": "rss",
+   "address": "https://news.formulad.com/feed/",
+   "category": "drift",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-15",
+   "name": "Formula DRIFT YouTube",
+   "type": "youtube",
+   "address": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLqU1MEK55LYkV3M8W8DbhQ",
+   "category": "drift",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-16",
+   "name": "Google News — drift series",
+   "type": "google-news",
+   "address": "\"Formula Drift\" OR \"Drift Masters\" OR \"RDS GP\"",
+   "category": "drift",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-17",
+   "name": "Google News — James Deane",
+   "type": "google-news",
+   "address": "\"James Deane\" drift",
+   "category": "drift",
+   "lang": "en",
+   "active": true
+  },
+  {
+   "id": "src-18",
+   "name": "Speedhunters",
+   "type": "rss",
+   "address": "https://www.speedhunters.com/feed/",
+   "category": "drift",
+   "lang": "en",
+   "active": true,
+   "note": "Did not respond on 24 Dec 2026 — retry"
+  },
+  {
+   "id": "src-19",
+   "name": "Formula DRIFT Instagram",
+   "type": "instagram",
+   "address": "formuladrift",
+   "category": "drift",
+   "lang": "en",
+   "active": true,
+   "note": "Needs Instagram API connection (Cloudflare step)"
+  }
+ ]
+}

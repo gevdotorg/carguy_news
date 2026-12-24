@@ -1,0 +1,555 @@
+{
+ "note": "Events from series without an API, taken from official schedules (checked 24 Dec 2026). The automatic pipeline will maintain this file later. Armenian events live in calendar-armenia.json (admin page).",
+ "events": [
+  {
+   "id": "fd-2027-1",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 1 — Streets of Long Beach",
+   "venue": "Streets of Long Beach",
+   "location": "Long Beach, CA, USA",
+   "start": "2027-04-09",
+   "end": "2027-04-10",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-2",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 2 — Orlando",
+   "venue": "Orlando Speed World",
+   "location": "Orlando, FL, USA",
+   "start": "2027-05-07",
+   "end": "2027-05-08",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-3",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 3 — Road Atlanta",
+   "venue": "Road Atlanta",
+   "location": "Braselton, GA, USA",
+   "start": "2027-05-21",
+   "end": "2027-05-22",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-4",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 4 — Stafford",
+   "venue": "Stafford Motor Speedway",
+   "location": "Stafford Springs, CT, USA",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-5",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 5 — Indianapolis",
+   "venue": "Indianapolis Raceway Park",
+   "location": "Indianapolis, IN, USA",
+   "start": "2027-07-29",
+   "end": "2027-07-31",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-6",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 6 — Englishtown",
+   "venue": "Englishtown Raceway",
+   "location": "Englishtown, NJ, USA",
+   "start": "2027-08-12",
+   "end": "2027-08-14",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-7",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Round 7 — Evergreen",
+   "venue": "Evergreen Speedway",
+   "location": "Monroe, WA, USA",
+   "start": "2027-09-17",
+   "end": "2027-09-18",
+   "leagues": [
+    "PRO"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "fd-2027-8",
+   "category": "drift",
+   "series": "Formula DRIFT",
+   "name": "Formula DRIFT Final — Las Vegas",
+   "venue": "The Bullring, Las Vegas Motor Speedway",
+   "location": "Las Vegas, NV, USA",
+   "start": "2027-09-30",
+   "end": "2027-10-02",
+   "leagues": [
+    "PRO",
+    "PROSPEC"
+   ],
+   "source": "https://www.formulad.com/schedule",
+   "region": "USA"
+  },
+  {
+   "id": "drift-masters-2027-1",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 1 — Croatia",
+   "venue": "Bugatti/Rimac Test Track",
+   "location": "Croatia",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-2",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 2 — Italy",
+   "venue": "Vallelunga Circuit",
+   "location": "Campagnano di Roma, Italy",
+   "start": "2027-04-30",
+   "end": "2027-05-01",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-3",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 3 — Spain",
+   "venue": "Circuito del Jarama",
+   "location": "Madrid, Spain",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-4",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 4 — Ireland",
+   "venue": "Mondello Park",
+   "location": "Kildare, Ireland",
+   "start": "2027-06-12",
+   "end": "2027-06-13",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-5",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 5 — Finland",
+   "venue": "Ahvenisto Race Circuit",
+   "location": "Hämeenlinna, Finland",
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-6",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 6 — Latvia",
+   "venue": "Bikernieku Trase",
+   "location": "Riga, Latvia",
+   "start": "2027-08-06",
+   "end": "2027-08-07",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-7",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Round 7 — Germany",
+   "venue": "Ferropolis",
+   "location": "Gräfenhainichen, Germany",
+   "start": "2027-08-19",
+   "end": "2027-08-21",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "drift-masters-2027-8",
+   "category": "drift",
+   "series": "Drift Masters",
+   "name": "Drift Masters Final — Poland",
+   "venue": "ORLEN Narodowy",
+   "location": "Warsaw, Poland",
+   "start": "2027-09-10",
+   "end": "2027-09-11",
+   "source": "https://dm.gp/seasons/drift-masters-2027/",
+   "region": "Europe"
+  },
+  {
+   "id": "rds-gp-2027-1",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 1 — Moscow Raceway",
+   "venue": "Moscow Raceway",
+   "location": "Moscow region, Russia",
+   "start": "2027-05-01",
+   "end": "2027-05-02",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "rds-gp-2027-2",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 2 — Nizhny Novgorod",
+   "venue": "Nizhny Novgorod Ring",
+   "location": "Nizhny Novgorod, Russia",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "rds-gp-2027-3",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 3 — Igora Drive",
+   "venue": "Igora Drive",
+   "location": "Leningrad region, Russia",
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "rds-gp-2027-4",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 4 — Krasnoyarsk",
+   "venue": "Krasnoye Koltso",
+   "location": "Krasnoyarsk, Russia",
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "region": "Russia",
+   "note": "Rounds 5–6 not announced yet"
+  },
+  {
+   "id": "rds-winter-2027",
+   "category": "drift",
+   "series": "RDS",
+   "region": "Russia",
+   "name": "RDS Winter Cup — Ryazan",
+   "venue": "ATRON motorsport complex",
+   "location": "Ryazan, Russia",
+   "start": "2027-01-29",
+   "end": "2027-01-30",
+   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
+   "leagues": [
+    "Non-championship"
+   ]
+  },
+  {
+   "id": "wrc-2027-1",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rallye Monte-Carlo",
+   "venue": "Monte Carlo",
+   "location": "Monaco",
+   "start": "2027-01-21",
+   "end": "2027-01-24",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-2",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Sweden",
+   "venue": "Umeå",
+   "location": "Sweden",
+   "start": "2027-02-18",
+   "end": "2027-02-21",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-3",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Safari Rally Kenya",
+   "venue": "Naivasha",
+   "location": "Kenya",
+   "start": "2027-03-18",
+   "end": "2027-03-21",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-4",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Croatia Rally",
+   "venue": "Rijeka",
+   "location": "Croatia",
+   "start": "2027-04-08",
+   "end": "2027-04-11",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-5",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Islas Canarias",
+   "venue": "Gran Canaria",
+   "location": "Spain",
+   "start": "2027-05-06",
+   "end": "2027-05-09",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-6",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Japan",
+   "venue": "Aichi & Gifu",
+   "location": "Japan",
+   "start": "2027-06-03",
+   "end": "2027-06-06",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-7",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Acropolis Rally Greece",
+   "venue": "Loutraki",
+   "location": "Greece",
+   "start": "2027-06-24",
+   "end": "2027-06-27",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-8",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally di Roma Capitale",
+   "venue": "Rome",
+   "location": "Italy",
+   "start": "2027-07-08",
+   "end": "2027-07-11",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-9",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Estonia",
+   "venue": "Tartu",
+   "location": "Estonia",
+   "start": "2027-07-22",
+   "end": "2027-07-25",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-10",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Finland",
+   "venue": "Jyväskylä",
+   "location": "Finland",
+   "start": "2027-07-29",
+   "end": "2027-08-01",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-11",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally USA",
+   "location": "USA",
+   "start": "2027-08-26",
+   "end": "2027-08-29",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-12",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Scotland",
+   "venue": "Aberdeen",
+   "location": "United Kingdom",
+   "start": "2027-09-30",
+   "end": "2027-10-03",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-13",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally del Paraguay",
+   "venue": "Encarnación",
+   "location": "Paraguay",
+   "start": "2027-10-21",
+   "end": "2027-10-24",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-14",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Chile Biobío",
+   "venue": "Concepción",
+   "location": "Chile",
+   "start": "2027-11-04",
+   "end": "2027-11-07",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "wrc-2027-15",
+   "category": "rally",
+   "series": "WRC",
+   "name": "Rally Saudi Arabia",
+   "venue": "Jeddah",
+   "location": "Saudi Arabia",
+   "start": "2027-11-25",
+   "end": "2027-11-28",
+   "source": "https://www.autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961/"
+  },
+  {
+   "id": "fia-wec-2027-1",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "Qatar 1812km",
+   "venue": "Lusail International Circuit",
+   "location": "Lusail, Qatar",
+   "start": "2027-03-27",
+   "end": "2027-03-27",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-2",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Imola",
+   "venue": "Imola",
+   "location": "Italy",
+   "start": "2027-04-11",
+   "end": "2027-04-11",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-3",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Silverstone",
+   "venue": "Silverstone",
+   "location": "United Kingdom",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-4",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Spa-Francorchamps",
+   "venue": "Spa-Francorchamps",
+   "location": "Belgium",
+   "start": "2027-05-13",
+   "end": "2027-05-15",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-5",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "24 Hours of Le Mans",
+   "venue": "Circuit de la Sarthe",
+   "location": "Le Mans, France",
+   "start": "2027-06-09",
+   "end": "2027-06-13",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-6",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of São Paulo",
+   "venue": "Interlagos",
+   "location": "São Paulo, Brazil",
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-7",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "Lone Star Le Mans",
+   "venue": "Circuit of the Americas",
+   "location": "Austin, USA",
+   "start": "2027-09-10",
+   "end": "2027-09-12",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-8",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "6 Hours of Fuji",
+   "venue": "Fuji Speedway",
+   "location": "Japan",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  },
+  {
+   "id": "fia-wec-2027-9",
+   "category": "wec",
+   "series": "FIA WEC",
+   "name": "8 Hours of Bahrain",
+   "venue": "Bahrain International Circuit",
+   "location": "Sakhir, Bahrain",
+   "start": "2027-11-04",
+   "end": "2027-11-06",
+   "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598"
+  }
+ ]
+}

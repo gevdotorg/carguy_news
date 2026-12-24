@@ -1,0 +1,102 @@
+{
+  "note": "Sample feed. The automatic news pipeline will write this file (or an API with the same shape).",
+  "items": [
+    {
+      "id": "sample-drift-insider",
+      "category": "drift",
+      "insider": true,
+      "sample": true,
+      "date": "2026-12-23T18:00:00Z",
+      "title": {
+        "en": "Insider: what's being built for next season",
+        "hy": "Ինսայդ․ ինչ է պատրաստվում հաջորդ սեզոնի համար"
+      },
+      "summary": {
+        "en": "Sample story. Exclusive news about drivers' new builds and plans will appear here, marked Insider.",
+        "hy": "Օրինակային նյութ։ Վարորդների նոր մեքենաների և ծրագրերի մասին բացառիկ նորություններն այստեղ կլինեն «Ինսայդ» նշումով։"
+      },
+      "source": null,
+      "media": { "type": "artwork" }
+    },
+    {
+      "id": "sample-rally-recap",
+      "category": "rally",
+      "sample": true,
+      "date": "2026-12-23T10:00:00Z",
+      "title": {
+        "en": "Rally weekend recap",
+        "hy": "Ռալիի շաբաթավերջի ամփոփում"
+      },
+      "summary": {
+        "en": "Sample story. After every rally, a short summary of results and key moments will appear here, with a link to the full report.",
+        "hy": "Օրինակային նյութ։ Յուրաքանչյուր ռալիից հետո այստեղ կհայտնվի արդյունքների և հիմնական պահերի կարճ ամփոփում՝ ամբողջական հոդվածի հղումով։"
+      },
+      "source": { "name": "Source", "url": "#" },
+      "media": { "type": "artwork" }
+    },
+    {
+      "id": "sample-f1-preview",
+      "category": "f1",
+      "sample": true,
+      "date": "2026-12-22T16:00:00Z",
+      "title": {
+        "en": "Race weekend preview",
+        "hy": "Մրցարշավային շաբաթավերջի ակնարկ"
+      },
+      "summary": {
+        "en": "Sample story. Before each Grand Prix you'll get a quick preview: the schedule, current form and what to watch.",
+        "hy": "Օրինակային նյութ։ Յուրաքանչյուր Գրան պրիից առաջ կստանաք համառոտ ակնարկ՝ ժամանակացույց, մարզավիճակ և ինչին հետևել։"
+      },
+      "source": { "name": "Source", "url": "#" },
+      "media": { "type": "artwork" }
+    },
+    {
+      "id": "sample-drift-results",
+      "category": "drift",
+      "sample": true,
+      "date": "2026-12-21T20:00:00Z",
+      "title": {
+        "en": "Event results in two minutes",
+        "hy": "Մրցման արդյունքները երկու րոպեում"
+      },
+      "summary": {
+        "en": "Sample story. Top qualifier, battle bracket and podium from each drift event, summarised in a few lines.",
+        "hy": "Օրինակային նյութ։ Յուրաքանչյուր դրիֆթ մրցման որակավորման առաջատարը, մենամարտերը և պատվանդանը՝ մի քանի տողով։"
+      },
+      "source": { "name": "Source", "url": "#" },
+      "media": { "type": "artwork" }
+    },
+    {
+      "id": "sample-f1-transfers",
+      "category": "f1",
+      "sample": true,
+      "date": "2026-12-20T12:00:00Z",
+      "title": {
+        "en": "Transfer and team news",
+        "hy": "Տրանսֆերներ և թիմային նորություններ"
+      },
+      "summary": {
+        "en": "Sample story. Driver moves and team announcements, with the original source always one click away.",
+        "hy": "Օրինակային նյութ։ Վարորդների տեղափոխություններ և թիմերի հայտարարություններ՝ սկզբնաղբյուրի հղումով։"
+      },
+      "source": { "name": "Source", "url": "#" },
+      "media": { "type": "artwork" }
+    },
+    {
+      "id": "sample-rally-tech",
+      "category": "rally",
+      "sample": true,
+      "date": "2026-12-19T09:00:00Z",
+      "title": {
+        "en": "Tech corner: setting up a rally car for gravel",
+        "hy": "Տեխնիկական անկյուն․ ռալիի մեքենայի կարգավորումը խճաքարի համար"
+      },
+      "summary": {
+        "en": "Sample story. Occasional explainers on the engineering behind the cars.",
+        "hy": "Օրինակային նյութ։ Պարբերաբար բացատրական նյութեր մեքենաների ինժեներիայի մասին։"
+      },
+      "source": { "name": "Source", "url": "#" },
+      "media": { "type": "artwork" }
+    }
+  ]
+}
