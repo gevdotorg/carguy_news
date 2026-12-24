@@ -1,6 +1,6 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { getSetting, setSetting } from '@/server/db';
-import { runNews, selfHop } from '@/server/pipeline';
+import { newsStep } from '@/server/pipeline';
 import { connectBot } from '@/server/telegram';
 import { pushReady } from '@/server/push';
 import { loginConfigured } from '@/server/access';
@@ -12,12 +12,13 @@ export async function GET(req: Request) {
   const env = await getEnv();
   const db = env.DB;
   const day = new Date().toISOString().slice(0, 10);
-  const [runs, tg, push, spent, paused] = await Promise.all([
+  const [runs, tg, push, spent, paused, job] = await Promise.all([
     db.prepare('SELECT * FROM runs ORDER BY id DESC LIMIT 12').all(),
     db.prepare('SELECT COUNT(*) AS n FROM tg_subs').first<{ n: number }>(),
     db.prepare('SELECT COUNT(*) AS n FROM push_subs').first<{ n: number }>(),
     db.prepare('SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs WHERE started_at >= ?').bind(day).first<{ c: number }>(),
     getSetting(db, 'paused'),
+    db.prepare('SELECT data FROM job WHERE id = 1').first<{ data: string }>(),
   ]);
   return Response.json({
     setup: {
@@ -32,17 +33,19 @@ export async function GET(req: Request) {
     paused: paused === '1',
     subscribers: { telegram: tg?.n || 0, push: push?.n || 0 },
     runs: runs.results,
+    job: job ? (({ started, step, groups, trigger }) => ({ started, step, steps: groups.length + 1, trigger }))(JSON.parse(job.data)) : null,
   }, { headers: noStore });
 }
 
-// { action: "run" | "pause" | "resume" | "telegram" }
+// { action: "run" | "step" | "pause" | "resume" | "telegram" }
 export async function POST(req: Request) {
   const denied = await guardAdmin(req, true);
   if (denied) return denied;
   const env = await getEnv();
   const { action } = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   try {
-    if (action === 'run') return Response.json(await runNews(env, 'admin', process.env.NODE_ENV === 'development' ? undefined : selfHop(env)));
+    // "run" starts a job (or continues the one in progress) and does one step; the page then sends "step" until done
+    if (action === 'run' || action === 'step') return Response.json(await newsStep(env, 'admin', action === 'run'));
     if (action === 'pause' || action === 'resume') {
       await setSetting(env.DB, 'paused', action === 'pause' ? '1' : '0');
       return Response.json({ ok: true });

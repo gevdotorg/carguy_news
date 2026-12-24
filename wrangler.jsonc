@@ -26,7 +26,7 @@
   ],
   "triggers": {
     // News check every 2 hours
-    "crons": ["0 */2 * * *"]
+    "crons": ["*/5 * * * *"]
   },
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://carguy.gevorggasparyan.dev",

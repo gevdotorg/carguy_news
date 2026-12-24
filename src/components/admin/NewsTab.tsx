@@ -39,7 +39,14 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
   async function action(name: string, okMsg: string) {
     setBusy(name);
     try {
-      const r = await api<{ log?: string[]; bot?: string }>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: name }) });
+      type Step = { log?: string[]; bot?: string; done?: boolean; busy?: boolean; step?: string };
+      let r = await api<Step>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: name }) });
+      // The news check runs in steps (one request each); keep going until it is done
+      for (let i = 0; name === 'run' && !r.done && i < 40; i++) {
+        setStatus({ msg: r.busy ? 'Another step is running… Սպասում…' : `${r.step || 'Working'}…`, kind: 'ok' });
+        if (r.busy) await new Promise(res => setTimeout(res, 4000));
+        r = await api<Step>('/api/admin/status', { method: 'POST', body: JSON.stringify({ action: 'step' }) });
+      }
       setStatus({ msg: name === 'telegram' && r.bot ? `${okMsg} @${r.bot}` : okMsg, kind: 'ok' });
       if (name === 'run') setOpenRun(-1);
       await load();
