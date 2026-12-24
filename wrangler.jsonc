@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "carguy-news",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference used by the adapter for caching; must match "name"
+    { "binding": "WORKER_SELF_REFERENCE", "service": "carguy-news" }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://carguy.gevorggasparyan.dev"
+  },
+  "observability": { "enabled": true }
+  // The custom domain (carguy.gevorggasparyan.dev) is added here once the domain is active on Cloudflare.
+}
