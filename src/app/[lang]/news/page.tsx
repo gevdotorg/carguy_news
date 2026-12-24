@@ -1,0 +1,36 @@
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { getT, isLocale } from '@/lib/i18n';
+import { getNews } from '@/lib/data';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import NewsGrid from '@/components/NewsGrid';
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/news'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return { title: getT(lang)('news.title'), alternates: { canonical: `/${lang}/news`, languages: { hy: '/hy/news', en: '/en/news' } } };
+}
+
+export default async function NewsPage({ params }: PageProps<'/[lang]/news'>) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = getT(lang);
+  return (
+    <div className="page">
+      <Header lang={lang} active="news" />
+      <main className="section">
+        <div className="wrap">
+          <h1 className="page-title">{t('news.title')}</h1>
+          <NewsGrid
+            items={getNews()}
+            lang={lang}
+            sampleNote={t('news.sample')}
+            labels={{ all: t('filter.all'), drift: t('cat.drift'), rally: t('cat.rally'), f1: t('cat.f1') }}
+          />
+        </div>
+      </main>
+      <Footer lang={lang} />
+    </div>
+  );
+}

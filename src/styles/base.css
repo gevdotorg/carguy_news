@@ -1,0 +1,62 @@
+/* ---------- Theme ----------
+   Light mode = car lights off (default). Dark mode = car lights on.
+   The whole site reads these variables, so the switch re-themes everything. */
+:root {
+  --bg: #eceef1;
+  --panel: rgba(255, 255, 255, 0.75);
+  --line: #d5d9de;
+  --text: #141518;
+  --muted: #5d636b;
+  --btn: #ffffff;
+  --btn-hover: #f1f3f5;
+  --accent: #d0122a;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #0c0d0f;
+  --panel: rgba(18, 19, 22, 0.72);
+  --line: #2a2d33;
+  --text: #ecebe8;
+  --muted: #8d939b;
+  --btn: #1d1f23;
+  --btn-hover: #272a2f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background-color .9s, color .9s;
+}
+a { color: inherit; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 62%, #ffffff 0%, #eef0f3 50%, #e2e5e9 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s;
+  background: radial-gradient(ellipse at 50% 62%, #1a1d22 0%, #0b0c0f 55%, #050506 100%); }
+:root.dark .hero::after { opacity: 1; }
+#viewer { position: absolute; inset: 0; z-index: 0; }
+#viewer canvas { display: block; width: 100%; height: 100%; outline: none; }
+
+
+
+button {
+  font: inherit; font-size: 12px; padding: 8px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--btn); color: var(--text);
+  transition: background-color .2s, border-color .2s, color .9s;
+}
+button:hover { background: var(--btn-hover); }
+button.on { background: var(--accent); border-color: #ef3a4f; color: #fff; }
+
+
+.loader { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px;
+  background: var(--bg); transition: opacity .8s; z-index: 5; }
+.loader.done { opacity: 0; pointer-events: none; }
+.loader-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.bar { width: 240px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.loader-msg { font-size: 13px; color: var(--muted); max-width: 420px; line-height: 1.5; }
+
+
+

@@ -1,0 +1,25 @@
+# The Car Guy — motorsport news site
+
+Next.js 16 (App Router). Drifting, rally, F1 and WEC news and race calendar in Armenian and English, with the interactive 3D Lancia Delta on the home page.
+
+## Run locally
+```
+npm install
+npm run dev        # http://localhost:3000  (admin: http://localhost:3000/admin)
+```
+
+## Structure
+- `src/app/[lang]/…` — pages, one URL per language: `/hy/…` and `/en/…` (`src/proxy.ts` redirects `/` by saved choice or browser language)
+- `src/app/[lang]/news/[slug]` — one page per story, with share previews (Open Graph)
+- `src/app/admin` — admin page (Armenian events, news sources). Saving works in local development only until the production database and login are set up.
+- `src/app/api/…` — admin API
+- `src/components/viewer` — 3D car (three.js); lights follow dark mode
+- `src/lib/i18n.ts` — all English / Armenian text
+- `src/data/*.json` — current data (sample news, calendar, Armenian events, news sources)
+- `scripts/build-calendar.mjs` — refreshes F1 sessions from OpenF1 into `src/data/calendar.json` (`npm run calendar`)
+
+## Settings (`.env.local`)
+- `NEXT_PUBLIC_SITE_URL` — public address, used in share previews and the sitemap
+- `NEXT_PUBLIC_TELEGRAM_BOT` — bot username without @ (empty = "coming soon")
+
+3D model: “FREE Lancia Delta HF Integrale evo 2” by TARANTULA, CC BY 4.0 (credited in the footer).
