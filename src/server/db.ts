@@ -68,12 +68,12 @@ export const setStoryStatus = (db: D1Database, id: string, status: 'published' |
 export const deleteStory = (db: D1Database, id: string) => db.prepare('DELETE FROM news WHERE id = ?').bind(id).run();
 
 /** Stories of the last few days, so the AI does not write the same news twice. */
-export async function recentTitles(db: D1Database, hours = 72) {
+export async function recentTitles(db: D1Database, hours = 96) {
   const since = new Date(Date.now() - hours * 3600e3).toISOString();
   const { results } = await db
-    .prepare('SELECT id, category, title_en FROM news WHERE date >= ? ORDER BY date DESC LIMIT 80')
+    .prepare('SELECT id, category, title_en, summary_en FROM news WHERE date >= ? ORDER BY date DESC LIMIT 80')
     .bind(since)
-    .all<{ id: string; category: NewsCategory; title_en: string }>();
+    .all<{ id: string; category: NewsCategory; title_en: string; summary_en: string }>();
   return results;
 }
 

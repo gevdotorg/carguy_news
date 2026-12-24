@@ -25,7 +25,7 @@ Strong interviews count too: publish a notable statement from a top driver, team
 
 Drifting and rally get more room, because our readers want more of them: also publish event recaps, notable driver and build features, new rally cars and homologations (Rally1 to Rally5, rally-raid and Dakar machines), manufacturers and brands entering or leaving, and notable national championships. Rally-raid (Dakar, W2RC) belongs to the rally category.
 
-Leave out opinion columns, listicles, quizzes, betting, merchandise and gift guides, "how to watch" guides, video games, and other motorsport (MotoGP, NASCAR, IndyCar and so on) unless it clearly involves one of our four areas. Leave out anything that "recent" already covers.
+Leave out opinion columns, listicles, quizzes, betting, merchandise and gift guides, "how to watch" guides, video games, and other motorsport (MotoGP, NASCAR, IndyCar and so on) unless it clearly involves one of our four areas. Leave out anything that "recent" already covers, including follow-ups about the same event, launch or announcement (same series, same occasion, same dates) unless they add major new facts such as results, a date change or a cancellation. One story per event: if several candidates are about one occasion, write a single story that combines them.
 
 When several candidates report the same news, write one story and list all their numbers in "sources", with the most authoritative first (official series or team sites, then the outlet with the most detail). Publish at most ${MAX_STORIES_PER_RUN} stories, keeping the most important ones. An empty list is fine when nothing is worth publishing.
 
@@ -70,13 +70,13 @@ const PRICES: Record<string, [number, number]> = {
 export async function writeStories(
   env: Env,
   candidates: FeedItem[],
-  recent: { id: string; category: string; title_en: string }[],
+  recent: { id: string; category: string; title_en: string; summary_en?: string }[],
 ): Promise<{ drafts: Draft[]; costUsd: number; model: string }> {
   const model = env.NEWS_MODEL || 'claude-opus-5-5';
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
   const input = {
-    recent: recent.map(r => ({ category: r.category, title: r.title_en })),
+    recent: recent.map(r => ({ category: r.category, title: r.title_en, summary: r.summary_en?.slice(0, 220) })),
     candidates: candidates.map((c, i) => ({
       n: i + 1,
       outlet: c.sourceName,
