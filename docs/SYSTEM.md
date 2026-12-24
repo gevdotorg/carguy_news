@@ -90,7 +90,7 @@ A check therefore takes about 20 minutes from start to published stories. "Check
 | **Notify** | Sends the new stories to Telegram and browser subscribers in batches. | `notifySlice()`, `telegram.ts`, `push.ts` |
 | **Finish** | Saves the log of the whole check in `runs` (shown in the admin under "Recent checks"), including the headlines Claude skipped. | `finish()` |
 
-If a step is cut off, the next tick continues the job. A job that hasn't finished after 90 minutes is closed with its log.
+If a step is cut off, the next tick continues the job. A job that hasn't finished after 5 hours is closed with its log (batch answers can take up to 3 hours).
 
 ### Claude, the editor
 
