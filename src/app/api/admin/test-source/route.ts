@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { guardAdmin } from '@/server/next';
-import { decode, discoverFeed } from '@/server/feeds';
+import { decode, discoverFeed, readSource } from '@/server/feeds';
+import type { Source } from '@/lib/admin-validate';
 
 // Checks whether a feed works (admin "Test" button). Public https addresses only.
 async function testFeed(target: string): Promise<{ ok: boolean; status?: number; items?: number; latest?: string | null; title?: string; feed?: string }> {
@@ -27,6 +28,18 @@ async function testFeed(target: string): Promise<{ ok: boolean; status?: number;
 export async function GET(req: NextRequest) {
   const denied = await guardAdmin(req);
   if (denied) return denied;
-  const url = req.nextUrl.searchParams.get('url') || '';
+  const q = req.nextUrl.searchParams;
+  // News searches: run the same search the news job runs (Bing News + Google News)
+  if (q.get('type') === 'google-news') {
+    const src = { id: 'test', name: 'test', type: 'google-news', address: q.get('address') || '', category: 'mixed', lang: q.get('lang') || 'en', active: true } as Source;
+    try {
+      const items = await readSource(src);
+      const latest = items.map(i => i.date).filter(Boolean).sort().pop() || null;
+      return Response.json({ ok: true, status: 200, items: items.length, latest, title: items[0]?.title || '' });
+    } catch (err) {
+      return Response.json({ ok: false, error: (err as Error).message });
+    }
+  }
+  const url = q.get('url') || '';
   return Response.json(await testFeed(url).catch(err => ({ ok: false, error: (err as Error).message })));
 }

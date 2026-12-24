@@ -126,7 +126,67 @@ export function discoverFeed(html: string, pageUrl: string): string | null {
   try { return new URL(best.href, pageUrl).toString(); } catch { return null; }
 }
 
+// ---- News searches (the "google-news" source type) ----
+// Google News blocks most requests from cloud servers with an automated-traffic check, so the search
+// runs on Bing News (one request per term, as Bing's feed doesn't support OR) and Google is only a bonus.
+const BING_LOCALE: Record<string, string> = { en: '&setlang=en-US&cc=us', ru: '&setlang=ru&cc=ru', hy: '&setlang=hy&cc=am' };
+const UA = 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)';
+
+/** '"A" OR "B" OR C d' → ['"A"', '"B"', 'C d'] (OR outside quotes only). */
+export function searchTerms(q: string) {
+  const out: string[] = [];
+  let cur = '', quoted = false;
+  const parts = q.split(/(")/);
+  for (const part of parts) {
+    if (part === '"') { quoted = !quoted; cur += part; continue; }
+    if (quoted) { cur += part; continue; }
+    const bits = part.split(/\s+OR\s+/);
+    cur += bits[0];
+    for (const b of bits.slice(1)) { out.push(cur.trim()); cur = b; }
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean).slice(0, 6);
+}
+
+function parseBing(xml: string, src: Source): FeedItem[] {
+  const out: FeedItem[] = [];
+  for (const m of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)) {
+    const it = m[0];
+    let link = text(tag(it, 'link'));
+    try { link = new URL(link).searchParams.get('url') || link; } catch { /* keep as is */ }
+    const url = cleanUrl(link);
+    const title = text(tag(it, 'title'));
+    if (!url || !title) continue;
+    out.push({
+      sourceId: src.id, sourceName: text(tag(it, 'News:Source')) || src.name, sourceCategory: src.category,
+      url, title, snippet: text(tag(it, 'description')).slice(0, 600), date: iso(tag(it, 'pubDate')),
+    });
+  }
+  return out;
+}
+
+async function readNewsSearch(src: Source): Promise<FeedItem[]> {
+  const terms = searchTerms(src.address);
+  const bing = await Promise.allSettled(terms.map(async t => {
+    const res = await fetch(`https://www.bing.com/news/search?q=${encodeURIComponent(t)}&format=rss${BING_LOCALE[src.lang] || ''}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(`Bing HTTP ${res.status}`);
+    return parseBing(await res.text(), src);
+  }));
+  // Bonus: Google News, one try, silently skipped when Google blocks the request
+  const google = await fetch(feedUrl(src.type, src.address, src.lang), { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000) })
+    .then(async r => (r.ok ? parseFeed(await r.text(), src) : []))
+    .catch(() => [] as FeedItem[]);
+  const items = [...bing.flatMap(r => (r.status === 'fulfilled' ? r.value : [])), ...google];
+  if (!items.length) {
+    const err = bing.find(r => r.status === 'rejected') as PromiseRejectedResult | undefined;
+    throw new Error(err ? String(err.reason?.message || err.reason) : 'no news found for this search');
+  }
+  const seen = new Set<string>();
+  return items.filter(x => !seen.has(x.url) && (seen.add(x.url), true));
+}
+
 export async function readSource(src: Source): Promise<FeedItem[]> {
+  if (src.type === 'google-news') return readNewsSearch(src);
   const get = () => fetch(feedUrl(src.type, src.address, src.lang), {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
     signal: AbortSignal.timeout(15000),

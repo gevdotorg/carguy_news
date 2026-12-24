@@ -7,8 +7,8 @@ import { feedUrl, type Source, type SourceType } from '@/lib/admin-validate';
 type AutoCheck = { ok: number; items: number; error: string | null; checked_at: string };
 type Check = { ok: boolean; items?: number; latest?: string | null; status?: number; error?: string; title?: string; feed?: string };
 const API = '/api/admin/sources';
-const TYPE_LABEL: Record<SourceType, string> = { rss: 'RSS', youtube: 'YouTube', 'google-news': 'Google News', instagram: 'Instagram', telegram: 'Telegram', newsletter: 'Newsletter', website: 'Website' };
-const TYPE_OPTION: Record<SourceType, string> = { rss: 'Website feed (RSS)', youtube: 'YouTube channel', 'google-news': 'Google News search', instagram: 'Instagram account', telegram: 'Telegram channel', newsletter: 'Email newsletter', website: 'Website (no feed)' };
+const TYPE_LABEL: Record<SourceType, string> = { rss: 'RSS', youtube: 'YouTube', 'google-news': 'News search', instagram: 'Instagram', telegram: 'Telegram', newsletter: 'Newsletter', website: 'Website' };
+const TYPE_OPTION: Record<SourceType, string> = { rss: 'Website feed (RSS)', youtube: 'YouTube channel', 'google-news': 'News search (Bing + Google News)', instagram: 'Instagram account', telegram: 'Telegram channel', newsletter: 'Email newsletter', website: 'Website (no feed)' };
 const HINTS: Record<SourceType, [string, string]> = {
   rss: ['Feed link, e.g. https://site.com/feed/', 'https://site.com/feed/'],
   youtube: ['Channel feed link: https://www.youtube.com/feeds/videos.xml?channel_id=UC…', 'https://www.youtube.com/feeds/videos.xml?channel_id=UC…'],
@@ -32,7 +32,9 @@ const checkText = (r: Check) => r.ok
   ? `✓ ${r.items} ${r.items === 1 ? 'item' : 'items'}${r.latest ? ` · latest ${new Date(r.latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${staleNote(r.latest)}`
   : `✗ ${r.error || (r.status && r.status !== 200 ? `HTTP ${r.status}` : 'no feed items found')}`;
 const test = (type: string, address: string, lang = 'en') =>
-  api<Check>(`/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address, lang))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
+  api<Check>(type === 'google-news'
+    ? `/api/admin/test-source?type=google-news&address=${encodeURIComponent(address)}&lang=${encodeURIComponent(lang)}`
+    : `/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address, lang))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
 
 export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
