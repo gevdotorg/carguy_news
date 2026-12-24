@@ -17,7 +17,7 @@ const SETUP: [keyof Overview['setup'], string, string][] = [
   ['claude', 'Claude', 'writes the stories'],
   ['telegram', 'Telegram bot', 'sends news to subscribers'],
   ['push', 'Browser notifications', 'keys for Web Push'],
-  ['login', 'Admin login', 'Cloudflare Access'],
+  ['login', 'Admin login', 'username and password'],
 ];
 
 export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void }) {

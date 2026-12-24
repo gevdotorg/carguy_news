@@ -107,10 +107,16 @@ export function parseFeed(xml: string, src: Source): FeedItem[] {
 }
 
 export async function readSource(src: Source): Promise<FeedItem[]> {
-  const res = await fetch(feedUrl(src.type, src.address), {
+  const get = () => fetch(feedUrl(src.type, src.address), {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
     signal: AbortSignal.timeout(15000),
   });
+  let res = await get();
+  // "Busy" answers (e.g. Google News from shared Cloudflare addresses): one retry after a short pause
+  if (res.status === 429 || res.status === 503) {
+    await new Promise(ok => setTimeout(ok, 2500 + Math.random() * 2500));
+    res = await get();
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = (await res.text()).slice(0, 4_000_000);
   const items = parseFeed(xml, src);

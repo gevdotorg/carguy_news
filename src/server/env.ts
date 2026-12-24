@@ -5,6 +5,8 @@ export type Env = CloudflareEnv & {
   TELEGRAM_WEBHOOK_SECRET?: string;
   VAPID_PRIVATE_KEY?: string;
   ADMIN_LOCAL?: string;
+  ADMIN_USERNAME?: string;
+  ADMIN_PASSWORD?: string;
 };
 
 export const siteUrl = (env: Env) => (env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');

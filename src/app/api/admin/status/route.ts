@@ -3,7 +3,7 @@ import { getSetting, setSetting } from '@/server/db';
 import { runNews } from '@/server/pipeline';
 import { connectBot } from '@/server/telegram';
 import { pushReady } from '@/server/push';
-import { accessConfigured } from '@/server/access';
+import { loginConfigured } from '@/server/access';
 
 // Overview for the admin page: what is set up, subscribers, recent news checks.
 export async function GET(req: Request) {
@@ -24,7 +24,7 @@ export async function GET(req: Request) {
       claude: !!env.ANTHROPIC_API_KEY,
       telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_WEBHOOK_SECRET),
       push: pushReady(env),
-      login: accessConfigured(env),
+      login: loginConfigured(env),
     },
     model: env.NEWS_MODEL,
     budget: Number(env.NEWS_DAILY_BUDGET_USD || '1.5'),
