@@ -69,7 +69,7 @@ const StoryForm = forwardRef<HTMLFormElement, Props>(function StoryForm({ form, 
       </div>
       <p className="sample-note">Մեկ լեզուն բավական է․ այն կցուցադրվի երկու տարբերակում։ One language is enough — it is shown on both versions of the site.</p>
       <div className="row3">
-        <label>Տեսանյութ / գրառում <i>YouTube or Instagram link (optional)</i><input type="url" maxLength={500} placeholder="https://www.instagram.com/p/…" {...f('mediaLink')} /></label>
+        <label>Տեսանյութ / գրառում <i>YouTube or Instagram link (optional)</i><input type="url" maxLength={500} placeholder="https://www.instagram.com/p/… or a share link" {...f('mediaLink')} /></label>
         <label>Աղբյուր <i>Source link (optional)</i><input type="url" maxLength={500} placeholder="https://…" {...f('sourceUrl')} /></label>
         <label>Աղբյուրի անուն <i>Source name (optional)</i><input maxLength={100} {...f('sourceName')} /></label>
       </div>

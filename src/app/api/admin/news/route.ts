@@ -2,6 +2,7 @@ import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { deleteStory, listNews, saveStory, setStoryStatus } from '@/server/db';
 import { cleanStory } from '@/lib/admin-validate';
 import { notifyStory } from '@/server/pipeline';
+import { resolveShareLink } from '@/server/links';
 
 export async function GET(req: Request) {
   const denied = await guardAdmin(req);
@@ -20,7 +21,9 @@ export async function POST(req: Request) {
   if (body.save) {
     try {
       const env = await getEnv();
-      const story = cleanStory(body.save);
+      const raw = body.save as Record<string, unknown>;
+      if (typeof raw.mediaLink === 'string') raw.mediaLink = await resolveShareLink(raw.mediaLink.trim());
+      const story = cleanStory(raw);
       const isNew = !story.id;
       if (isNew) {
         const base = story.title.en.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').slice(0, 60).replace(/-$/, '');
