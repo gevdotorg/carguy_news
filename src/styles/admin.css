@@ -12,6 +12,12 @@
 .admin-actions { display: flex; gap: 10px; }
 .admin-actions .btn span, .admin-actions .btn span { opacity: .7; font-weight: 500; margin-left: 4px; }
 .admin-status { min-height: 22px; margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+/* Messages of the admin tabs float at the bottom of the screen, so they are seen wherever you are on the page */
+.admin-wrap > .admin-status { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translateX(-50%); min-height: 0; margin: 0;
+  max-width: min(640px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); cursor: pointer; }
+.admin-wrap > .admin-status:empty { display: none; }
+.admin-wrap > .admin-status.err { border-color: var(--accent); }
 .admin-status.ok { color: #19a64a; }
 .admin-status.err { color: var(--accent); }
 .admin-h2 { margin: 36px 0 12px; font-size: 22px; }

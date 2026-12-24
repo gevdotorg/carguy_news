@@ -24,7 +24,7 @@ export default function Admin() {
   const logout = () => fetch('/api/admin/logout', { method: 'POST' }).then(() => setAuth('out'));
   useEffect(() => {
     if (status?.kind !== 'ok') return;
-    const id = setTimeout(() => setStatus(null), 3500);
+    const id = setTimeout(() => setStatus(null), 5000);
     return () => clearTimeout(id);
   }, [status]);
 
@@ -53,7 +53,7 @@ export default function Admin() {
             <button role="tab" aria-selected={tab === 'events'} className={tab === 'events' ? 'on' : ''} onClick={() => show('events')}>Մրցումներ <span>Armenian events</span></button>
             <button role="tab" aria-selected={tab === 'sources'} className={tab === 'sources' ? 'on' : ''} onClick={() => show('sources')}>Աղբյուրներ <span>News sources</span></button>
           </div>
-          <div className={`admin-status ${status?.kind || ''}`} role="status">{status?.msg}</div>
+          <div className={`admin-status ${status?.kind || ''}`} role="status" title="Click to close" onClick={() => setStatus(null)}>{status?.kind === 'err' ? '⚠ ' : ''}{status?.msg}</div>
           {tab === 'news' ? <NewsTab setStatus={setStatus} /> : tab === 'events' ? <EventsTab setStatus={setStatus} /> : <SourcesTab setStatus={setStatus} />}
           </>}
         </div>
