@@ -11,6 +11,7 @@ type Overview = {
   model: string; budget: number; spentToday: number; paused: boolean;
   subscribers: { telegram: number; push: number };
   runs: Run[];
+  job: { started: string; step: number; steps: number; trigger: string } | null;
 };
 
 const when = (s: string) => new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -96,6 +97,11 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
 
           <h2 className="admin-h2">Ստուգումներ <small>Recent checks (every 2 hours)</small></h2>
           <div className="admin-list runs">
+            {info.job && (
+              <p className="sample-note job-now">
+                ⏳ Ստուգումն ընթացքում է · Check in progress — started {when(info.job.started)}, step {Math.min(info.job.step + 1, info.job.steps)} of {info.job.steps}{info.job.step >= info.job.steps ? ' (sending notifications)' : ''}. It appears below when finished (one step every 5 minutes).
+              </p>
+            )}
             {runs.length === 0 && <p className="sample-note">No checks yet.</p>}
             {runs.map(r => (
               <div key={r.id} className="run">
