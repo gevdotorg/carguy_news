@@ -50,6 +50,19 @@ export function insertStory(db: D1Database, s: NewsItem) {
       s.source?.name ?? null, s.source?.url ?? null, s.media ? JSON.stringify(s.media) : null, nowIso());
 }
 
+/** Creates or updates a story (admin page). */
+export function saveStory(db: D1Database, s: NewsItem) {
+  return db
+    .prepare(`INSERT INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?)
+              ON CONFLICT (id) DO UPDATE SET category = excluded.category, insider = excluded.insider, date = excluded.date,
+                title_en = excluded.title_en, title_hy = excluded.title_hy, summary_en = excluded.summary_en, summary_hy = excluded.summary_hy,
+                source_name = excluded.source_name, source_url = excluded.source_url, media = excluded.media`)
+    .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy,
+      s.source?.name ?? null, s.source?.url ?? null, JSON.stringify(s.media || { type: 'artwork' }), nowIso())
+    .run();
+}
+
 export const setStoryStatus = (db: D1Database, id: string, status: 'published' | 'hidden') =>
   db.prepare('UPDATE news SET status = ? WHERE id = ?').bind(status, id).run();
 export const deleteStory = (db: D1Database, id: string) => db.prepare('DELETE FROM news WHERE id = ?').bind(id).run();

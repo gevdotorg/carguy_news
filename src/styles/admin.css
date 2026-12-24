@@ -70,3 +70,6 @@
 @media (max-width: 640px) { .run-head { grid-template-columns: 1fr 1fr; } }
 .login-form { max-width: 380px; margin: 40px auto; display: flex; flex-direction: column; gap: 12px; }
 .login-form .admin-status:empty { display: none; }
+.admin-form textarea { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, rgba(127,127,127,.35)); background: transparent; color: inherit; resize: vertical; }
+.admin-form label.check { flex-direction: row; align-items: center; gap: 8px; align-self: end; padding-bottom: 10px; }
+.admin-form label.check input { width: auto; }

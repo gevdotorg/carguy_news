@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, type Status } from './shared';
 import DeleteButton from './DeleteButton';
+import StoryForm, { draftFrom, EMPTY_STORY } from './StoryForm';
 import type { NewsItem } from '@/lib/types';
 
 type Run = { id: number; started_at: string; trigger: string; fetched: number; candidates: number; published: number; cost_usd: number; log: string };
@@ -25,6 +26,9 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
   const [items, setItems] = useState<NewsItem[]>([]);
   const [busy, setBusy] = useState('');
   const [openRun, setOpenRun] = useState<number | null>(null);
+  const [draft, setDraft] = useState(EMPTY_STORY);
+  const formRef = useRef<HTMLFormElement>(null);
+  const edit = (n: NewsItem) => { setDraft(draftFrom(n)); formRef.current?.scrollIntoView({ behavior: 'smooth' }); };
 
   const load = () => Promise.all([
     api<Overview>('/api/admin/status').then(setInfo),
@@ -102,6 +106,8 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
         </div>
       )}
 
+      <StoryForm ref={formRef} form={draft} setForm={setDraft} setStatus={setStatus} onSaved={load} />
+
       <h2 className="admin-h2">Նյութեր <small>Stories ({items.length})</small></h2>
       <div className="admin-list">
         {items.length === 0 && <p className="sample-note">Դեռ նյութեր չկան։ The site shows sample stories until the first real one is published.</p>}
@@ -114,6 +120,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
             </div>
             <div className="admin-btns">
               <a className="btn ghost" href={`/hy/news/${n.id}`} target="_blank" rel="noopener">Դիտել</a>
+              <button className="btn ghost" onClick={() => edit(n)}>Խմբագրել</button>
               {n.hidden
                 ? <button className="btn ghost" onClick={() => story(n.id, { status: 'published' }, 'Shown ✓')}>Ցույց տալ</button>
                 : <button className="btn ghost" onClick={() => story(n.id, { status: 'hidden' }, 'Hidden ✓')}>Թաքցնել</button>}

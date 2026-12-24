@@ -53,7 +53,45 @@ export function cleanSource(raw: unknown, i: number): Source {
 }
 
 /** The feed URL the system reads for a source (Google News searches become a feed). */
-export function feedUrl(type: string, address: string) {
-  if (type === 'google-news') return `https://news.google.com/rss/search?q=${encodeURIComponent(address)}&hl=en-US&gl=US&ceid=US:en`;
+const GOOGLE_NEWS_LOCALE: Record<string, string> = { en: 'hl=en-US&gl=US&ceid=US:en', ru: 'hl=ru&gl=RU&ceid=RU:ru', hy: 'hl=hy&gl=AM&ceid=AM:hy' };
+export function feedUrl(type: string, address: string, lang = 'en') {
+  if (type === 'google-news') return `https://news.google.com/rss/search?q=${encodeURIComponent(address)}&${GOOGLE_NEWS_LOCALE[lang] || GOOGLE_NEWS_LOCALE.en}`;
   return address;
+}
+
+// ---- Stories written by hand in the admin page ----
+const NEWS_CATS = ['drift', 'rally', 'f1', 'wec'] as const;
+
+/** YouTube or Instagram link → media shown on the story. */
+export function mediaFromLink(link: string): { type: 'artwork' | 'youtube' | 'instagram'; id?: string; url?: string } {
+  const yt = link.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return { type: 'youtube', id: yt[1] };
+  const ig = link.match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/);
+  if (ig) return { type: 'instagram', url: `https://www.instagram.com/${ig[1]}/${ig[2]}/` };
+  return { type: 'artwork' };
+}
+
+export function cleanStory(raw: unknown) {
+  const x = (raw || {}) as Obj;
+  const t = (x.title || {}) as Obj, s = (x.summary || {}) as Obj;
+  const title = { en: str(t.en, 160), hy: str(t.hy, 160) };
+  const summary = { en: str(s.en, 1200), hy: str(s.hy, 1200) };
+  if (!title.en && !title.hy) throw new Error('Title is required (Armenian or English)');
+  if (!summary.en && !summary.hy) throw new Error('Text is required (Armenian or English)');
+  // One language only: show it in both versions of the site
+  if (!title.en) title.en = title.hy; if (!title.hy) title.hy = title.en;
+  if (!summary.en) summary.en = summary.hy; if (!summary.hy) summary.hy = summary.en;
+  const category = (NEWS_CATS as readonly string[]).includes(x.category as string) ? (x.category as (typeof NEWS_CATS)[number]) : null;
+  if (!category) throw new Error('Choose a category');
+  const sourceUrl = str(x.sourceUrl, 500);
+  if (sourceUrl && !/^https:\/\//.test(sourceUrl)) throw new Error('Source link must start with https://');
+  const mediaLink = str(x.mediaLink, 500);
+  const media = mediaLink ? mediaFromLink(mediaLink) : { type: 'artwork' as const };
+  if (mediaLink && media.type === 'artwork') throw new Error('Video/post link must be a YouTube video or an Instagram post');
+  const date = typeof x.date === 'string' && !isNaN(Date.parse(x.date)) ? new Date(x.date).toISOString() : new Date().toISOString();
+  return {
+    id: str(x.id, 120),
+    category, insider: x.insider === true, date, title, summary, media,
+    source: sourceUrl ? { name: str(x.sourceName, 100) || new URL(sourceUrl).hostname.replace(/^www\./, ''), url: sourceUrl } : null,
+  };
 }

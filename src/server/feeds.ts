@@ -39,11 +39,15 @@ const esc = (t: string) => t.replace(/[:.]/g, '\\$&');
 const tag = (block: string, name: string) => block.match(new RegExp(`<${esc(name)}(?:\\s[^>]*)?>([\\s\\S]*?)</${esc(name)}>`, 'i'))?.[1];
 const attr = (el: string, name: string) => el.match(new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, 'i'))?.[1];
 
+const OLD_HOSTS: Record<string, string> = { 'vdrifte.ru': 'rdsgp.com', 'www.vdrifte.ru': 'rdsgp.com' };
+
 /** Same story, same link: drop tracking parameters so duplicates match. */
 export function cleanUrl(raw: string) {
   try {
     const u = new URL(decode(raw.trim()));
     u.hash = '';
+    // Old addresses that only redirect to the official site
+    if (OLD_HOSTS[u.hostname]) { u.protocol = 'https:'; u.hostname = OLD_HOSTS[u.hostname]; }
     for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_|ref$|cmpid)/i.test(k)) u.searchParams.delete(k);
     return u.toString();
   } catch {
@@ -123,7 +127,7 @@ export function discoverFeed(html: string, pageUrl: string): string | null {
 }
 
 export async function readSource(src: Source): Promise<FeedItem[]> {
-  const get = () => fetch(feedUrl(src.type, src.address), {
+  const get = () => fetch(feedUrl(src.type, src.address, src.lang), {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
     signal: AbortSignal.timeout(15000),
   });
@@ -137,7 +141,7 @@ export async function readSource(src: Source): Promise<FeedItem[]> {
   const xml = (await res.text()).slice(0, 4_000_000);
   let items = parseFeed(xml, src);
   // A normal page instead of a feed: follow the feed link it announces
-  const found = items.length ? null : discoverFeed(xml, res.url || feedUrl(src.type, src.address));
+  const found = items.length ? null : discoverFeed(xml, res.url || feedUrl(src.type, src.address, src.lang));
   if (found) {
     const again = await fetch(found, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)' }, signal: AbortSignal.timeout(15000) });
     if (again.ok) items = parseFeed((await again.text()).slice(0, 4_000_000), src);

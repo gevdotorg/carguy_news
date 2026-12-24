@@ -31,8 +31,8 @@ const staleNote = (latest?: string | null) => {
 const checkText = (r: Check) => r.ok
   ? `✓ ${r.items} ${r.items === 1 ? 'item' : 'items'}${r.latest ? ` · latest ${new Date(r.latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${staleNote(r.latest)}`
   : `✗ ${r.error || (r.status && r.status !== 200 ? `HTTP ${r.status}` : 'no feed items found')}`;
-const test = (type: string, address: string) =>
-  api<Check>(`/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
+const test = (type: string, address: string, lang = 'en') =>
+  api<Check>(`/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address, lang))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
 
 export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
@@ -68,7 +68,7 @@ export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => vo
   async function testForm() {
     if (!form.address.trim()) return setFormCheck({ text: 'Լրացրեք հասցեն (Enter the address)', kind: 'err' });
     setFormCheck({ text: 'Ստուգվում է… Checking…', kind: '' });
-    const r = await test(form.type, form.address.trim());
+    const r = await test(form.type, form.address.trim(), form.lang);
     // The address was a normal page: switch the form to the feed it points to
     if (r.feed) setForm(f => ({ ...f, address: r.feed!, type: f.type === 'website' ? 'rss' : f.type }));
     const stale = r.ok && staleNote(r.latest);
@@ -80,7 +80,7 @@ export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => vo
 
   async function testRow(s: Source) {
     setChecks(c => ({ ...c, [s.id]: 'busy' }));
-    const r = await test(s.type, s.address);
+    const r = await test(s.type, s.address, s.lang);
     setChecks(c => ({ ...c, [s.id]: r }));
   }
 

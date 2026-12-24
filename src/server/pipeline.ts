@@ -86,6 +86,9 @@ export async function runNews(env: Env, trigger: 'cron' | 'admin'): Promise<RunR
     // remember its current items; after that, a new undated item counts as published now.
     const baseline = all.filter(x => !x.date && !checkedBefore[x.sourceId]?.ok);
     for (const x of all) if (!x.date && checkedBefore[x.sourceId]?.ok) x.date = started;
+    // Some feeds date posts in the future (scheduled articles): treat those as published now
+    const soon = new Date(Date.now() + 3600e3).toISOString();
+    for (const x of all) if (x.date && x.date > soon) x.date = started;
     if (baseline.length) {
       const known = await unseen(db, baseline);
       for (let i = 0; i < known.length; i += 50) {

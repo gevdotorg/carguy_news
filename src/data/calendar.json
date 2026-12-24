@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:57:58.770Z",
+ "updated": "2026-12-24T13:16:34.102Z",
  "events": [
   {
    "id": "f1-2026-1304",
@@ -1607,9 +1607,8 @@
    "location": "Moscow region, Russia",
    "start": "2027-05-01",
    "end": "2027-05-02",
-   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
-   "region": "Russia",
-   "note": "Rounds 5–6 not announced yet"
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia"
   },
   {
    "id": "wrc-2027-5",
@@ -1716,9 +1715,8 @@
    "location": "Nizhny Novgorod, Russia",
    "start": "2027-05-22",
    "end": "2027-05-23",
-   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
-   "region": "Russia",
-   "note": "Rounds 5–6 not announced yet"
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia"
   },
   {
    "id": "drift-masters-2027-3",
@@ -1879,9 +1877,8 @@
    "location": "Leningrad region, Russia",
    "start": "2027-06-19",
    "end": "2027-06-20",
-   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
-   "region": "Russia",
-   "note": "Rounds 5–6 not announced yet"
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia"
   },
   {
    "id": "wrc-2027-7",
@@ -2013,9 +2010,8 @@
    "location": "Krasnoyarsk, Russia",
    "start": "2027-07-10",
    "end": "2027-07-11",
-   "source": "https://ironwin.ru/news/rds-gp-open-kalendar-2027",
-   "region": "Russia",
-   "note": "Rounds 5–6 not announced yet"
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia"
   },
   {
    "id": "drift-masters-2027-5",
@@ -2184,6 +2180,22 @@
    "region": "USA"
   },
   {
+   "id": "rds-gp-2027-5",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Round 5",
+   "venue": "Venue to be announced",
+   "location": "Russia",
+   "start": "2027-08-14",
+   "end": "2027-08-15",
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia",
+   "note": {
+    "en": "Backup dates 21–22 August",
+    "hy": "Պահուստային օրեր՝ օգոստոսի 21–22"
+   }
+  },
+  {
    "id": "drift-masters-2027-7",
    "category": "drift",
    "series": "Drift Masters",
@@ -2315,6 +2327,22 @@
     }
    ],
    "source": "https://openf1.org"
+  },
+  {
+   "id": "rds-gp-2027-6",
+   "category": "drift",
+   "series": "RDS GP",
+   "name": "RDS GP & RDS Open Final",
+   "venue": "Venue to be announced",
+   "location": "Russia",
+   "start": "2027-09-11",
+   "end": "2027-09-12",
+   "source": "https://rdsgp.com/news/2304523727566984840/",
+   "region": "Russia",
+   "note": {
+    "en": "Season final · backup dates 18–19 September",
+    "hy": "Սեզոնի եզրափակիչ · պահուստային օրեր՝ սեպտեմբերի 18–19"
+   }
   },
   {
    "id": "fd-2027-7",
