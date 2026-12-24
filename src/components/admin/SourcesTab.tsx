@@ -5,7 +5,7 @@ import DeleteButton from './DeleteButton';
 import { feedUrl, type Source, type SourceType } from '@/lib/admin-validate';
 
 type AutoCheck = { ok: number; items: number; error: string | null; checked_at: string };
-type Check = { ok: boolean; items?: number; latest?: string | null; status?: number; error?: string; title?: string };
+type Check = { ok: boolean; items?: number; latest?: string | null; status?: number; error?: string; title?: string; feed?: string };
 const API = '/api/admin/sources';
 const TYPE_LABEL: Record<SourceType, string> = { rss: 'RSS', youtube: 'YouTube', 'google-news': 'Google News', instagram: 'Instagram', telegram: 'Telegram', newsletter: 'Newsletter', website: 'Website' };
 const TYPE_OPTION: Record<SourceType, string> = { rss: 'Website feed (RSS)', youtube: 'YouTube channel', 'google-news': 'Google News search', instagram: 'Instagram account', telegram: 'Telegram channel', newsletter: 'Email newsletter', website: 'Website (no feed)' };
@@ -22,8 +22,14 @@ const TESTABLE: SourceType[] = ['rss', 'youtube', 'google-news'];
 const FILTERS = [['all', 'All'], ['drift', 'Drifting'], ['rally', 'Rally'], ['f1', 'Formula 1'], ['wec', 'WEC'], ['mixed', 'Mixed']] as const;
 const EMPTY = { id: '', name: '', type: 'rss' as SourceType, category: 'drift' as Source['category'], address: '', lang: 'en', note: '' };
 
+const STALE_DAYS = 60;
+const staleNote = (latest?: string | null) => {
+  if (!latest) return '';
+  const days = Math.floor((Date.now() - new Date(latest).getTime()) / 86400e3);
+  return days > STALE_DAYS ? ` · ⚠ no new posts for ${days > 400 ? `${Math.round(days / 365)} years` : `${Math.round(days / 30)} months`} (Վաղուց չի թարմացվել)` : '';
+};
 const checkText = (r: Check) => r.ok
-  ? `✓ ${r.items} ${r.items === 1 ? 'item' : 'items'}${r.latest ? ` · latest ${new Date(r.latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}`
+  ? `✓ ${r.items} ${r.items === 1 ? 'item' : 'items'}${r.latest ? ` · latest ${new Date(r.latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${staleNote(r.latest)}`
   : `✗ ${r.error || (r.status && r.status !== 200 ? `HTTP ${r.status}` : 'no feed items found')}`;
 const test = (type: string, address: string) =>
   api<Check>(`/api/admin/test-source?url=${encodeURIComponent(feedUrl(type, address))}`).catch(err => ({ ok: false, error: (err as Error).message }) as Check);
@@ -63,7 +69,13 @@ export default function SourcesTab({ setStatus }: { setStatus: (s: Status) => vo
     if (!form.address.trim()) return setFormCheck({ text: 'Լրացրեք հասցեն (Enter the address)', kind: 'err' });
     setFormCheck({ text: 'Ստուգվում է… Checking…', kind: '' });
     const r = await test(form.type, form.address.trim());
-    setFormCheck({ text: checkText(r) + (r.title ? ` · “${r.title}”` : ''), kind: r.ok ? 'ok' : 'err' });
+    // The address was a normal page: switch the form to the feed it points to
+    if (r.feed) setForm(f => ({ ...f, address: r.feed!, type: f.type === 'website' ? 'rss' : f.type }));
+    const stale = r.ok && staleNote(r.latest);
+    setFormCheck({
+      text: (r.feed ? `Feed found (Գտնվեց լրահոսը) → ${r.feed} · ` : '') + checkText(r) + (r.title ? ` · “${r.title}”` : ''),
+      kind: r.ok && !stale ? 'ok' : 'err',
+    });
   }
 
   async function testRow(s: Source) {

@@ -17,7 +17,7 @@ export const READABLE_TYPES = ['rss', 'youtube', 'google-news'];
 // A small text scanner instead of a full XML parser: about 1 ms for all feeds,
 // which keeps the job inside the Cloudflare free plan's CPU limit.
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
-const decode = (s: string) =>
+export const decode = (s: string) =>
   s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === '#') {
       const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
@@ -106,6 +106,22 @@ export function parseFeed(xml: string, src: Source): FeedItem[] {
   return out;
 }
 
+/**
+ * Many sites have a feed next to their normal pages, announced in the page's <head>.
+ * Returns the best feed link of an HTML page (a category feed before the site feed; never comments).
+ */
+export function discoverFeed(html: string, pageUrl: string): string | null {
+  if (!/<html[\s>]/i.test(html.slice(0, 5000))) return null;
+  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0])
+    .filter(l => /rel\s*=\s*["']?alternate/i.test(l) && /application\/(rss|atom)\+xml/i.test(l))
+    .map(l => ({ href: attr(l, 'href') || '', title: decode(attr(l, 'title') || '') }))
+    .filter(l => l.href && !/comment/i.test(l.href + l.title));
+  if (!links.length) return null;
+  const path = new URL(pageUrl).pathname.replace(/\/$/, '');
+  const best = links.find(l => path && path !== '' && new URL(l.href, pageUrl).pathname.startsWith(path)) || links[0];
+  try { return new URL(best.href, pageUrl).toString(); } catch { return null; }
+}
+
 export async function readSource(src: Source): Promise<FeedItem[]> {
   const get = () => fetch(feedUrl(src.type, src.address), {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
@@ -119,7 +135,13 @@ export async function readSource(src: Source): Promise<FeedItem[]> {
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = (await res.text()).slice(0, 4_000_000);
-  const items = parseFeed(xml, src);
+  let items = parseFeed(xml, src);
+  // A normal page instead of a feed: follow the feed link it announces
+  const found = items.length ? null : discoverFeed(xml, res.url || feedUrl(src.type, src.address));
+  if (found) {
+    const again = await fetch(found, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)' }, signal: AbortSignal.timeout(15000) });
+    if (again.ok) items = parseFeed((await again.text()).slice(0, 4_000_000), src);
+  }
   if (!items.length) throw new Error('no feed items found');
   return items;
 }
