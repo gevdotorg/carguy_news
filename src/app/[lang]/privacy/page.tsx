@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { isLocale, type Locale } from '@/lib/i18n';
+import { alternates, isLocale, type Locale } from '@/lib/i18n';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -65,12 +65,42 @@ const TEXT: Record<Locale, { title: string; updated: string; sections: [string, 
       ]],
     ],
   },
+  ru: {
+    title: 'Конфиденциальность',
+    updated: 'Последнее обновление: 25 декабря 2026',
+    sections: [
+      ['Коротко', [
+        'На сайте нет аккаунтов, рекламы, отслеживающих и аналитических cookie. Мы храним только то, что нужно, чтобы присылать вам выбранные новости.',
+      ]],
+      ['Telegram', [
+        'Если вы подписываетесь через нашего Telegram-бота, мы храним ID вашего чата, выбранные темы и язык. Они используются только для отправки новых материалов.',
+        'Отправьте боту /stop (или заблокируйте его) — и мы удалим эти данные.',
+      ]],
+      ['Уведомления в браузере', [
+        'Если вы включаете уведомления, браузер передаёт нам технический адрес своего push-сервиса (Google, Mozilla, Apple или Microsoft), и мы храним его вместе с вашим языком. В нём нет вашего имени или e-mail.',
+        'Отключите уведомления на главной странице или заблокируйте их в браузере — и мы его удалим.',
+      ]],
+      ['Настройки в вашем браузере', [
+        'Выбор тёмной или светлой темы хранится в вашем браузере (local storage), а язык — в cookie с именем «lang». Они никому не передаются.',
+      ]],
+      ['Контент других сервисов', [
+        'На некоторых страницах публикации Instagram и видео YouTube показаны через их официальные встраивания. При загрузке Instagram (Meta) или YouTube (Google) могут получить ваш IP-адрес и установить свои cookie по своим правилам конфиденциальности. Видео YouTube используют адрес «youtube-nocookie.com» с усиленной конфиденциальностью.',
+        'Наши материалы — короткие пересказы, написанные с помощью ИИ (Claude от Anthropic) по открытым новостным лентам, со ссылкой на первоисточник.',
+      ]],
+      ['Хостинг', [
+        'Сайт работает на Cloudflare, который обрабатывает технические данные, например IP-адреса, чтобы доставлять и защищать сайт.',
+      ]],
+      ['Контакты', [
+        'Вопросы о ваших данных: пишите нам в Instagram, @thecarguyarm.',
+      ]],
+    ],
+  },
 };
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/privacy'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: TEXT[lang].title, alternates: { canonical: `/${lang}/privacy`, languages: { hy: '/hy/privacy', en: '/en/privacy' } } };
+  return { title: TEXT[lang].title, alternates: alternates(lang, '/privacy') };
 }
 
 export default async function Privacy({ params }: PageProps<'/[lang]/privacy'>) {

@@ -84,3 +84,8 @@
 .review-item { border-left: 3px solid #e0a100; }
 .review-why { color: #c98f00 !important; }
 .review-why q { font-style: italic; }
+
+/* Optional Russian fields in the story form */
+.ru-fields { margin: 4px 0 10px; }
+.ru-fields summary { cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.ru-fields summary i { font-style: normal; font-weight: 400; color: var(--muted); }

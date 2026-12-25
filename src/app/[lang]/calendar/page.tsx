@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getT, isLocale } from '@/lib/i18n';
+import { alternates, getT, isLocale } from '@/lib/i18n';
 import { getCalendar } from '@/lib/data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/calendar'>
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getT(lang);
-  return { title: t('cal.title'), description: t('cal.lead'), alternates: { canonical: `/${lang}/calendar`, languages: { hy: '/hy/calendar', en: '/en/calendar' } } };
+  return { title: t('cal.title'), description: t('cal.lead'), alternates: alternates(lang, '/calendar') };
 }
 
 export default async function CalendarPage({ params }: PageProps<'/[lang]/calendar'>) {

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { lang as rootLang } from 'next/root-params';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { formatNewsDate, getT, isLocale, type Locale } from '@/lib/i18n';
+import { alternates, formatNewsDate, getT, isLocale, type Locale } from '@/lib/i18n';
 import { getNewsItem, getRelated } from '@/lib/data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/news/[slug
   return {
     title,
     description,
-    alternates: { canonical: `/${lang}/news/${slug}`, languages: { hy: `/hy/news/${slug}`, en: `/en/news/${slug}` } },
+    alternates: alternates(lang, `/news/${slug}`),
     openGraph: { type: 'article', title, description, publishedTime: item.date, url: `/${lang}/news/${slug}` },
     twitter: { card: 'summary', title, description },
     robots: item.sample ? { index: false } : undefined,

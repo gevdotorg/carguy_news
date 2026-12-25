@@ -1,6 +1,6 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { getSetting, setSetting } from '@/server/db';
-import { newsStep, spentThisMonth } from '@/server/pipeline';
+import { fillRussian, newsStep, spentThisMonth } from '@/server/pipeline';
 import { connectBot } from '@/server/telegram';
 import { pushReady } from '@/server/push';
 import { loginConfigured } from '@/server/access';
@@ -40,7 +40,7 @@ export async function GET(req: Request) {
   }, { headers: noStore });
 }
 
-// { action: "run" | "step" | "pause" | "resume" | "telegram" }
+// { action: "run" | "step" | "pause" | "resume" | "telegram" | "translate" }
 export async function POST(req: Request) {
   const denied = await guardAdmin(req, true);
   if (denied) return denied;
@@ -52,6 +52,15 @@ export async function POST(req: Request) {
     if (action === 'pause' || action === 'resume') {
       await setSetting(env.DB, 'paused', action === 'pause' ? '1' : '0');
       return Response.json({ ok: true });
+    }
+    if (action === 'translate') {
+      // Adds Russian to up to 15 stories that lack it; the cost is logged like a news check
+      const log: string[] = [];
+      const started = new Date().toISOString();
+      const cost = await fillRussian(env, log);
+      if (log.length) await env.DB.prepare("INSERT INTO runs (started_at, trigger, fetched, candidates, published, cost_usd, log) VALUES (?, 'translate', 0, 0, 0, ?, ?)")
+        .bind(started, cost, ['Russian translation of earlier stories (admin)', ...log].join('\n')).run();
+      return Response.json({ ok: true, log });
     }
     if (action === 'telegram') return Response.json({ ok: true, bot: await connectBot(env) });
     return Response.json({ error: 'Unknown action' }, { status: 400 });

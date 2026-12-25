@@ -2,7 +2,8 @@
 export type Category = 'drift' | 'rally' | 'f1' | 'wec' | 'armenia';
 export type NewsCategory = Exclude<Category, 'armenia'>;
 export const NEWS_CATS: NewsCategory[] = ['drift', 'rally', 'f1', 'wec'];
-export type Localized = { en: string; hy: string };
+/** Russian may be missing on older items; readers then see English. */
+export type Localized = { en: string; hy: string; ru?: string };
 
 export type NewsItem = {
   id: string;

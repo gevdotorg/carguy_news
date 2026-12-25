@@ -40,15 +40,15 @@ function currentSlot(now = new Date()) {
   return null;
 }
 
-type Row = { id: string; category: string; importance: number; date: string; title_en: string; title_hy: string; summary_en: string; summary_hy: string };
+type Row = { id: string; category: string; importance: number; date: string; title_en: string; title_hy: string; summary_en: string; summary_hy: string; title_ru: string | null; summary_ru: string | null };
 const toItem = (r: Row): NewsItem => ({
   id: r.id, category: r.category as NewsCategory, date: r.date, importance: r.importance,
-  title: { en: r.title_en, hy: r.title_hy }, summary: { en: r.summary_en, hy: r.summary_hy },
+  title: { en: r.title_en, hy: r.title_hy, ru: r.title_ru || undefined }, summary: { en: r.summary_en, hy: r.summary_hy, ru: r.summary_ru || undefined },
 });
 
 /** Stories published in the window that were not already sent as breaking news, most important first. */
 export async function digestStories(db: D1Database, since: string, until: string) {
-  const { results } = await db.prepare(`SELECT id, category, importance, date, title_en, title_hy, summary_en, summary_hy FROM news
+  const { results } = await db.prepare(`SELECT id, category, importance, date, title_en, title_hy, summary_en, summary_hy, title_ru, summary_ru FROM news
       WHERE status = 'published' AND notified = 0 AND created_at >= ? AND created_at < ?
       ORDER BY importance DESC, date DESC LIMIT 200`).bind(since, until).all<Row>();
   return results.map(toItem);

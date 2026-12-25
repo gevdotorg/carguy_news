@@ -22,7 +22,6 @@ html { scroll-behavior: smooth; }
 .site-nav { display: flex; align-items: center; gap: 22px; }
 .site-nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--text); opacity: .8; }
 .site-nav a:hover { opacity: 1; }
-.lang-btn { min-width: 52px; font-weight: 700; letter-spacing: .5px; }
 .theme-btn { width: 38px; height: 34px; display: grid; place-items: center; }
 .theme-btn span { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a8; }
 .theme-btn.on span { background: #fff3c4; box-shadow: 0 0 8px 2px #ffe58a; }
@@ -127,6 +126,17 @@ html { scroll-behavior: smooth; }
   .cat-grid, .news-grid, .insta-grid { grid-template-columns: 1fr; }
 }
 
+/* Phones: the menu gets its own row under the logos, so the language switch always fits */
+@media (max-width: 600px) {
+  .site-header { flex-wrap: wrap; row-gap: 10px; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .site-nav a { font-size: 13px; }
+}
+/* Small phones: the logo already links home */
+@media (max-width: 400px) {
+  .site-nav .nav-home { display: none; }
+}
+
 /* ---------- Home hero: headline left, car right ---------- */
 .home .hero { height: 92svh; min-height: 600px; }
 .hero-intro { position: absolute; z-index: 2; left: max(40px, 6vw); top: 50%; transform: translateY(-50%);
@@ -212,10 +222,14 @@ html { scroll-behavior: smooth; }
   .next-count { text-align: left; }
 }
 
-/* Language switch is a link (each language has its own URL) styled like the buttons */
-.site-nav a.lang-btn { display: inline-grid; place-items: center; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line);
-  background: var(--btn); font-size: 12px; opacity: 1; transition: background-color .2s, color .9s; }
-.site-nav a.lang-btn:hover { background: var(--btn-hover); }
+/* Language switch: ՀԱՅ · EN · РУ, each a link to that language's URL; the current one highlighted */
+.lang-switch { display: inline-flex; height: 34px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--btn); }
+.lang-switch .lang-btn { display: inline-grid; place-items: center; min-width: 0; padding: 0 9px; font-size: 12px; font-weight: 700;
+  letter-spacing: .5px; color: var(--text); text-decoration: none; transition: background-color .2s, color .9s; }
+.site-nav .lang-switch a.lang-btn { opacity: .65; }
+.site-nav .lang-switch a.lang-btn:hover { opacity: 1; background: var(--btn-hover); }
+.lang-switch .lang-btn.on { background: var(--btn-hover); color: var(--accent); }
+.lang-switch .lang-btn + .lang-btn { border-left: 1px solid var(--line); }
 
 /* ---------- Article page ---------- */
 .card-link { text-decoration: none; color: inherit; }

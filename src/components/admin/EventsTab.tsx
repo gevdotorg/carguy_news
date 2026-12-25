@@ -4,8 +4,8 @@ import { api, fmtDate, type Status } from './shared';
 import { useNow } from '@/lib/use-now';
 import DeleteButton from './DeleteButton';
 
-type Ev = { id: string; category?: string; series: string; name: { hy: string; en: string }; venue: string; location: string; start: string; end: string; link?: string; note?: string };
-const EMPTY = { id: '', category: 'armenia', series: 'Drift', name_hy: '', name_en: '', venue: '', location: '', start: '', end: '', link: '', note: '' };
+type Ev = { id: string; category?: string; series: string; name: { hy: string; en: string; ru?: string }; venue: string; location: string; start: string; end: string; link?: string; note?: string };
+const EMPTY = { id: '', category: 'armenia', series: 'Drift', name_hy: '', name_en: '', name_ru: '', venue: '', location: '', start: '', end: '', link: '', note: '' };
 const TYPES = ['Drift', 'Rally', 'Circuit racing', 'Hill climb', 'Drag racing', 'Karting', 'Car meet / show', 'Other'];
 const CATS: [string, string][] = [['armenia', 'Հայաստան · Armenia'], ['drift', 'Դրիֆթ · Drifting (international)'], ['rally', 'Ռալի · Rally (international)'], ['f1', 'Ֆորմուլա 1 · F1'], ['wec', 'WEC']];
 const catLabel = (c?: string) => (CATS.find(x => x[0] === (c || 'armenia')) || CATS[0])[1];
@@ -30,7 +30,7 @@ export default function EventsTab({ setStatus }: { setStatus: (s: Status) => voi
     e.preventDefault();
     const item: Ev = {
       id: form.id || `${form.category === 'armenia' ? 'am' : 'ev'}-${Date.now().toString(36)}`, category: form.category, series: form.series.trim(),
-      name: { hy: form.name_hy.trim(), en: form.name_en.trim() }, venue: form.venue.trim(), location: form.location.trim(),
+      name: { hy: form.name_hy.trim(), en: form.name_en.trim(), ...(form.name_ru.trim() ? { ru: form.name_ru.trim() } : {}) }, venue: form.venue.trim(), location: form.location.trim(),
       start: form.start, end: form.end || form.start, link: form.link.trim(), note: form.note.trim(),
     };
     if (!item.name.hy && !item.name.en) return setStatus({ msg: 'Լրացրեք անվանումը (Name is required)', kind: 'err' });
@@ -40,7 +40,7 @@ export default function EventsTab({ setStatus }: { setStatus: (s: Status) => voi
   }
 
   function edit(ev: Ev) {
-    setForm({ id: ev.id, category: ev.category || 'armenia', series: ev.series || 'Other', name_hy: ev.name.hy || '', name_en: ev.name.en || '', venue: ev.venue || '',
+    setForm({ id: ev.id, category: ev.category || 'armenia', series: ev.series || 'Other', name_hy: ev.name.hy || '', name_en: ev.name.en || '', name_ru: ev.name.ru || '', venue: ev.venue || '',
       location: ev.location || '', start: ev.start, end: ev.end || '', link: ev.link || '', note: ev.note || '' });
     formRef.current?.scrollIntoView({ behavior: 'smooth' });
   }
@@ -56,6 +56,7 @@ export default function EventsTab({ setStatus }: { setStatus: (s: Status) => voi
           <label>Անվանում (հայերեն) <i>Name, Armenian</i><input maxLength={160} placeholder="Դրիֆթի առաջնություն, 2-րդ փուլ" {...f('name_hy')} /></label>
           <label>Name (English)<input maxLength={160} placeholder="Armenian Drift Championship, Round 2" {...f('name_en')} /></label>
         </div>
+        <label>Название <i>Name, Russian (optional; empty = English is shown)</i><input maxLength={160} placeholder="Winter Drift Battle — 1-й этап" {...f('name_ru')} /></label>
         <div className="row2">
           <label>Որտեղ <i>Calendar section</i><select {...f('category')}>{CATS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           <label>Շարք / տեսակ <i>Series or type (pick or type a name)</i><input list="event-types" maxLength={60} required placeholder="Winter Drift Battle" {...f('series')} /></label>

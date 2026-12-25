@@ -9,7 +9,8 @@ export const EVENT_CATS = ['armenia', 'drift', 'rally', 'f1', 'wec'] as const;
 export function cleanEvent(raw: unknown, i: number) {
   const e = (raw || {}) as Obj;
   const n = (e.name || {}) as Obj;
-  const name = { en: str(n.en, 160), hy: str(n.hy, 160) };
+  const ru = str(n.ru, 160);
+  const name = { en: str(n.en, 160), hy: str(n.hy, 160), ...(ru ? { ru } : {}) };
   if (!name.en && !name.hy) throw new Error(`Event ${i + 1}: name is required`);
   if (!isDate(e.start)) throw new Error(`Event ${i + 1}: start date is required`);
   const end = isDate(e.end) ? e.end : e.start;
@@ -78,11 +79,12 @@ export function mediaFromLink(link: string): { type: 'artwork' | 'youtube' | 'in
 export function cleanStory(raw: unknown) {
   const x = (raw || {}) as Obj;
   const t = (x.title || {}) as Obj, s = (x.summary || {}) as Obj;
-  const title = { en: str(t.en, 160), hy: str(t.hy, 160) };
-  const summary = { en: str(s.en, 1200), hy: str(s.hy, 1200) };
+  const title: { en: string; hy: string; ru?: string } = { en: str(t.en, 160), hy: str(t.hy, 160), ru: str(t.ru, 160) };
+  const summary: { en: string; hy: string; ru?: string } = { en: str(s.en, 1200), hy: str(s.hy, 1200), ru: str(s.ru, 1200) };
   if (!title.en && !title.hy) throw new Error('Title is required (Armenian or English)');
   if (!summary.en && !summary.hy) throw new Error('Text is required (Armenian or English)');
-  // One language only: show it in both versions of the site
+  // One language only: show it in both versions of the site (Russian is translated on save when empty)
+  if (!title.ru || !summary.ru) { delete title.ru; delete summary.ru; }
   if (!title.en) title.en = title.hy; if (!title.hy) title.hy = title.en;
   if (!summary.en) summary.en = summary.hy; if (!summary.hy) summary.hy = summary.en;
   const category = (NEWS_CATS as readonly string[]).includes(x.category as string) ? (x.category as (typeof NEWS_CATS)[number]) : null;

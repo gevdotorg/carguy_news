@@ -9,9 +9,9 @@
 // Progress is kept in the "job" table between steps.
 import type { NewsItem } from '../lib/types';
 import type { Source } from '../lib/admin-validate';
-import { getSetting, insertStory, listSources, recentTitles, sourceStatus } from './db';
+import { getSetting, insertStory, listSources, missingRussian, recentTitles, setRussian, sourceStatus } from './db';
 import { readSource, READABLE_TYPES, searchTerms, type FeedItem } from './feeds';
-import { cancelBatch, collectBatch, MAX_STORIES_PER_RUN, submitBatch, writeStories, type Draft, type SkippedDuplicate, type WriteResult } from './summarize';
+import { cancelBatch, collectBatch, MAX_STORIES_PER_RUN, submitBatch, translateToRussian, writeStories, type Draft, type SkippedDuplicate, type WriteResult } from './summarize';
 import { sendStories } from './telegram';
 import { pushStories } from './push';
 import { nowIso, type Env } from './env';
@@ -79,8 +79,8 @@ async function toStory(d: Draft, candidates: FeedItem[]): Promise<NewsItem> {
     category: d.category,
     importance: Math.min(5, Math.max(1, Math.round(d.importance || 3))),
     date: dates[0] || nowIso(),
-    title: { en: d.title_en.trim(), hy: d.title_hy.trim() },
-    summary: { en: d.summary_en.trim(), hy: d.summary_hy.trim() },
+    title: { en: d.title_en.trim(), hy: d.title_hy.trim(), ...(d.title_ru?.trim() ? { ru: d.title_ru.trim() } : {}) },
+    summary: { en: d.summary_en.trim(), hy: d.summary_hy.trim(), ...(d.summary_ru?.trim() ? { ru: d.summary_ru.trim() } : {}) },
     source: { name: main.sourceName, url: main.url },
     media: video?.youtubeId ? { type: 'youtube', id: video.youtubeId } : { type: 'artwork' },
     // Medium-confidence duplicates wait in the admin's review list instead of being published
@@ -285,7 +285,7 @@ export async function notifySlice(env: Env, storyIds: string[], n: Notify, break
   const { results } = await env.DB.prepare(`SELECT * FROM news WHERE id IN (${storyIds.map(() => '?').join(',')})`).bind(...storyIds).all<Record<string, string>>();
   const stories: NewsItem[] = results.map(r => ({
     id: r.id, category: r.category as NewsItem['category'], date: r.date,
-    title: { en: r.title_en, hy: r.title_hy }, summary: { en: r.summary_en, hy: r.summary_hy },
+    title: { en: r.title_en, hy: r.title_hy, ru: r.title_ru || undefined }, summary: { en: r.summary_en, hy: r.summary_hy, ru: r.summary_ru || undefined },
   }));
   const slice = { offset: n.offset, limit: n.limit };
   return n.kind === 'telegram' ? sendStories(env, stories, slice, breaking) : pushStories(env, stories, slice);
@@ -300,6 +300,26 @@ export async function notifyStory(env: Env, storyId: string) {
 }
 
 const STEP_LOCK_MS = 120e3;
+
+/**
+ * Adds Russian to stories that lack it (older stories, or a failed translation of a manual one), up to 15 per job.
+ * Returns the cost. Never throws: the stories stay readable in English meanwhile.
+ */
+export async function fillRussian(env: Env, log: string[], limit = 15) {
+  if (!env.ANTHROPIC_API_KEY) return 0;
+  const missing = await missingRussian(env.DB, limit);
+  if (!missing.length) return 0;
+  if ((await spentThisMonth(env.DB)) >= Number(env.NEWS_MONTHLY_BUDGET_USD || '14')) return 0;
+  try {
+    const { stories, costUsd } = await translateToRussian(env, missing);
+    if (stories.length) await env.DB.batch(stories.map(r => setRussian(env.DB, r.id, r.title_ru.trim(), r.summary_ru.trim())));
+    log.push(`Russian added to ${stories.length} earlier ${stories.length === 1 ? 'story' : 'stories'} ($${costUsd.toFixed(3)}).`);
+    return costUsd;
+  } catch (err) {
+    log.push(`Russian translation: ${(err as Error).message}`);
+    return (err as { costUsd?: number }).costUsd || 0;
+  }
+}
 
 async function finish(db: D1Database, job: Job) {
   if (job.stories.length) await db.batch(job.stories.map(id => db.prepare('UPDATE news SET notified = 1 WHERE id = ?').bind(id)));
@@ -324,7 +344,7 @@ export async function newsStep(env: Env, trigger: 'cron' | 'admin', start = fals
   if (!row) {
     if (trigger === 'cron') {
       if ((await getSetting(db, 'paused')) === '1') return { done: true, log: ['Paused in the admin page.'] };
-      const last = await db.prepare("SELECT started_at FROM runs WHERE trigger != 'digest' ORDER BY id DESC LIMIT 1").first<{ started_at: string }>();
+      const last = await db.prepare("SELECT started_at FROM runs WHERE trigger NOT IN ('digest', 'translate') ORDER BY id DESC LIMIT 1").first<{ started_at: string }>();
       // Due every 3 hours (a few minutes of slack for the 5-minute ticks)
       const due = !last || Date.now() - Date.parse(last.started_at) > EVERY_HOURS * 3600e3 - 15 * 60e3;
       if (!due) return { done: true, log: [] };
@@ -362,6 +382,7 @@ export async function newsStep(env: Env, trigger: 'cron' | 'admin', start = fals
         return { done: false, waiting: true, step: 'Claude is writing in batch mode (usually under an hour)', log: job.log.slice(before) };
       }
       if (!job.notify) job.notify = [];
+      await fillRussian(env, job.log).then(c => { job.costUsd += c; });
     } else {
       const n = job.notify?.[job.step - nGroups - 1];
       if (n) {

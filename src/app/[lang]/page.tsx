@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getT, isLocale } from '@/lib/i18n';
+import { alternates, getT, isLocale } from '@/lib/i18n';
 import { getNews } from '@/lib/data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -13,7 +13,8 @@ import NewsCard from '@/components/NewsCard';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
-  return { alternates: { canonical: `/${lang}`, languages: { hy: '/hy', en: '/en' } } };
+  if (!isLocale(lang)) return {};
+  return { alternates: alternates(lang) };
 }
 
 // News comes from the database, so this page is built on each visit.

@@ -2,7 +2,7 @@
 
 > How the whole system works, with diagrams: [docs/SYSTEM.md](docs/SYSTEM.md)
 
-Next.js 16 (App Router). Drifting, rally, F1 and WEC news and race calendar in Armenian and English, with the interactive 3D Lancia Delta on the home page.
+Next.js 16 (App Router). Drifting, rally, F1 and WEC news and race calendar in Armenian, English and Russian, with the interactive 3D Lancia Delta on the home page.
 
 ## Run locally
 ```

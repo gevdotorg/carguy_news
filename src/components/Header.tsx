@@ -9,7 +9,7 @@ export default function Header({ lang, active, overHero = false }: { lang: Local
   const t = getT(lang);
   const big = overHero;
   const link = (key: Active, href: string, label: string) =>
-    active === key ? null : <Link href={href}>{label}</Link>;
+    active === key ? null : <Link href={href} className={`nav-${key}`}>{label}</Link>;
   return (
     <header className={`site-header${overHero ? ' over-hero' : ''}`}>
       <Link className="brand" href={`/${lang}`} aria-label="The Car Guy × Dapper Met Tuner">

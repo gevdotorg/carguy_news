@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     metadataBase: new URL(SITE_URL),
     title: { default: t('meta.title'), template: `%s — The Car Guy` },
     description: t('meta.description'),
-    openGraph: { siteName: 'The Car Guy', locale: lang === 'hy' ? 'hy_AM' : 'en_US', type: 'website' },
+    openGraph: { siteName: 'The Car Guy', locale: { hy: 'hy_AM', en: 'en_US', ru: 'ru_RU' }[lang], type: 'website' },
   };
 }
 

@@ -2,6 +2,7 @@ import { getEnv, guardAdmin, noStore } from '@/server/next';
 import { decideReview, deleteStory, listNews, reviewQueue, saveStory, setStoryStatus } from '@/server/db';
 import { cleanStory } from '@/lib/admin-validate';
 import { notifyStory } from '@/server/pipeline';
+import { translateToRussian } from '@/server/summarize';
 import { resolveShareLink } from '@/server/links';
 
 export async function GET(req: Request) {
@@ -31,13 +32,22 @@ export async function POST(req: Request) {
         const base = story.title.en.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').slice(0, 60).replace(/-$/, '');
         story.id = `${base || 'story'}-${Date.now().toString(36)}`;
       }
+      // Russian left empty: Claude translates it (a fraction of a cent). If that fails, the
+      // story is saved anyway, readers see English, and the next news check adds the Russian.
+      let translated = false;
+      if (!story.title.ru && env.ANTHROPIC_API_KEY) {
+        try {
+          const { stories } = await translateToRussian(env, [story]);
+          if (stories[0]) { story.title.ru = stories[0].title_ru.trim(); story.summary.ru = stories[0].summary_ru.trim(); translated = true; }
+        } catch { /* filled in later by the news job */ }
+      }
       await saveStory(env.DB, story);
       let notified = 0;
       if (isNew && body.notify === true) {
         notified = await notifyStory(env, story.id);
         await env.DB.prepare('UPDATE news SET notified = 1 WHERE id = ?').bind(story.id).run();
       }
-      return Response.json({ ok: true, id: story.id, notified });
+      return Response.json({ ok: true, id: story.id, notified, translated });
     } catch (err) {
       return Response.json({ error: (err as Error).message }, { status: 400 });
     }

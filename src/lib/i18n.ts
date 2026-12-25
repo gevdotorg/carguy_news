@@ -1,8 +1,15 @@
-// English / Armenian text. Used by server and client components alike.
-export const LOCALES = ['hy', 'en'] as const;
+// Armenian / English / Russian text. Used by server and client components alike.
+export const LOCALES = ['hy', 'en', 'ru'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v);
+/** Short names for the language switch */
+export const LOCALE_LABEL: Record<Locale, string> = { hy: 'ՀԱՅ', en: 'EN', ru: 'РУ' };
+/** hreflang alternates for a path like "/news" */
+export const alternates = (lang: Locale, path = '') => ({
+  canonical: `/${lang}${path}`,
+  languages: Object.fromEntries(LOCALES.map(l => [l, `/${l}${path}`])),
+});
 
 const STRINGS = {
   en: {
@@ -12,7 +19,7 @@ const STRINGS = {
       'loading': 'Loading…',
       'hero.eyebrow': 'Drifting · Rally · Formula 1',
       'hero.title': 'The motorsport news you actually follow',
-      'hero.sub': 'Drifting, rally and Formula 1 news every day in Armenian and English, plus insider stories from the drift paddock. Get only the categories you choose, on Telegram or in your browser.',
+      'hero.sub': 'Drifting, rally and Formula 1 news every day in Armenian, English and Russian, plus insider stories from the drift paddock. Get only the categories you choose, on Telegram or in your browser.',
       'hero.cta': 'Subscribe for free',
       'hero.cta2': 'Read the news',
       'sub.title': 'Get only the news you care about',
@@ -69,7 +76,7 @@ const STRINGS = {
     'article.related': 'More news',
     'article.summaryNote': 'This is our short summary. The full story, photos and details are at the source.',
     'meta.title': 'The Car Guy — Drifting, Rally & F1 News',
-    'meta.description': 'Drifting, rally and Formula 1 news in Armenian and English, by thecarguyarm and dappermettuner_team.',
+    'meta.description': 'Drifting, rally and Formula 1 news in Armenian, English and Russian, by thecarguyarm and dappermettuner_team.',
     'lang.switch': 'Switch language',
     'theme.switch': 'Dark / light mode',
     'notfound.title': 'Page not found',
@@ -82,7 +89,7 @@ const STRINGS = {
       'loading': 'Բեռնվում է…',
       'hero.eyebrow': 'Դրիֆթ · Ռալի · Ֆորմուլա 1',
       'hero.title': 'Մոտոսպորտի նորությունները, որոնց իսկապես հետևում եք',
-      'hero.sub': 'Դրիֆթի, ռալիի և Ֆորմուլա 1-ի նորություններ ամեն օր՝ հայերեն և անգլերեն, ինչպես նաև ներքին պատմություններ դրիֆթի աշխարհից։ Ստացեք միայն ձեր ընտրած կատեգորիաները՝ Telegram-ով կամ բրաուզերում։',
+      'hero.sub': 'Դրիֆթի, ռալիի և Ֆորմուլա 1-ի նորություններ ամեն օր՝ հայերեն, անգլերեն և ռուսերեն, ինչպես նաև ներքին պատմություններ դրիֆթի աշխարհից։ Ստացեք միայն ձեր ընտրած կատեգորիաները՝ Telegram-ով կամ բրաուզերում։',
       'hero.cta': 'Բաժանորդագրվել անվճար',
       'hero.cta2': 'Կարդալ նորությունները',
       'sub.title': 'Ստացեք միայն ձեզ հետաքրքրող նորությունները',
@@ -139,11 +146,81 @@ const STRINGS = {
     'article.related': 'Այլ նորություններ',
     'article.summaryNote': 'Սա մեր համառոտ ամփոփումն է։ Ամբողջական նյութը, լուսանկարները և մանրամասները՝ աղբյուրում։',
     'meta.title': 'The Car Guy — Դրիֆթ, ռալի և Ֆորմուլա 1',
-    'meta.description': 'Դրիֆթի, ռալիի և Ֆորմուլա 1-ի նորություններ հայերեն և անգլերեն՝ thecarguyarm-ից և dappermettuner_team-ից։',
+    'meta.description': 'Դրիֆթի, ռալիի և Ֆորմուլա 1-ի նորություններ հայերեն, անգլերեն և ռուսերեն՝ thecarguyarm-ից և dappermettuner_team-ից։',
     'lang.switch': 'Փոխել լեզուն',
     'theme.switch': 'Մուգ / բաց ռեժիմ',
     'notfound.title': 'Էջը չի գտնվել',
     'notfound.back': 'Վերադառնալ գլխավոր էջ',
+  },
+  ru: {
+    'nav.news': 'Новости',
+    'nav.home': 'Главная',
+    'nav.subscribe': 'Подписаться',
+    'loading': 'Загрузка…',
+    'hero.eyebrow': 'Дрифт · Ралли · Формула 1',
+    'hero.title': 'Новости автоспорта, за которыми вы правда следите',
+    'hero.sub': 'Новости дрифта, ралли и Формулы 1 каждый день на армянском, английском и русском, а также инсайды из дрифт-паддока. Получайте только выбранные категории — в Telegram или в браузере.',
+    'hero.cta': 'Подписаться бесплатно',
+    'hero.cta2': 'Читать новости',
+    'sub.title': 'Только те новости, которые вам интересны',
+    'sub.text': 'Выберите категорию — и мы сообщим, как только что-то произойдёт: в Telegram или прямо в браузере.',
+    'cat.drift': 'Дрифт',
+    'cat.rally': 'Ралли',
+    'cat.f1': 'Формула 1',
+    'cat.drift.desc': 'Соревнования, проекты и инсайды из паддока',
+    'cat.rally.desc': 'Этапы WRC, результаты и новости команд',
+    'cat.f1.desc': 'Гоночные уик-энды, трансферы и техника',
+    'btn.telegram': 'Подписаться в Telegram',
+    'btn.push': 'Уведомления в браузере',
+    'tg.soon': 'Telegram-бот заработает вместе с сайтом.',
+    'push.soon': 'Уведомления в браузере включатся после запуска сайта.',
+    'push.on': 'Уведомления включены ✓ Вы будете получать новые материалы.',
+    'push.off': 'Отключить уведомления',
+    'push.offDone': 'Уведомления отключены.',
+    'push.denied': 'Уведомления для этого сайта заблокированы. Разрешите их в настройках браузера и попробуйте снова.',
+    'push.unsupported': 'Этот браузер не умеет показывать уведомления.',
+    'push.ios': 'На iPhone и iPad: нажмите «Поделиться» → «На экран „Домой“», откройте сайт оттуда и включите уведомления.',
+    'push.error': 'Что-то пошло не так. Попробуйте ещё раз.',
+    'footer.privacy': 'Конфиденциальность',
+    'insta.title': 'Из нашего Instagram',
+    'latest.title': 'Последние новости',
+    'latest.all': 'Все новости →',
+    'news.title': 'Новости',
+    'news.sample': 'Примеры материалов — настоящие новости появятся здесь автоматически.',
+    'filter.all': 'Все',
+    'nav.calendar': 'Календарь',
+    'cat.wec': 'WEC',
+    'cat.armenia': 'Армения',
+    'cal.title': 'Календарь гонок',
+    'cal.lead': 'Все этапы сезона в одном месте: дрифт, ралли, Формула 1 и WEC. Время указано по вашему часовому поясу.',
+    'cal.upcoming': 'Скоро',
+    'cal.past': 'Прошедшие',
+    'cal.next': 'Следующее',
+    'cal.live': 'Сейчас идёт',
+    'cal.cancelled': 'Отменено',
+    'cal.sessions': 'Расписание сессий',
+    'cal.add': 'Добавить в календарь',
+    'cal.details': 'Подробнее',
+    'cal.empty': 'Здесь пока нет событий.',
+    'cal.emptyArmenia': 'Скоро здесь появятся соревнования в Армении.',
+    'cal.sources': 'Даты — из официальных календарей серий и OpenF1. Перед поездкой уточняйте у организатора.',
+    'cal.updated': 'Обновлено',
+    'region.USA': 'США',
+    'region.Europe': 'Европа',
+    'region.Russia': 'Россия',
+    'badge.insider': 'Инсайд',
+    'badge.sample': 'Пример',
+    'card.source': 'Полный материал — {s}',
+    'credit.model': '3D-модель:',
+    'article.back': '← Все новости',
+    'article.related': 'Другие новости',
+    'article.summaryNote': 'Это наш краткий пересказ. Полный материал, фото и подробности — в источнике.',
+    'meta.title': 'The Car Guy — дрифт, ралли и Формула 1',
+    'meta.description': 'Новости дрифта, ралли и Формулы 1 на армянском, английском и русском от thecarguyarm и dappermettuner_team.',
+    'lang.switch': 'Сменить язык',
+    'theme.switch': 'Тёмная / светлая тема',
+    'notfound.title': 'Страница не найдена',
+    'notfound.back': 'На главную',
   },
 } as const;
 
@@ -162,10 +239,14 @@ export type T = ReturnType<typeof getT>;
 // Armenian month names (browsers often lack hy formatting)
 export const HY_MONTHS = ['հունվար', 'փետրվար', 'մարտ', 'ապրիլ', 'մայիս', 'հունիս', 'հուլիս', 'օգոստոս', 'սեպտեմբեր', 'հոկտեմբեր', 'նոյեմբեր', 'դեկտեմբեր'];
 export const HY_MONTHS_GEN = HY_MONTHS.map(m => m + 'ի');
+export const RU_MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+export const RU_MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const RU_MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** "24 December" / "24 դեկտեմբերի" — uses UTC so server and browser agree. */
+/** "24 December" / "24 դեկտեմբերի" / "24 декабря" — uses UTC so server and browser agree. */
 export function formatNewsDate(iso: string, lang: Locale) {
   const d = new Date(iso);
-  return lang === 'hy' ? `${d.getUTCDate()} ${HY_MONTHS_GEN[d.getUTCMonth()]}` : `${d.getUTCDate()} ${EN_MONTHS[d.getUTCMonth()]}`;
+  const months = lang === 'hy' ? HY_MONTHS_GEN : lang === 'ru' ? RU_MONTHS_GEN : EN_MONTHS;
+  return `${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
 }

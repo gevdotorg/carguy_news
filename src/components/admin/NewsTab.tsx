@@ -108,7 +108,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
               <div key={r.id} className="run">
                 <button className="run-head" onClick={() => setOpenRun(shownRun === r.id ? null : r.id)} aria-expanded={shownRun === r.id}>
                   <span>{when(r.started_at)}</span>
-                  <span>{r.trigger === 'digest' ? '📬 digest' : r.trigger === 'admin' ? 'by hand' : 'automatic'}</span>
+                  <span>{r.trigger === 'digest' ? '📬 digest' : r.trigger === 'translate' ? '🇷🇺 translation' : r.trigger === 'admin' ? 'by hand' : 'automatic'}</span>
                   <span>{r.trigger === 'digest' ? `${r.candidates} stories` : `${r.candidates} new items`}</span>
                   <b>{r.trigger === 'digest' ? `${r.published} sent` : `${r.published} published`}</b>
                   <span>${(r.cost_usd || 0).toFixed(3)}</span>

@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useNow } from '@/lib/use-now';
 import type { CalendarEvent, Category, Localized } from '@/lib/types';
-import { getT, HY_MONTHS, HY_MONTHS_GEN, type Locale } from '@/lib/i18n';
+import { getT, HY_MONTHS, HY_MONTHS_GEN, RU_MONTHS, RU_MONTHS_SHORT, type Locale } from '@/lib/i18n';
 
 type Filter = 'all' | Category;
 const FILTERS: Filter[] = ['all', 'drift', 'rally', 'f1', 'wec', 'armenia'];
@@ -20,19 +20,25 @@ export default function Calendar({ events, updated, lang }: { events: CalendarEv
   const [when, setWhen] = useState<'upcoming' | 'past'>('upcoming');
   const now = useNow();   // browser only: times use the visitor's time zone
 
-  const txt = (v: string | Partial<Localized> | undefined) => (!v ? '' : typeof v === 'string' ? v : (hy ? v.hy || v.en : v.en || v.hy) || '');
+  const ru = lang === 'ru';
+  const txt = (v: string | Partial<Localized> | undefined) => (!v ? '' : typeof v === 'string' ? v : (v[lang] || v.en || v.hy) || '');
   const where = (e: CalendarEvent) => {
     const v = txt(e.venue), l = txt(e.location);
     return (v && l.toLowerCase().startsWith(v.toLowerCase()) ? [l] : [v, l]).filter(Boolean).join(' · ');
   };
-  const monthName = (d: Date) => (hy ? HY_MONTHS[d.getMonth()] : d.toLocaleString('en-GB', { month: 'long' }));
-  const monthShort = (d: Date) => (hy ? HY_MONTHS_GEN[d.getMonth()].slice(0, 3) : d.toLocaleString('en-GB', { month: 'short' }));
-  const dayMonth = (d: Date) => (hy ? `${d.getDate()} ${HY_MONTHS_GEN[d.getMonth()]}` : d.toLocaleString('en-GB', { day: 'numeric', month: 'short' }));
+  // Armenian and Russian names are spelled out: browsers format them inconsistently
+  const monthName = (d: Date) => (hy ? HY_MONTHS[d.getMonth()] : ru ? RU_MONTHS[d.getMonth()] : d.toLocaleString('en-GB', { month: 'long' }));
+  const monthShort = (d: Date) => (hy ? HY_MONTHS_GEN[d.getMonth()].slice(0, 3) : ru ? RU_MONTHS_SHORT[d.getMonth()] : d.toLocaleString('en-GB', { month: 'short' }));
+  const dayMonth = (d: Date) => (hy ? `${d.getDate()} ${HY_MONTHS_GEN[d.getMonth()]}` : ru ? `${d.getDate()} ${RU_MONTHS_SHORT[d.getMonth()]}` : d.toLocaleString('en-GB', { day: 'numeric', month: 'short' }));
   const time = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const weekday = (d: Date) => (hy ? ['Կիր', 'Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուրբ', 'Շբթ'][d.getDay()] : d.toLocaleString('en-GB', { weekday: 'short' }));
-  const sessionName = (n: string) => !hy ? n : n
+  const weekday = (d: Date) => (hy ? ['Կիր', 'Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուրբ', 'Շբթ'][d.getDay()] : ru ? ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d.getDay()] : d.toLocaleString('en-GB', { weekday: 'short' }));
+  const sessionName = (n: string) => hy ? n
     .replace(/^Sprint (Qualifying|Shootout)$/, 'Սպրինտի որակավորում').replace(/^Practice (\d)$/, 'Փորձնական մրցավազք $1')
-    .replace(/^Qualifying$/, 'Որակավորում').replace(/^Sprint$/, 'Սպրինտ').replace(/^Race$/, 'Մրցավազք').replace(/^Day (\d)$/, 'Օր $1');
+    .replace(/^Qualifying$/, 'Որակավորում').replace(/^Sprint$/, 'Սպրինտ').replace(/^Race$/, 'Մրցավազք').replace(/^Day (\d)$/, 'Օր $1')
+    : ru ? n
+    .replace(/^Sprint (Qualifying|Shootout)$/, 'Квалификация спринта').replace(/^Practice (\d)$/, 'Практика $1')
+    .replace(/^Qualifying$/, 'Квалификация').replace(/^Sprint$/, 'Спринт').replace(/^Race$/, 'Гонка').replace(/^Day (\d)$/, 'День $1')
+    : n;
 
   const sorted = useMemo(() => [...events].sort((a, b) => +toDate(a.start) - +toDate(b.start)), [events]);
 
@@ -88,7 +94,7 @@ export default function Calendar({ events, updated, lang }: { events: CalendarEv
     const ms = +d - +now;
     if (ms <= 0) return t('cal.live');
     const days = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
-    return hy ? `${days} օր ${h} ժամ` : `${days}d ${h}h`;
+    return hy ? `${days} օր ${h} ժամ` : ru ? `${days} д ${h} ч` : `${days}d ${h}h`;
   };
 
   const groups: { key: string; date: Date; items: CalendarEvent[] }[] = [];

@@ -1,6 +1,6 @@
 # The Car Guy — how the system works
 
-A motorsport news site (drifting, rally, F1, WEC) in Armenian and English, run by **thecarguyarm** with **dappermettuner_team**. News is found, written and sent out automatically; the admin page lets us add, edit or hide stories by hand.
+A motorsport news site (drifting, rally, F1, WEC) in Armenian, English and Russian, run by **thecarguyarm** with **dappermettuner_team**. News is found, written and sent out automatically; the admin page lets us add, edit or hide stories by hand.
 
 - **Site:** https://carguy.gevorggasparyan.dev (`/hy` and `/en`)
 - **Code:** https://github.com/gevdotorg/carguy_news, branch `next_version`
@@ -86,7 +86,7 @@ A check therefore takes about 20 minutes from start to published stories. "Check
 | Step | What happens | Code |
 |---|---|---|
 | **Collect** (one per group of about 24 requests) | Reads each source in the group, saves whether it worked (`source_status`), and keeps the items from the last 36 hours that we haven't seen yet (`pending_items`). | `collect()` |
-| **Write** | Removes duplicates by link and by headline, takes the 60 newest, and sends them to Claude with the titles we already published. Claude returns up to 10 stories in English and Armenian. They are published, and every item Claude looked at is remembered in `seen` so it is never paid for twice. | `write()`, `summarize.ts` |
+| **Write** | Removes duplicates by link and by headline, takes the 60 newest, and sends them to Claude with the titles we already published. Claude returns up to 10 stories in English, Armenian and Russian. Afterwards the same step adds Russian to up to 15 older stories that lack it (`fillRussian`). They are published, and every item Claude looked at is remembered in `seen` so it is never paid for twice. | `write()`, `summarize.ts` |
 | **Notify** | Sends the new stories to Telegram and browser subscribers in batches. | `notifySlice()`, `telegram.ts`, `push.ts` |
 | **Finish** | Saves the log of the whole check in `runs` (shown in the admin under "Recent checks"), including the headlines Claude skipped. | `finish()` |
 
@@ -98,7 +98,7 @@ If a step is cut off, the next tick continues the job. A job that hasn't finishe
 flowchart TD
   C["Up to 60 new headlines<br/>+ short snippets"] --> E{"Claude, as editor"}
   R["Stories we already published"] --> E
-  E -->|"real news, strong interviews,<br/>drift/rally recaps, features, new cars"| P["Story: title + 2–3 sentences<br/>in English and Armenian<br/>+ link to the original"]
+  E -->|"real news, strong interviews,<br/>drift/rally recaps, features, new cars"| P["Story: title + 2–3 sentences<br/>in English, Armenian, Russian<br/>+ link to the original"]
   E -->|"clickbait, gossip, opinion,<br/>betting, games, other series,<br/>already covered"| S["Skipped<br/>(listed in the check's log)"]
   P --> DB[("news table")]
 ```
@@ -268,3 +268,12 @@ flowchart LR
 ## Sources switched off (25 Dec 2026)
 
 To save Claude tokens, these were turned off (not deleted; turn them back on in Admin → Sources): Autosport F1 and Autosport WRC (same company and stories as Motorsport.com), Motorsport.com all rally (overlaps WRC and Dakar feeds), PlanetF1 (mostly gossip, about 10% used), News search RDS GP (the official RDS GP feed covers it), Formula 1 YouTube and DirtFish YouTube (rarely used). 23 sources stay on.
+
+## Languages (Russian added 25 Dec 2026)
+
+- Site: `/hy`, `/en`, `/ru` (`LOCALES` in `src/lib/i18n.ts`); "/" picks the saved choice, then the browser's first of hy/ru/en, then English. The header switch shows ՀԱՅ · EN · РУ.
+- Stories: `title_ru` / `summary_ru` columns (migration 0007). Claude writes Russian with every story. A story without Russian shows English on `/ru` until it is filled in.
+- Manual stories: the Russian fields in the admin are optional; when empty, Claude translates on save (`translateToRussian`). If that fails, the next news check fills it in. Admin → status action `translate` adds Russian to 15 stories at a time (logged as "🇷🇺 translation").
+- Telegram: 🇷🇺 Русский is one of the language buttons; `/start` deep links accept `-ru`; Telegram users with Russian app language start in Russian.
+- Browser notifications use the site language the reader subscribed from.
+- Calendar events: the Russian name is optional (English shown otherwise).

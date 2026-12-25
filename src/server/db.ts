@@ -5,7 +5,7 @@ import { nowIso } from './env';
 
 type NewsRow = {
   id: string; category: string; insider: number; date: string;
-  title_en: string; title_hy: string; summary_en: string; summary_hy: string;
+  title_en: string; title_hy: string; summary_en: string; summary_hy: string; title_ru?: string | null; summary_ru?: string | null;
   source_name: string | null; source_url: string | null; media: string | null; status: string; review?: string | null; importance?: number;
 };
 
@@ -15,8 +15,8 @@ const toItem = (r: NewsRow): NewsItem => ({
   insider: !!r.insider,
   hidden: r.status !== 'published',
   date: r.date,
-  title: { en: r.title_en, hy: r.title_hy },
-  summary: { en: r.summary_en, hy: r.summary_hy },
+  title: { en: r.title_en, hy: r.title_hy, ...(r.title_ru ? { ru: r.title_ru } : {}) },
+  summary: { en: r.summary_en, hy: r.summary_hy, ...(r.summary_ru ? { ru: r.summary_ru } : {}) },
   source: r.source_url ? { name: r.source_name || '', url: r.source_url } : null,
   media: r.media ? JSON.parse(r.media) : { type: 'artwork' },
   ...(r.review ? { review: JSON.parse(r.review) } : {}),
@@ -47,9 +47,9 @@ export async function relatedNews(db: D1Database, item: NewsItem, limit = 3) {
 /** Adds a story from the news job: published, or held for review when it may repeat an earlier one. */
 export function insertStory(db: D1Database, s: NewsItem) {
   return db
-    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at, review, importance)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy,
+    .prepare(`INSERT OR IGNORE INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, title_ru, summary_ru, source_name, source_url, media, status, created_at, review, importance)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy, s.title.ru || null, s.summary.ru || null,
       s.source?.name ?? null, s.source?.url ?? null, s.media ? JSON.stringify(s.media) : null,
       s.review ? 'review' : 'published', nowIso(), s.review ? JSON.stringify(s.review) : null, s.importance ?? 3);
 }
@@ -75,18 +75,28 @@ export async function decideReview(db: D1Database, id: string, decision: 'publis
 /** Creates or updates a story (admin page). */
 export function saveStory(db: D1Database, s: NewsItem) {
   return db
-    .prepare(`INSERT INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, source_name, source_url, media, status, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?)
+    .prepare(`INSERT INTO news (id, category, insider, date, title_en, title_hy, summary_en, summary_hy, title_ru, summary_ru, source_name, source_url, media, status, created_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?)
               ON CONFLICT (id) DO UPDATE SET category = excluded.category, insider = excluded.insider, date = excluded.date,
                 title_en = excluded.title_en, title_hy = excluded.title_hy, summary_en = excluded.summary_en, summary_hy = excluded.summary_hy,
+                title_ru = excluded.title_ru, summary_ru = excluded.summary_ru,
                 source_name = excluded.source_name, source_url = excluded.source_url, media = excluded.media`)
-    .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy,
+    .bind(s.id, s.category, s.insider ? 1 : 0, s.date, s.title.en, s.title.hy, s.summary.en, s.summary.hy, s.title.ru || null, s.summary.ru || null,
       s.source?.name ?? null, s.source?.url ?? null, JSON.stringify(s.media || { type: 'artwork' }), nowIso())
     .run();
 }
 
 export const setStoryStatus = (db: D1Database, id: string, status: 'published' | 'hidden') =>
   db.prepare('UPDATE news SET status = ? WHERE id = ?').bind(status, id).run();
+/** Stories without Russian yet (written before Russian was added, or whose translation failed). */
+export async function missingRussian(db: D1Database, limit = 15) {
+  const { results } = await db.prepare("SELECT * FROM news WHERE (title_ru IS NULL OR title_ru = '') AND status IN ('published', 'hidden', 'review') ORDER BY date DESC LIMIT ?")
+    .bind(limit).all<NewsRow>();
+  return results.map(toItem);
+}
+export const setRussian = (db: D1Database, id: string, title: string, summary: string) =>
+  db.prepare('UPDATE news SET title_ru = ?, summary_ru = ? WHERE id = ?').bind(title, summary, id);
+
 export const deleteStory = (db: D1Database, id: string) => db.prepare('DELETE FROM news WHERE id = ?').bind(id).run();
 
 /** Stories of the last few days, so the AI does not write the same news twice. */

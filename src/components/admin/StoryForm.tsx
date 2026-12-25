@@ -4,7 +4,7 @@ import { api, type Status } from './shared';
 import type { NewsItem } from '@/lib/types';
 
 const CATS = [['drift', 'Դրիֆթ · Drifting'], ['rally', 'Ռալի · Rally'], ['f1', 'Ֆորմուլա 1 · F1'], ['wec', 'WEC']] as const;
-export const EMPTY_STORY = { id: '', category: 'drift', insider: false, title_hy: '', title_en: '', summary_hy: '', summary_en: '', sourceName: '', sourceUrl: '', mediaLink: '', date: '' };
+export const EMPTY_STORY = { id: '', category: 'drift', insider: false, title_hy: '', title_en: '', title_ru: '', summary_hy: '', summary_en: '', summary_ru: '', sourceName: '', sourceUrl: '', mediaLink: '', date: '' };
 export type StoryDraft = typeof EMPTY_STORY;
 
 const local = (iso: string) => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
@@ -13,7 +13,7 @@ export function draftFrom(n: NewsItem): StoryDraft {
   const m = n.media;
   return {
     id: n.id, category: n.category, insider: !!n.insider,
-    title_hy: n.title.hy, title_en: n.title.en, summary_hy: n.summary.hy, summary_en: n.summary.en,
+    title_hy: n.title.hy, title_en: n.title.en, title_ru: n.title.ru || '', summary_hy: n.summary.hy, summary_en: n.summary.en, summary_ru: n.summary.ru || '',
     sourceName: n.source?.name || '', sourceUrl: n.source?.url || '',
     mediaLink: m?.type === 'youtube' && m.id ? `https://www.youtube.com/watch?v=${m.id}` : m?.type === 'instagram' && m.url ? m.url : '',
     date: local(n.date),
@@ -36,12 +36,12 @@ const StoryForm = forwardRef<HTMLFormElement, Props>(function StoryForm({ form, 
     try {
       const save = {
         id: form.id, category: form.category, insider: form.insider,
-        title: { hy: form.title_hy, en: form.title_en }, summary: { hy: form.summary_hy, en: form.summary_en },
+        title: { hy: form.title_hy, en: form.title_en, ru: form.title_ru }, summary: { hy: form.summary_hy, en: form.summary_en, ru: form.summary_ru },
         sourceName: form.sourceName, sourceUrl: form.sourceUrl, mediaLink: form.mediaLink,
         date: form.date ? new Date(form.date).toISOString() : '',
       };
-      const r = await api<{ notified: number }>('/api/admin/news', { method: 'POST', body: JSON.stringify({ save, notify: !form.id && notify }) });
-      setStatus({ msg: `Հրապարակված է ✓ Published${r.notified ? ` · ${r.notified} notifications sent` : ''}`, kind: 'ok' });
+      const r = await api<{ notified: number; translated?: boolean }>('/api/admin/news', { method: 'POST', body: JSON.stringify({ save, notify: !form.id && notify }) });
+      setStatus({ msg: `Հրապարակված է ✓ Published${r.translated ? ' · Russian translated' : ''}${r.notified ? ` · ${r.notified} notifications sent` : ''}`, kind: 'ok' });
       setForm(EMPTY_STORY);
       onSaved();
     } catch (err) {
@@ -67,7 +67,14 @@ const StoryForm = forwardRef<HTMLFormElement, Props>(function StoryForm({ form, 
         <label>Տեքստ (հայերեն) <i>Text, Armenian</i><textarea rows={5} maxLength={1200} {...f('summary_hy')} /></label>
         <label>Text (English)<textarea rows={5} maxLength={1200} {...f('summary_en')} /></label>
       </div>
-      <p className="sample-note">Մեկ լեզուն բավական է․ այն կցուցադրվի երկու տարբերակում։ One language is enough — it is shown on both versions of the site.</p>
+      <details className="ru-fields" open={!!(form.title_ru || form.summary_ru)}>
+        <summary>Ռուսերեն <i>Russian (optional: leave empty and Claude translates it)</i></summary>
+        <div className="row2">
+          <label>Заголовок <i>Title, Russian</i><input maxLength={160} {...f('title_ru')} /></label>
+          <label>Текст <i>Text, Russian</i><textarea rows={4} maxLength={1200} {...f('summary_ru')} /></label>
+        </div>
+      </details>
+      <p className="sample-note">Մեկ լեզուն բավական է․ այն կցուցադրվի բոլոր տարբերակներում, իսկ ռուսերենը կթարգմանվի ավտոմատ։ One language is enough: it is shown on every version of the site, and Russian is translated automatically.</p>
       <div className="row3">
         <label>Տեսանյութ / գրառում <i>YouTube or Instagram link (optional)</i><input type="url" maxLength={500} placeholder="https://www.instagram.com/p/… or a share link" {...f('mediaLink')} /></label>
         <label>Աղբյուր <i>Source link (optional)</i><input type="url" maxLength={500} placeholder="https://…" {...f('sourceUrl')} /></label>
