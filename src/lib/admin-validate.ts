@@ -3,6 +3,9 @@ const isDate = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{
 const str = (v: unknown, max = 300) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 type Obj = Record<string, unknown>;
 
+/** Calendar events added in the admin: Armenian ones, or international ones in a news category. */
+export const EVENT_CATS = ['armenia', 'drift', 'rally', 'f1', 'wec'] as const;
+
 export function cleanEvent(raw: unknown, i: number) {
   const e = (raw || {}) as Obj;
   const n = (e.name || {}) as Obj;
@@ -14,9 +17,10 @@ export function cleanEvent(raw: unknown, i: number) {
   const link = str(e.link, 500);
   if (link && !/^https:\/\//.test(link)) throw new Error(`Event ${i + 1}: link must start with https://`);
   const note = str(e.note);
+  const category = (EVENT_CATS as readonly string[]).includes(e.category as string) ? (e.category as (typeof EVENT_CATS)[number]) : 'armenia';
   return {
-    id: str(e.id, 60) || `am-${Date.now().toString(36)}-${i}`,
-    category: 'armenia' as const,
+    id: str(e.id, 60) || `${category === 'armenia' ? 'am' : 'ev'}-${Date.now().toString(36)}-${i}`,
+    category,
     series: str(e.series, 60),
     name,
     venue: str(e.venue, 120),

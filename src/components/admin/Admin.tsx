@@ -50,7 +50,7 @@ export default function Admin() {
           {auth === 'in' && <>
           <div className="admin-tabs" role="tablist">
             <button role="tab" aria-selected={tab === 'news'} className={tab === 'news' ? 'on' : ''} onClick={() => show('news')}>Լուրեր <span>News</span></button>
-            <button role="tab" aria-selected={tab === 'events'} className={tab === 'events' ? 'on' : ''} onClick={() => show('events')}>Մրցումներ <span>Armenian events</span></button>
+            <button role="tab" aria-selected={tab === 'events'} className={tab === 'events' ? 'on' : ''} onClick={() => show('events')}>Օրացույց <span>Calendar events</span></button>
             <button role="tab" aria-selected={tab === 'sources'} className={tab === 'sources' ? 'on' : ''} onClick={() => show('sources')}>Աղբյուրներ <span>News sources</span></button>
           </div>
           <div className={`admin-status ${status?.kind || ''}`} role="status" title="Click to close" onClick={() => setStatus(null)}>{status?.kind === 'err' ? '⚠ ' : ''}{status?.msg}</div>

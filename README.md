@@ -13,7 +13,7 @@ npm run dev        # http://localhost:3000  (admin: http://localhost:3000/admin)
 ## Structure
 - `src/app/[lang]/…` — pages, one URL per language: `/hy/…` and `/en/…` (`src/proxy.ts` redirects `/` by saved choice or browser language)
 - `src/app/[lang]/news/[slug]` — one page per story, with share previews (Open Graph)
-- `src/app/admin` — admin page (Armenian events, news sources). Saving works in local development only until the production database and login are set up.
+- `src/app/admin` — admin page (calendar events, news, sources). Saving works in local development only until the production database and login are set up.
 - `src/app/api/…` — admin API
 - `src/components/viewer` — 3D car (three.js); lights follow dark mode
 - `src/lib/i18n.ts` — all English / Armenian text

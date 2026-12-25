@@ -1,4 +1,4 @@
-// Data for the pages. News and Armenian events come from the database;
+// Data for the pages. News and admin-added events (Armenian and international) come from the database;
 // the international calendar is a file refreshed with `npm run calendar`.
 import 'server-only';
 import sampleFile from '@/data/news.json';
@@ -33,6 +33,7 @@ export async function getRelated(item: NewsItem) {
 
 export async function getCalendar() {
   const main = calendarFile as { updated?: string; events: CalendarEvent[] };
-  const local = (await listEvents((await getEnv()).DB)).map(e => ({ ...e, category: 'armenia' as const }));
+  // Events added in the admin: Armenian, or international with their own category
+  const local = (await listEvents((await getEnv()).DB)).map(e => ({ ...e, category: e.category || 'armenia' }));
   return { updated: main.updated ?? null, events: [...main.events, ...local] };
 }

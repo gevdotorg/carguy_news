@@ -186,7 +186,7 @@ sequenceDiagram
 | `/hy`, `/en` (home) | 3D Lancia Delta Integrale Evo (three.js); in dark mode the car's lights switch on. Latest stories and subscribe buttons. |
 | `/[lang]/news` | All stories, with a filter for drift, rally, F1 and WEC |
 | `/[lang]/news/[id]` | One story: summary, video or artwork, link to the source, related stories |
-| `/[lang]/calendar` | Race calendar (`src/data/calendar*.json`, built with `npm run calendar`) plus Armenian events from the admin |
+| `/[lang]/calendar` | Race calendar (`src/data/calendar*.json`, built with `npm run calendar`) plus events added in the admin (Armenian, and international ones in their own category, e.g. Winter Drift Battle under Drifting) |
 | `/[lang]/privacy` | What we store (subscriptions only) and how to unsubscribe |
 | `/admin` | News, Events and Sources tabs (see below) |
 
@@ -196,7 +196,7 @@ Pages that show news are rendered on each request from the database; static part
 
 - **Login:** the username and password from the secrets `ADMIN_USERNAME` / `ADMIN_PASSWORD`. The signed cookie lasts 7 days; 10 wrong tries lock that address for 15 minutes.
 - **News tab:** setup status, "Check now", pause/resume, connect the Telegram bot, the logs of recent checks, the form for **manual stories** (optionally notifying subscribers), and editing, hiding or deleting any story.
-- **Events tab:** Armenian events for the calendar.
+- **Calendar tab:** add events the automatic calendar lacks. "Calendar section" is Armenia or a category (Drifting, Rally, F1, WEC); international events appear under that category. Stored in the `events` table.
 - **Sources tab:** add, test, switch off or remove sources.
 
 ---
