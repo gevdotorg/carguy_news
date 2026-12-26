@@ -10,17 +10,35 @@ type Overview = {
   setup: { claude: boolean; telegram: boolean; push: boolean; login: boolean };
   model: string; budget: number; spentToday: number; monthlyBudget: number; spentMonth: number; paused: boolean;
   subscribers: { telegram: number; push: number };
+  subs: Record<'telegram' | 'push', { n: number; week: number; hy: number; en: number; ru: number } | null>;
+  stories: { total: number; day: number; week: number; review: number } | null;
+  sources: { active: number; total: number; failing: { name: string; error: string }[] };
+  lastCheck: { started_at: string; published: number } | null;
+  nextCheck: string | null; nextDigest: string;
   runs: Run[];
   job: { started: string; step: number; steps: number; trigger: string; waiting?: boolean } | null;
 };
 
 const when = (s: string) => new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const SETUP: [keyof Overview['setup'], string, string][] = [
-  ['claude', 'Claude', 'writes the stories'],
-  ['telegram', 'Telegram bot', 'sends news to subscribers'],
-  ['push', 'Browser notifications', 'keys for Web Push'],
-  ['login', 'Admin login', 'username and password'],
+const SETUP: [keyof Overview['setup'], string][] = [
+  ['claude', 'Claude (no API key)'],
+  ['telegram', 'Telegram bot (no token)'],
+  ['push', 'Browser notifications (no Web Push keys)'],
+  ['login', 'Admin login'],
 ];
+const clock = (s: string) => new Date(s).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yerevan' });
+function ago(s: string) {
+  const m = Math.round((Date.now() - Date.parse(s)) / 60e3);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`;
+}
+function until(s: string) {
+  const m = Math.round((Date.parse(s) - Date.now()) / 60e3);
+  return m <= 5 ? 'any minute' : m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${m % 60} min`;
+}
+function Meter({ value, max }: { value: number; max: number }) {
+  const pct = Math.min(100, (value / max) * 100);
+  return <span className="meter"><i style={{ width: `${pct}%` }} className={pct >= 90 ? 'hot' : pct >= 60 ? 'warm' : ''} /></span>;
+}
 
 export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [info, setInfo] = useState<Overview | null>(null);
@@ -79,18 +97,46 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
 
       {info && (
         <div className="admin-panel">
+          {SETUP.some(([k]) => !info.setup[k]) && (
+            <p className="setup-warn">⚠ Not set up: {SETUP.filter(([k]) => !info.setup[k]).map(([, n]) => n).join(' · ')}</p>
+          )}
           <div className="setup-grid">
-            {SETUP.map(([k, name, desc]) => (
-              <div key={k} className={`setup-item ${info.setup[k] ? 'ok' : 'off'}`}>
-                <b>{info.setup[k] ? '✓' : '○'} {name}</b><small>{info.setup[k] ? desc : 'not set up yet'}</small>
-              </div>
-            ))}
+            <div className="setup-item">
+              <b>📰 Նյութեր <small>Stories</small></b>
+              <span className="big">{info.stories?.day ?? 0} <small>last 24 h</small></span>
+              <small>{info.stories?.week ?? 0} this week · {info.stories?.total ?? 0} on the site</small>
+              {!!info.stories?.review && <small className="warn-text">{info.stories.review} waiting for your review ↓</small>}
+            </div>
+            <div className="setup-item">
+              <b>👥 Բաժանորդներ <small>Subscribers</small></b>
+              <span className="big">{info.subscribers.telegram + info.subscribers.push} <small>total</small></span>
+              <small>Telegram {info.subscribers.telegram}{info.subs.telegram?.week ? ` (+${info.subs.telegram.week} this week)` : ''} · Browser {info.subscribers.push}{info.subs.push?.week ? ` (+${info.subs.push.week})` : ''}</small>
+              <small>ՀԱՅ {(info.subs.telegram?.hy ?? 0) + (info.subs.push?.hy ?? 0)} · EN {(info.subs.telegram?.en ?? 0) + (info.subs.push?.en ?? 0)} · РУ {(info.subs.telegram?.ru ?? 0) + (info.subs.push?.ru ?? 0)}</small>
+            </div>
+            <div className="setup-item">
+              <b>💰 Claude-ի ծախս <small>AI cost</small></b>
+              <span className="big">${info.spentMonth.toFixed(2)} <small>of ${info.monthlyBudget} this month</small></span>
+              <Meter value={info.spentMonth} max={info.monthlyBudget} />
+              <small>Today ${info.spentToday.toFixed(2)} of ${info.budget} · {info.model}</small>
+            </div>
+            <div className="setup-item">
+              <b>⏱ Գրաֆիկ <small>Schedule</small></b>
+              {info.paused
+                ? <span className="big err-text">Paused</span>
+                : <span className="big">{info.nextCheck ? until(info.nextCheck) : 'soon'} <small>next check</small></span>}
+              <small>Last check: {info.lastCheck ? `${ago(info.lastCheck.started_at)} · ${info.lastCheck.published} new` : 'none yet'}</small>
+              <small>Next digest: {clock(info.nextDigest)} ({until(info.nextDigest)})</small>
+            </div>
+            <div className="setup-item">
+              <b>📡 Աղբյուրներ <small>Sources</small></b>
+              <span className="big">{info.sources.active} <small>active of {info.sources.total}</small></span>
+              {info.sources.failing.length
+                ? <small className="warn-text" title={info.sources.failing.map(f => `${f.name}: ${f.error}`).join('\n')}>
+                    {info.sources.failing.length} failing: {info.sources.failing.map(f => f.name).join(', ')}
+                  </small>
+                : <small>All working at the last check</small>}
+            </div>
           </div>
-          <p className="admin-facts">
-            Subscribers: <b>{info.subscribers.telegram}</b> Telegram · <b>{info.subscribers.push}</b> browsers
-            {' · '}AI today: <b>${info.spentToday.toFixed(2)}</b> of ${info.budget}{' · '}this month: <b>${info.spentMonth.toFixed(2)}</b> of ${info.monthlyBudget} ({info.model})
-            {info.paused && <> · <b className="err-text">paused</b></>}
-          </p>
           <div className="admin-actions">
             <button className="btn primary" disabled={!!busy} onClick={() => action('run', 'Ստուգված է ✓ News checked')}>
               {busy === 'run' ? 'Ստուգվում է… Checking…' : <>Ստուգել հիմա <span>Check news now</span></>}
