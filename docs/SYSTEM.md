@@ -2,7 +2,7 @@
 
 A motorsport news site (drifting, rally, F1, WEC) in Armenian, English and Russian, run by **thecarguyarm** with **dappermettuner_team**. News is found, written and sent out automatically; the admin page lets us add, edit or hide stories by hand.
 
-- **Site:** https://carguy.gevorggasparyan.dev (`/hy` and `/en`)
+- **Site:** https://thecarguyarm.com (`/hy`, `/en`, `/ru`). `www.thecarguyarm.com` and the old address `carguy.gevorggasparyan.dev` redirect to it (301, same path), except `/sw.js` and `/api/push` on the old address, which keep working for browsers that subscribed there (see `worker.ts`).
 - **Code:** https://github.com/gevdotorg/carguy_news, branch `next_version`
 - **Hosting:** Cloudflare Workers, free plan, one worker called `carguy-news`
 
@@ -249,11 +249,12 @@ Secrets are never in git. Locally they live in `.dev.vars`; `node scripts/setup-
 flowchart LR
   DEV["npm run dev<br/>localhost:3000"] --> PREVIEW["npm run preview<br/>(Cloudflare runtime locally)"]
   PREVIEW --> DEPLOY["npm run deploy<br/>OpenNext build → Cloudflare"]
-  DEPLOY --> LIVE["carguy.gevorggasparyan.dev"]
+  DEPLOY --> LIVE["thecarguyarm.com"]
   GIT["git push → GitHub<br/>branch next_version"]
 ```
 
-- `www.gevorggasparyan.dev` is a separate site on Vercel and is not touched. Only the `carguy.` subdomain points to this worker.
+- Domain `thecarguyarm.com` (bought at Namecheap, DNS on Cloudflare). `www.gevorggasparyan.dev` is a separate site on Vercel and is not touched; only the old `carguy.` subdomain still points to this worker, as a redirect.
+- The site address is set in `wrangler.jsonc` (`NEXT_PUBLIC_SITE_URL`, `routes`) and `.env.production` (baked in at build time). After changing it, press "Connect" for Telegram in the admin so the bot's webhook follows.
 - **Free plan limits to watch:** 50 requests per run (handled by the steps), 10 ms CPU per request (pages sometimes go over; Cloudflare allows short bursts, so watch for error 1102), 100,000 requests a day.
 
 ### Where to look when something is wrong

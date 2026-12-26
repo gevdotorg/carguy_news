@@ -29,7 +29,7 @@
     "crons": ["*/5 * * * *"]
   },
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://carguy.gevorggasparyan.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://thecarguyarm.com",
     // Claude model that writes the summaries, and the most it may spend per day (USD)
     "NEWS_MODEL": "claude-opus-5-5",
     "NEWS_DAILY_BUDGET_USD": "1",
@@ -41,5 +41,10 @@
   // TELEGRAM_WEBHOOK_SECRET, VAPID_PRIVATE_KEY, ADMIN_USERNAME, ADMIN_PASSWORD
   "observability": { "enabled": true },
   // Our subdomain. Cloudflare creates its DNS record and certificate; nothing else on the domain changes.
-  "routes": [{ "pattern": "carguy.gevorggasparyan.dev", "custom_domain": true }]
+  "routes": [
+    { "pattern": "thecarguyarm.com", "custom_domain": true },
+    { "pattern": "www.thecarguyarm.com", "custom_domain": true },
+    // Old address: redirects to thecarguyarm.com (see worker.ts)
+    { "pattern": "carguy.gevorggasparyan.dev", "custom_domain": true }
+  ]
 }

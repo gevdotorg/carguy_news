@@ -6,8 +6,23 @@ import { clearStuckJob, newsStep } from './src/server/pipeline';
 import { digestStep } from './src/server/digest';
 import type { Env } from './src/server/env';
 
+const MAIN_HOST = 'thecarguyarm.com';
+// The old address keeps serving what browsers that subscribed there still use
+// (their service worker and the push API); everything else moves to the main address.
+const KEEP_ON_OLD_HOST = new Set(['/sw.js', '/api/push']);
+
 export default {
-  fetch: handler.fetch,
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    // http → https (and www / old address → main address)
+    if (url.protocol === 'http:') { url.protocol = 'https:'; if (url.hostname !== 'carguy.gevorggasparyan.dev') url.hostname = MAIN_HOST; return Response.redirect(url.toString(), 301); }
+    const toMain = url.hostname === `www.${MAIN_HOST}` || (url.hostname === 'carguy.gevorggasparyan.dev' && !KEEP_ON_OLD_HOST.has(url.pathname));
+    if (toMain) {
+      url.hostname = MAIN_HOST;
+      return Response.redirect(url.toString(), 301);
+    }
+    return handler.fetch(req, env, ctx);
+  },
 
   async scheduled(_event, env, ctx) {
     // Every 5 minutes: one step of the digest or of the news job (a new job starts every 3 hours)

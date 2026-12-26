@@ -130,7 +130,7 @@ export function discoverFeed(html: string, pageUrl: string): string | null {
 // Google News blocks most requests from cloud servers with an automated-traffic check, so the search
 // runs on Bing News (one request per term, as Bing's feed doesn't support OR) and Google is only a bonus.
 const BING_LOCALE: Record<string, string> = { en: '&setlang=en-US&cc=us', ru: '&setlang=ru&cc=ru', hy: '&setlang=hy&cc=am' };
-const UA = 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)';
+const UA = 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://thecarguyarm.com)';
 
 /** '"A" OR "B" OR C d' → ['"A"', '"B"', 'C d'] (OR outside quotes only). */
 export function searchTerms(q: string) {
@@ -188,7 +188,7 @@ async function readNewsSearch(src: Source): Promise<FeedItem[]> {
 export async function readSource(src: Source): Promise<FeedItem[]> {
   if (src.type === 'google-news') return readNewsSearch(src);
   const get = () => fetch(feedUrl(src.type, src.address, src.lang), {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://thecarguyarm.com)', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
     signal: AbortSignal.timeout(15000),
   });
   let res = await get();
@@ -203,7 +203,7 @@ export async function readSource(src: Source): Promise<FeedItem[]> {
   // A normal page instead of a feed: follow the feed link it announces
   const found = items.length ? null : discoverFeed(xml, res.url || feedUrl(src.type, src.address, src.lang));
   if (found) {
-    const again = await fetch(found, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://carguy.gevorggasparyan.dev)' }, signal: AbortSignal.timeout(15000) });
+    const again = await fetch(found, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheCarGuyNews/1.0; +https://thecarguyarm.com)' }, signal: AbortSignal.timeout(15000) });
     if (again.ok) items = parseFeed((await again.text()).slice(0, 4_000_000), src);
   }
   if (!items.length) throw new Error('no feed items found');

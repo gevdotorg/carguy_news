@@ -1,13 +1,13 @@
 // One-time (and repeatable) production setup on Cloudflare:
 //   1. create / update the tables in the live database
-//   2. build and deploy the site to carguy.gevorggasparyan.dev
+//   2. build and deploy the site to thecarguyarm.com
 //   3. upload the secrets from .dev.vars (values are never printed)
 //   4. point the Telegram bot at the site
 // Run: node scripts/setup-production.mjs
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const SITE = 'https://carguy.gevorggasparyan.dev';
+const SITE = 'https://thecarguyarm.com';
 const SECRETS = ['ANTHROPIC_API_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_WEBHOOK_SECRET', 'VAPID_PRIVATE_KEY', 'ADMIN_USERNAME', 'ADMIN_PASSWORD'];
 
 const vars = Object.fromEntries(
