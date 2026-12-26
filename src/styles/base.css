@@ -50,8 +50,9 @@ button:hover { background: var(--btn-hover); }
 button.on { background: var(--accent); border-color: #ef3a4f; color: #fff; }
 
 
-.loader { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px;
-  background: var(--bg); transition: opacity .8s; z-index: 5; }
+/* While the car downloads, only a small bar at the bottom of the hero: the headline and buttons show at once */
+.loader { position: absolute; left: 0; right: 0; bottom: 9%; display: grid; justify-items: center; text-align: center; gap: 10px;
+  transition: opacity .8s; z-index: 1; pointer-events: none; }
 .loader.done { opacity: 0; pointer-events: none; }
 .loader-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 .bar { width: 240px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }

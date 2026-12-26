@@ -16,7 +16,7 @@ export function createScene(container: HTMLElement, cb: SceneCallbacks = {}) {
   // ---------------------------------------------------------------------------
   // Configuration
   // ---------------------------------------------------------------------------
-  const MODEL_URL = '/model/delta.glb';
+  const MODEL_URL = '/model/delta-v2.glb'; // textures 512 px, meshopt: 2.2 MB (was 5.2 MB). Rename on every change: browsers keep it for a year.
   const MODEL_ROTATION_Y = Math.PI / 2;   // model's nose is +Z; turn it to +X
   const CAR_LENGTH = 3.9;                 // metres
 
