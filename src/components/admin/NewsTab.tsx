@@ -25,6 +25,7 @@ const SETUP: [keyof Overview['setup'], string, string][] = [
 export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void }) {
   const [info, setInfo] = useState<Overview | null>(null);
   const [items, setItems] = useState<NewsItem[]>([]);
+  const [pg, setPg] = useState({ page: 1, pages: 1, total: 0 });
   const [review, setReview] = useState<{ items: NewsItem[]; decided: Record<string, number> }>({ items: [], decided: {} });
   const [busy, setBusy] = useState('');
   const [openRun, setOpenRun] = useState<number | null>(null);
@@ -32,10 +33,18 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
   const formRef = useRef<HTMLFormElement>(null);
   const edit = (n: NewsItem) => { setDraft(draftFrom(n)); formRef.current?.scrollIntoView({ behavior: 'smooth' }); };
 
-  const load = () => Promise.all([
-    api<Overview>('/api/admin/status').then(setInfo),
-    api<{ items: NewsItem[]; review: typeof review }>('/api/admin/news').then(d => { setItems(d.items || []); setReview(d.review || { items: [], decided: {} }); }),
-  ]).catch(err => setStatus({ msg: (err as Error).message, kind: 'err' }));
+  type NewsList = { items: NewsItem[]; review: typeof review; page: number; pages: number; total: number };
+  const loadNews = (page = pg.page): Promise<void> => api<NewsList>(`/api/admin/news?page=${page}`).then((d): Promise<void> | void => {
+    setItems(d.items || []); setReview(d.review || { items: [], decided: {} });
+    setPg({ page: d.page || 1, pages: d.pages || 1, total: d.total ?? 0 });
+    // the last story on the last page was deleted: show the page before it
+    if (!d.items?.length && page > 1) return loadNews(page - 1);
+  });
+  const load = () => Promise.all([api<Overview>('/api/admin/status').then(setInfo), loadNews()])
+    .catch(err => setStatus({ msg: (err as Error).message, kind: 'err' }));
+  const goPage = (n: number) => loadNews(n).then(() => listRef.current?.scrollIntoView({ behavior: 'smooth' }))
+    .catch(err => setStatus({ msg: (err as Error).message, kind: 'err' }));
+  const listRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function action(name: string, okMsg: string) {
@@ -147,7 +156,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
         ))}
       </div>
 
-      <h2 className="admin-h2">Նյութեր <small>Stories ({items.length})</small></h2>
+      <h2 className="admin-h2" ref={listRef}>Նյութեր <small>Stories ({pg.total}){pg.pages > 1 ? ` · page ${pg.page} of ${pg.pages}` : ''}</small></h2>
       <div className="admin-list">
         {items.length === 0 && <p className="sample-note">Դեռ նյութեր չկան։ The site shows sample stories until the first real one is published.</p>}
         {items.map(n => (
@@ -168,6 +177,20 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
           </div>
         ))}
       </div>
+      {pg.pages > 1 && (
+        <nav className="pager" aria-label="Pages">
+          <button className="pager-btn" disabled={pg.page <= 1} onClick={() => goPage(pg.page - 1)}>‹ Նորերը</button>
+          {Array.from({ length: pg.pages }, (_, i) => i + 1)
+            .filter(n => n === 1 || n === pg.pages || Math.abs(n - pg.page) <= 2)
+            .map((n, i, arr) => (
+              <span key={n} style={{ display: 'contents' }}>
+                {i > 0 && n - arr[i - 1] > 1 && <span className="pager-gap">…</span>}
+                <button className={`pager-num${n === pg.page ? ' on' : ''}`} onClick={() => goPage(n)}>{n}</button>
+              </span>
+            ))}
+          <button className="pager-btn" disabled={pg.page >= pg.pages} onClick={() => goPage(pg.page + 1)}>Ավելի հին ›</button>
+        </nav>
+      )}
     </section>
   );
 }

@@ -4,7 +4,7 @@ import 'server-only';
 import sampleFile from '@/data/news.json';
 import calendarFile from '@/data/calendar.json';
 import { getEnv } from '@/server/next';
-import { getStory, listEvents, listNews, relatedNews } from '@/server/db';
+import { countNews, getStory, listEvents, listNews, relatedNews } from '@/server/db';
 import type { CalendarEvent, Localized, NewsItem } from './types';
 import type { Locale } from './i18n';
 
@@ -19,6 +19,20 @@ const samples = () => ([...(sampleFile as { items: NewsItem[] }).items]).sort((a
 export async function getNews(limit = 60): Promise<NewsItem[]> {
   const items = await listNews((await getEnv()).DB, { limit });
   return items.length ? items : samples().slice(0, limit);
+}
+
+export const NEWS_PER_PAGE = 12;
+
+/** One page of the news list, optionally one category. page starts at 1. */
+export async function getNewsPage(page: number, category?: string) {
+  const db = (await getEnv()).DB;
+  const opts = { category, limit: NEWS_PER_PAGE, offset: (page - 1) * NEWS_PER_PAGE };
+  const [items, total] = await Promise.all([listNews(db, opts), countNews(db, { category })]);
+  if (!total && !(await countNews(db))) {
+    const all = samples().filter(n => !category || n.category === category);
+    return { items: all.slice(opts.offset, opts.offset + NEWS_PER_PAGE), pages: Math.max(1, Math.ceil(all.length / NEWS_PER_PAGE)) };
+  }
+  return { items, pages: Math.max(1, Math.ceil(total / NEWS_PER_PAGE)) };
 }
 
 export async function getNewsItem(id: string) {

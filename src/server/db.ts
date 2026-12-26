@@ -23,12 +23,25 @@ const toItem = (r: NewsRow): NewsItem => ({
   ...(r.importance ? { importance: r.importance } : {}),
 });
 
-export async function listNews(db: D1Database, opts: { limit?: number; withHidden?: boolean } = {}) {
+type ListOpts = { limit?: number; offset?: number; withHidden?: boolean; category?: string };
+const listWhere = (o: ListOpts) =>
+  `${o.withHidden ? "status IN ('published', 'hidden')" : "status = 'published'"}${o.category ? ' AND category = ?' : ''}`;
+
+export async function listNews(db: D1Database, opts: ListOpts = {}) {
   const { results } = await db
-    .prepare(`SELECT * FROM news WHERE ${opts.withHidden ? "status IN ('published', 'hidden')" : "status = 'published'"} ORDER BY date DESC LIMIT ?`)
-    .bind(opts.limit ?? 60)
+    .prepare(`SELECT * FROM news WHERE ${listWhere(opts)} ORDER BY date DESC LIMIT ? OFFSET ?`)
+    .bind(...(opts.category ? [opts.category] : []), opts.limit ?? 60, opts.offset ?? 0)
     .all<NewsRow>();
   return results.map(toItem);
+}
+
+/** How many stories match (for page numbers). */
+export async function countNews(db: D1Database, opts: ListOpts = {}) {
+  const row = await db
+    .prepare(`SELECT COUNT(*) AS n FROM news WHERE ${listWhere(opts)}`)
+    .bind(...(opts.category ? [opts.category] : []))
+    .first<{ n: number }>();
+  return row?.n ?? 0;
 }
 
 export async function getStory(db: D1Database, id: string) {

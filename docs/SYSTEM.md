@@ -283,3 +283,4 @@ To save Claude tokens, these were turned off (not deleted; turn them back on in 
 
 - The 3D car `public/model/delta-v2.glb` is 2.2 MB: textures 512 px WebP, meshopt geometry (made with `npx @gltf-transform/cli optimize … --texture-size 512 --simplify false --palette false --join false --flatten false --instance false`; the material-merging steps changed the plate lights). Give a changed model a new file name, because browsers keep `/model/*` for a year (`public/_headers`).
 - The home page shows the headline and buttons at once; while the car downloads there is only a small progress bar at the bottom of the hero.
+- News list pages: `/[lang]/news?cat=drift&page=2`, 12 stories a page (`NEWS_PER_PAGE` in `src/lib/data.ts`), filtered and counted in the database. The admin story list is 20 a page (`/api/admin/news?page=N`).

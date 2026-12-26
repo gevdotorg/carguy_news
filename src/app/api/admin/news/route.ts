@@ -1,5 +1,7 @@
 import { getEnv, guardAdmin, noStore } from '@/server/next';
-import { decideReview, deleteStory, listNews, reviewQueue, saveStory, setStoryStatus } from '@/server/db';
+import { countNews, decideReview, deleteStory, listNews, reviewQueue, saveStory, setStoryStatus } from '@/server/db';
+
+const PER_PAGE = 20;
 import { cleanStory } from '@/lib/admin-validate';
 import { notifyStory } from '@/server/pipeline';
 import { translateToRussian } from '@/server/summarize';
@@ -9,8 +11,14 @@ export async function GET(req: Request) {
   const denied = await guardAdmin(req);
   if (denied) return denied;
   const db = (await getEnv()).DB;
-  const [items, review] = await Promise.all([listNews(db, { limit: 100, withHidden: true }), reviewQueue(db)]);
-  return Response.json({ items, review }, { headers: noStore });
+  // ?page=2 — 20 stories a page, newest first
+  const page = Math.max(1, Math.floor(Number(new URL(req.url).searchParams.get('page'))) || 1);
+  const [items, total, review] = await Promise.all([
+    listNews(db, { limit: PER_PAGE, offset: (page - 1) * PER_PAGE, withHidden: true }),
+    countNews(db, { withHidden: true }),
+    reviewQueue(db),
+  ]);
+  return Response.json({ items, total, page, pages: Math.max(1, Math.ceil(total / PER_PAGE)), review }, { headers: noStore });
 }
 
 // { id, status: "published" | "hidden" }  or  { id, delete: true }

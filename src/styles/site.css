@@ -99,7 +99,18 @@ html { scroll-behavior: smooth; }
 .news-page { padding-top: 48px; }
 .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 900; margin: 0 0 18px; letter-spacing: -0.5px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-.chip { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.chip { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none;
+  border: 1px solid var(--line); background: var(--btn); color: var(--text); transition: background-color .2s, border-color .2s; }
+.chip:hover { background: var(--btn-hover); }
+.chip.on { background: var(--accent); border-color: #ef3a4f; color: #fff; }
+/* page links under the news list (also used in the admin) */
+.pager { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin: 40px 0 8px; }
+.pager-num, .pager-btn { min-width: 38px; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--btn); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; }
+a.pager-num:hover, a.pager-btn:hover, button.pager-num:hover, button.pager-btn:hover:not(:disabled) { background: var(--btn-hover); }
+.pager-num.on { background: var(--accent); border-color: #ef3a4f; color: #fff; }
+.pager-btn.off, .pager-btn:disabled { opacity: .4; cursor: default; }
+.pager-gap { color: var(--muted); padding: 0 4px; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; transition: border-color .9s; }
