@@ -34,11 +34,14 @@
     "NEWS_MODEL": "claude-opus-5-5",
     "NEWS_DAILY_BUDGET_USD": "1",
     "NEWS_MONTHLY_BUDGET_USD": "14",
+    // Visitor numbers in the admin come from Cloudflare Web Analytics for this account.
+    // Needs the secret CF_ANALYTICS_TOKEN (a read-only token with "Account Analytics: Read").
+    "CF_ACCOUNT_ID": "970d3ff2d25348b9fba5aec7c950b920",
     // Browser notifications: public half of the key pair (private half is a secret)
     "VAPID_PUBLIC_KEY": "BMcC7i0ucT-G8WNojIFwP6WliuYIsKMmT0eLyHOvULl4E47_BJAVY1v5YVdu7w_Id28amCu5TmPFkC3bGIBqsm8"
   },
   // Secrets (uploaded from .dev.vars by scripts/setup-production.mjs): ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN,
-  // TELEGRAM_WEBHOOK_SECRET, VAPID_PRIVATE_KEY, ADMIN_USERNAME, ADMIN_PASSWORD
+  // TELEGRAM_WEBHOOK_SECRET, VAPID_PRIVATE_KEY, ADMIN_USERNAME, ADMIN_PASSWORD; set by hand: CF_ANALYTICS_TOKEN
   "observability": { "enabled": true },
   // Our subdomain. Cloudflare creates its DNS record and certificate; nothing else on the domain changes.
   "routes": [

@@ -4,6 +4,7 @@ import { api, type Status } from './shared';
 import DeleteButton from './DeleteButton';
 import StoryForm, { draftFrom, EMPTY_STORY } from './StoryForm';
 import type { NewsItem } from '@/lib/types';
+import type { Visitors } from '@/server/visitors';
 
 type Run = { id: number; started_at: string; trigger: string; fetched: number; candidates: number; published: number; cost_usd: number; log: string };
 type Overview = {
@@ -35,6 +36,62 @@ function until(s: string) {
   const m = Math.round((Date.parse(s) - Date.now()) / 60e3);
   return m <= 5 ? 'any minute' : m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h ${m % 60} min`;
 }
+const pagePath = (p: string) => p.replace(/^\/(hy|en|ru)(?=\/|$)/, '') || '/';
+const pageName = (p: string) => {
+  const rest = pagePath(p);
+  if (rest === '/') return 'Home';
+  if (rest === '/news') return 'News list';
+  if (rest === '/calendar') return 'Calendar';
+  if (rest === '/privacy') return 'Privacy';
+  if (rest.startsWith('/news/')) return rest.slice(6).replace(/-[a-z0-9]{6,9}$/, '').replace(/-/g, ' ').slice(0, 48);
+  return rest;
+};
+
+const SITES: [RegExp, string][] = [[/instagram\.com$/, 'Instagram'], [/(^|\.)t\.me$|telegram/, 'Telegram'], [/google\./, 'Google'],
+  [/facebook\.com$|fb\.com$/, 'Facebook'], [/yandex\./, 'Yandex'], [/bing\.com$/, 'Bing'], [/youtube\.com$/, 'YouTube'], [/tiktok\.com$/, 'TikTok']];
+const siteName = (h: string) => !h ? 'Direct / apps' : SITES.find(([re]) => re.test(h))?.[1] ?? h.replace(/^www\./, '');
+
+/** Visitors in the last 7 days, from Cloudflare Web Analytics. */
+function VisitorsPanel({ v }: { v: Visitors | null }) {
+  if (!v) return <div className="visitors"><small>👀 Loading visitors…</small></div>;
+  if (!v.ready) return (
+    <div className="visitors off">
+      <b>👀 Այցելուներ <small>Visitors</small></b>
+      <small>{v.reason === 'no-token'
+        ? 'Not connected yet: add the read-only Cloudflare token (CF_ANALYTICS_TOKEN).'
+        : `Could not read Cloudflare Web Analytics: ${v.reason}`}</small>
+    </div>
+  );
+  // pages: merge the three languages of the same page
+  const pages = Object.values(v.pages.reduce<Record<string, { name: string; views: number }>>((m, p) => {
+    const k = pagePath(p.path); (m[k] ??= { name: pageName(p.path), views: 0 }).views += p.views; return m;
+  }, {})).sort((a, b) => b.views - a.views).slice(0, 5);
+  const from = Object.entries(v.from.reduce<Record<string, number>>((m, r) => { const n = siteName(r.host); m[n] = (m[n] ?? 0) + r.visits; return m; }, {}))
+    .map(([name, visits]) => ({ name, visits })).sort((a, b) => b.visits - a.visits).slice(0, 5);
+  const max = Math.max(1, ...v.days.map(d => d.visits));
+  return (
+    <div className="visitors">
+      <div className="visitors-head">
+        <b>👀 Այցելուներ <small>Visitors</small></b>
+        <span><b>{v.today.visits}</b> today · <b>{v.week.visits}</b> visits · <b>{v.week.views}</b> page views in 7 days</span>
+      </div>
+      <div className="visitors-grid">
+        <div className="spark" title="Visits per day">
+          {v.days.map(d => (
+            <span key={d.date} title={`${d.date}: ${d.visits}`}>
+              <i style={{ height: `${Math.max(4, (d.visits / max) * 100)}%` }} />
+              <small>{new Date(d.date).toLocaleDateString('en-GB', { weekday: 'short' })}</small>
+            </span>
+          ))}
+        </div>
+        <div><small className="lbl">Top pages</small>{pages.length ? pages.map(p => <small key={p.name}>{p.name} <b>{p.views}</b></small>) : <small>—</small>}</div>
+        <div><small className="lbl">Came from</small>{from.length ? from.map(r => <small key={r.name}>{r.name} <b>{r.visits}</b></small>) : <small>—</small>}</div>
+        <div><small className="lbl">Countries</small>{v.countries.length ? v.countries.map(c => <small key={c.name}>{c.name} <b>{c.visits}</b></small>) : <small>—</small>}</div>
+      </div>
+    </div>
+  );
+}
+
 function Meter({ value, max }: { value: number; max: number }) {
   const pct = Math.min(100, (value / max) * 100);
   return <span className="meter"><i style={{ width: `${pct}%` }} className={pct >= 90 ? 'hot' : pct >= 60 ? 'warm' : ''} /></span>;
@@ -44,6 +101,8 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
   const [info, setInfo] = useState<Overview | null>(null);
   const [items, setItems] = useState<NewsItem[]>([]);
   const [pg, setPg] = useState({ page: 1, pages: 1, total: 0 });
+  const [visitors, setVisitors] = useState<Visitors | null>(null);
+  useEffect(() => { api<Visitors>('/api/admin/visitors').then(setVisitors).catch(() => setVisitors({ ready: false, reason: 'could not load' })); }, []);
   const [review, setReview] = useState<{ items: NewsItem[]; decided: Record<string, number> }>({ items: [], decided: {} });
   const [busy, setBusy] = useState('');
   const [openRun, setOpenRun] = useState<number | null>(null);
@@ -137,6 +196,7 @@ export default function NewsTab({ setStatus }: { setStatus: (s: Status) => void 
                 : <small>All working at the last check</small>}
             </div>
           </div>
+          <VisitorsPanel v={visitors} />
           <div className="admin-actions">
             <button className="btn primary" disabled={!!busy} onClick={() => action('run', 'Ստուգված է ✓ News checked')}>
               {busy === 'run' ? 'Ստուգվում է… Checking…' : <>Ստուգել հիմա <span>Check news now</span></>}

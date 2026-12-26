@@ -7,10 +7,11 @@ import Footer from '@/components/Footer';
 const TEXT: Record<Locale, { title: string; updated: string; sections: [string, string[]][] }> = {
   en: {
     title: 'Privacy',
-    updated: 'Last updated: 24 December 2026',
+    updated: 'Last updated: 26 December 2026',
     sections: [
       ['In short', [
         'This site has no user accounts, no ads and no tracking or analytics cookies. We keep only what is needed to send you the news you asked for.',
+        'We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and does not follow you across sites. We see only totals, such as how many people opened a page and from which country.',
       ]],
       ['Telegram', [
         'If you subscribe through our Telegram bot, we store your Telegram chat ID, the topics you chose and your language. We use them only to send you new stories.',
@@ -37,10 +38,11 @@ const TEXT: Record<Locale, { title: string; updated: string; sections: [string, 
   },
   hy: {
     title: 'Գաղտնիություն',
-    updated: 'Վերջին թարմացում՝ 2026 թ. դեկտեմբերի 24',
+    updated: 'Վերջին թարմացում՝ 2026 թ. դեկտեմբերի 26',
     sections: [
       ['Կարճ', [
         'Այս կայքում չկան օգտատիրոջ հաշիվներ, գովազդ կամ հետևող ու վերլուծական cookie-ներ։ Մենք պահում ենք միայն այն, ինչ անհրաժեշտ է ձեր ընտրած նորություններն ուղարկելու համար։',
+        'Այցելությունները հաշվում ենք անանուն՝ Cloudflare Web Analytics-ով, որը cookie-ներ չի օգտագործում և ձեզ այլ կայքերում չի հետևում։ Մենք տեսնում ենք միայն ընդհանուր թվեր, օրինակ՝ քանի մարդ է բացել էջը և որ երկրից։',
       ]],
       ['Telegram', [
         'Եթե բաժանորդագրվում եք մեր Telegram բոտի միջոցով, մենք պահում ենք ձեր Telegram չատի ID-ն, ընտրած թեմաները և լեզուն։ Դրանք օգտագործում ենք միայն նոր նյութեր ուղարկելու համար։',
@@ -67,10 +69,11 @@ const TEXT: Record<Locale, { title: string; updated: string; sections: [string, 
   },
   ru: {
     title: 'Конфиденциальность',
-    updated: 'Последнее обновление: 25 декабря 2026',
+    updated: 'Последнее обновление: 26 декабря 2026',
     sections: [
       ['Коротко', [
         'На сайте нет аккаунтов, рекламы, отслеживающих и аналитических cookie. Мы храним только то, что нужно, чтобы присылать вам выбранные новости.',
+        'Мы анонимно считаем посещения с помощью Cloudflare Web Analytics: он не использует cookie и не следит за вами на других сайтах. Мы видим только общие цифры — например, сколько человек открыли страницу и из какой страны.',
       ]],
       ['Telegram', [
         'Если вы подписываетесь через нашего Telegram-бота, мы храним ID вашего чата, выбранные темы и язык. Они используются только для отправки новых материалов.',
