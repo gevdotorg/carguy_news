@@ -38,6 +38,13 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       <section className="hero" id="hero">
         <Viewer loadingText={t('loading')} />
+        {/* CC BY 4.0 requires this credit: small and faint, just under the car */}
+        <div className="model-credit">
+            {t('credit.model')}{' '}
+            <a href="https://sketchfab.com/3d-models/free-lancia-delta-hf-integrale-evo-2-85614131e0dc4613a948472aaa935fc7" target="_blank" rel="noopener">“FREE Lancia Delta HF Integrale evo 2”</a>
+            {' — '}<a href="https://sketchfab.com/begemot.988888" target="_blank" rel="noopener">TARANTULA</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+        </div>
         <div className="hero-fade" />
         <div className="hero-intro" id="heroIntro">
           <div className="eyebrow">{t('hero.eyebrow')}</div>
@@ -94,7 +101,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <Footer lang={lang} modelCredit />
+      <Footer lang={lang} />
       <PageEffects />
       <InstagramLoader />
     </div>
