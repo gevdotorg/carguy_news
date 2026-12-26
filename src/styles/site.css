@@ -105,6 +105,7 @@ html { scroll-behavior: smooth; }
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; transition: border-color .9s; }
 .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .footer-brand { display: flex; gap: 18px; }
+.made-in { display: inline-flex; align-items: center; gap: 6px; }
 .footer-brand a, .site-footer .credit a { color: var(--muted); }
 
 /* ---------- Responsive ---------- */
