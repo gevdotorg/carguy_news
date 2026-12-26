@@ -16,6 +16,7 @@ export function createScene(container: HTMLElement, cb: SceneCallbacks = {}) {
   // ---------------------------------------------------------------------------
   // Configuration
   // ---------------------------------------------------------------------------
+  const PAINT = '#ff2b3d'; // body colour (red)
   const MODEL_URL = '/model/delta-v2.glb'; // textures 512 px, meshopt: 2.2 MB (was 5.2 MB). Rename on every change: browsers keep it for a year.
   const MODEL_ROTATION_Y = Math.PI / 2;   // model's nose is +Z; turn it to +X
   const CAR_LENGTH = 3.9;                 // metres
@@ -131,6 +132,8 @@ export function createScene(container: HTMLElement, cb: SceneCallbacks = {}) {
       if (!o.isMesh) return;
       o.castShadow = true;
       o.receiveShadow = true;
+      // Body colour: the "Paint" texture is light grey, so a colour tints it and keeps the wear and the clearcoat
+      if (o.material?.name === 'Paint') o.material.color.set(PAINT);
     });
     setupLights(root);
     applyLightLevel(level);
